@@ -24,7 +24,7 @@
           <line :x1="-W - 40" :y1="browY" :x2="W + 40" :y2="browY" />
           <line x1="0" :y1="-H - 20" x2="0" :y2="H + 20" />
           <line :x1="-W - 40" y1="0" :x2="W + 40" y2="0" class="mid" />
-          <g v-for="i in 5" :key="'w' + i"><rect :x="-2.5 * eW + (i - 1) * eW" :y="eyeY + 26" :width="eW" height="6" :fill="i % 2 ? '#b3261e' : '#1f3f78'" opacity=".55" /></g>
+          <g v-for="i in 5" :key="'w' + i"><rect :x="-2.5 * eW + (i - 1) * eW" :y="eyeY + 26" :width="eW" height="6" :fill="i % 2 ? '#cf5230' : '#3b2f5c'" opacity=".55" /></g>
           <text :x="W + 46" :y="eyeY + 4" class="gl">{{ t('course.tools.face.eyes') }}</text>
           <text :x="W + 46" :y="noseY + 4" class="gl">{{ t('course.tools.face.nose') }}</text>
           <text :x="W + 46" :y="mouthY + 4" class="gl">{{ t('course.tools.face.mouth') }}</text>
@@ -35,7 +35,7 @@
     </svg>
     <div class="row items-center q-gutter-md q-mt-sm">
       <q-toggle v-model="guides" :label="t('course.tools.face.guides')" color="primary" />
-      <q-btn-toggle v-model="child" no-caps rounded unelevated toggle-color="primary" color="grey-3" text-color="dark"
+      <q-btn-toggle v-model="child" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="dark"
         :options="[{ label: t('course.tools.figure.adult'), value: false }, { label: t('course.tools.figure.child'), value: true }]" />
     </div>
   </div>
@@ -59,8 +59,8 @@ const eyeGap = computed(() => eW.value)
 
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); }
-.g line { stroke: #1f3f78; stroke-dasharray: 5 5; opacity: .7; }
-.g line.mid { stroke: #b3261e; opacity: .9; }
-.gl { font: 700 13px var(--serif-display); fill: #1f3f78; }
-.gl.mid { fill: #b3261e; }
+.g line { stroke: #3b2f5c; stroke-dasharray: 5 5; opacity: .7; }
+.g line.mid { stroke: #cf5230; opacity: .9; }
+.gl { font: 700 13px var(--serif-display); fill: #3b2f5c; }
+.gl.mid { fill: #cf5230; }
 </style>

@@ -41,6 +41,6 @@ const diag = ref(false)
 .wrap { position: relative; display: inline-block; max-width: 100%; box-shadow: var(--shadow-soft); }
 .wrap img { display: block; max-width: 100%; max-height: 520px; }
 .ov { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dots span { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #b3261e; border: 2px solid #fff; }
+.dots span { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #cf5230; border: 2px solid #fff; }
 .d1 { left: 33.33%; top: 33.33%; } .d2 { left: 66.66%; top: 33.33%; } .d3 { left: 33.33%; top: 66.66%; } .d4 { left: 66.66%; top: 66.66%; }
 </style>

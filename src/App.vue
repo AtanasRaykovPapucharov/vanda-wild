@@ -8,6 +8,7 @@
 import { watch } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import { useGameStore } from 'stores/game'
 import { useMetaStore } from 'stores/meta'
 import { useContent } from 'src/content'
@@ -15,6 +16,7 @@ import { useCourseContent } from 'src/content/course'
 import { SKILL_ICONS, ITEMS, PERKS } from 'src/content/structure'
 
 const $q = useQuasar()
+const router = useRouter()
 const { t } = useI18n()
 const game = useGameStore()
 const meta = useMetaStore()
@@ -50,7 +52,7 @@ function toast (e) {
       break
     case 'item':
       message = t('toast.item', { item: t('items.' + e.item) })
-      icon = ITEMS[e.item] || 'backpack'; textColor = 'brown-8'
+      icon = ITEMS[e.item] || 'backpack'; textColor = 'deep-purple-4'
       break
     case 'painting':
       message = t('toast.painting', { title: c.paintings[e.painting]?.title })
@@ -73,9 +75,16 @@ function toast (e) {
       icon = 'auto_stories'; color = 'accent'; textColor = 'dark'
       break
   }
+  // helpful shortcuts right inside the notification
+  const go = (to) => [{ label: t(e.type === 'painting' ? 'toast.view' : 'toast.open'), color: textColor === 'white' ? 'white' : 'primary', noCaps: true, handler: () => router.push(to) }]
+  let actions
+  if (e.type === 'lesson') actions = go({ name: 'lesson', params: { id: e.lesson } })
+  if (e.type === 'painting') actions = go({ name: 'gallery' })
+  if (e.type === 'module') actions = go({ name: 'course' })
+  if (e.type === 'perk' || e.type === 'level') actions = go({ name: 'progress' })
   if (message) {
-    if ($q.dark.isActive && color === 'white') { color = 'grey-9'; textColor = 'orange-2' }
-    $q.notify({ message, icon, color, textColor, classes: 'vw-toast', timeout: 2800, position: $q.screen.gt.sm ? 'top-right' : 'top', group: false })
+    if ($q.dark.isActive && color === 'white') { color = 'dark'; textColor = 'orange-2' }
+    $q.notify({ message, icon, color, textColor, actions, timeout: actions ? 4200 : ($q.screen.lt.sm ? 2000 : 2800), classes: $q.screen.lt.sm ? 'vw-toast vw-toast-phone' : 'vw-toast', position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
   }
 }
 
@@ -106,11 +115,11 @@ function flush () {
   // important first: endings, perks, levels, lessons, paintings…
   const order = ['ending', 'module', 'perk', 'level', 'lesson', 'painting', 'item', 'bond', 'coins', 'xpMerged', 'location']
   merged.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type))
-  merged.slice(0, 5).forEach((e, i) => setTimeout(() => e.type === 'xpMerged' ? toastXp(e.xp) : toast(e), i * 180))
+  merged.slice(0, $q.screen.lt.sm ? 3 : 5).forEach((e, i) => setTimeout(() => e.type === 'xpMerged' ? toastXp(e.xp) : toast(e), i * 180))
 }
 
 function toastXp (xp) {
   const message = Object.entries(xp).map(([k, v]) => t('toast.xp', { n: v, skill: t('skills.' + k) })).join('  ·  ')
-  $q.notify({ message, icon: 'trending_up', color: $q.dark.isActive ? 'grey-9' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: 'vw-toast', timeout: 2600, position: $q.screen.gt.sm ? 'top-right' : 'top', group: false })
+  $q.notify({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.sm ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
 }
 </script>

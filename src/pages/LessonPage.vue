@@ -3,7 +3,7 @@
     <q-btn flat no-caps icon="arrow_back" color="primary" :label="$t('lessons.title')" :to="{ name: 'lessons' }" class="q-mb-sm" />
 
     <div v-if="!state" class="paper-card q-pa-xl text-center">
-      <q-icon name="lock" size="48px" color="brown-4" />
+      <q-icon name="lock" size="48px" color="deep-purple-3" />
       <p class="q-mt-md">{{ $t('lessons.locked') }}</p>
     </div>
 
@@ -12,7 +12,7 @@
         <header class="q-mb-md">
           <div class="row items-center q-gutter-sm">
             <q-chip dense color="primary" text-color="white" :icon="SKILL_ICONS[lesson.skill]">{{ $t('skills.' + lesson.skill) }}</q-chip>
-            <q-chip dense outline color="brown-7">{{ $t('lessons.steps', { n: doneSteps }) }}</q-chip>
+            <q-chip dense outline color="deep-purple-4">{{ $t('lessons.steps', { n: doneSteps }) }}</q-chip>
           </div>
           <h1 class="lesson-h1 q-mt-sm">{{ text.title }}</h1>
           <div class="hand vanda-quote">{{ quote(text.motto) }}</div>
@@ -103,7 +103,7 @@ function check () {
 .lesson { padding: 32px 40px; border-top: 6px solid var(--red); line-height: 1.7; }
 .lesson-h1 { font-size: 2.5rem; color: var(--heading); }
 .vanda-quote { font-size: 1.6rem; color: var(--red); margin-top: 6px; line-height: 1.2; }
-.block { padding: 18px 0 22px; border-top: 1px dashed rgba(125, 26, 20, .25); }
+.block { padding: 18px 0 22px; border-top: 1px dashed rgba(184, 29, 22, .25); }
 .block-head { display: flex; align-items: center; font-family: var(--serif-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 10px; color: var(--blue-text); }
 .step {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;

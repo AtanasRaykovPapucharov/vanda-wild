@@ -13,17 +13,21 @@ function detectLocale () {
 }
 
 export const useMetaStore = defineStore('meta', () => {
-  const saved = load(KEY, { locale: null, fontScale: 1, endings: [], playthroughs: 0, seenIntro: false, theme: 'auto' })
+  const saved = load(KEY, { locale: null, fontScale: 1, endings: [], playthroughs: 0, seenIntro: false, theme: null, hue: 275 })
 
   const locale = ref(saved.locale || detectLocale())
   const fontScale = ref(saved.fontScale)
   const endings = ref(saved.endings)
   const playthroughs = ref(saved.playthroughs)
   const seenIntro = ref(saved.seenIntro)
-  /** 'auto' | 'light' | 'dark' */
-  const theme = ref(saved.theme || 'auto')
+  const tipsSeen = ref(!!saved.tipsSeen)
+  /** 'light' | 'dark' (first visit follows the system preference) */
+  // dark is the default look; the choice is remembered
+  const theme = ref(saved.mode === 'light' ? 'light' : 'dark') // new key: old saves start in dark
+  /** hue (0..360) of every neutral colour; violet by default */
+  const hue = ref(Number.isFinite(saved.hue) ? saved.hue : 275)
   function cycleTheme () {
-    theme.value = theme.value === 'auto' ? 'dark' : theme.value === 'dark' ? 'light' : 'auto'
+    theme.value = theme.value === 'dark' ? 'light' : 'dark'
   }
 
   function addEnding (id) {
@@ -33,16 +37,18 @@ export const useMetaStore = defineStore('meta', () => {
     fontScale.value = Math.min(1.3, Math.max(0.85, +(fontScale.value + d).toFixed(2)))
   }
 
-  watch([locale, fontScale, endings, playthroughs, seenIntro, theme], () => {
+  watch([locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue], () => {
     save(KEY, {
       locale: locale.value,
       fontScale: fontScale.value,
       endings: endings.value,
       playthroughs: playthroughs.value,
       seenIntro: seenIntro.value,
-      theme: theme.value
+      mode: theme.value,
+      tipsSeen: tipsSeen.value,
+      hue: hue.value
     })
   }, { deep: true })
 
-  return { locale, fontScale, endings, playthroughs, seenIntro, theme, cycleTheme, addEnding, bumpFont }
+  return { locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue, cycleTheme, addEnding, bumpFont }
 })

@@ -3,7 +3,7 @@
     <svg ref="svg" viewBox="0 0 640 400" class="svg" @pointermove="move" @pointerup="drag = null" @pointerleave="drag = null">
       <rect width="640" height="400" fill="#f4efe6" />
       <rect :y="horizon" width="640" :height="400 - horizon" fill="#e8dfcf" />
-      <line x1="0" :y1="horizon" x2="640" :y2="horizon" stroke="#1f3f78" stroke-width="2" />
+      <line x1="0" :y1="horizon" x2="640" :y2="horizon" stroke="#3b2f5c" stroke-width="2" />
       <text x="8" :y="horizon - 6" class="hz">{{ t('course.tools.persp.horizon') }}</text>
 
       <g v-if="mode === 1">
@@ -19,7 +19,7 @@
       </g>
 
       <g v-for="v in vps" :key="v.k" :transform="`translate(${v.x} ${horizon})`" class="vp" @pointerdown.prevent="drag = v.k">
-        <circle r="11" fill="#b3261e" stroke="#fff" stroke-width="2" />
+        <circle r="11" fill="#cf5230" stroke="#fff" stroke-width="2" />
         <text y="-16" text-anchor="middle" class="vpl">{{ t('course.tools.persp.vp') }}</text>
       </g>
     </svg>
@@ -103,9 +103,9 @@ const box2 = computed(() => {
 
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); touch-action: none; }
-.guide { stroke: #b3261e; stroke-width: 1; stroke-dasharray: 4 5; opacity: .55; }
+.guide { stroke: #cf5230; stroke-width: 1; stroke-dasharray: 4 5; opacity: .55; }
 .vp { cursor: ew-resize; }
-.vpl { font: 700 12px var(--serif-body); fill: #b3261e; }
-.hz { font: 700 13px var(--serif-display); fill: #1f3f78; }
+.vpl { font: 700 12px var(--serif-body); fill: #cf5230; }
+.hz { font: 700 13px var(--serif-display); fill: #3b2f5c; }
 .lab { font-family: var(--serif-display); font-weight: 700; }
 </style>

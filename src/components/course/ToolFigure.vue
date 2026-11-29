@@ -3,17 +3,17 @@
     <svg viewBox="0 0 640 420" class="svg">
       <rect width="640" height="420" fill="#f4efe6" />
       <g v-for="i in Math.ceil(heads)" :key="'r' + i">
-        <line x1="40" :y1="top + (i - 1) * u" x2="600" :y2="top + (i - 1) * u" stroke="#1f3f78" stroke-opacity=".18" />
+        <line x1="40" :y1="top + (i - 1) * u" x2="600" :y2="top + (i - 1) * u" stroke="#3b2f5c" stroke-opacity=".18" />
         <text x="30" :y="top + (i - 0.5) * u + 4" text-anchor="end" class="num">{{ i }}</text>
       </g>
-      <line x1="40" :y1="top + heads * u" x2="600" :y2="top + heads * u" stroke="#1f3f78" stroke-opacity=".35" />
+      <line x1="40" :y1="top + heads * u" x2="600" :y2="top + heads * u" stroke="#3b2f5c" stroke-opacity=".35" />
       <g :transform="`translate(${child ? 400 : 240} 0)`" fill="#e9d2ad" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round">
         <ellipse :cx="0" :cy="top + u / 2" :rx="u * 0.38" :ry="u / 2" />
         <path :d="body" />
       </g>
       <text :x="child ? 400 : 240" :y="top + heads * u + 26" text-anchor="middle" class="cap">{{ child ? t('course.tools.figure.child') : t('course.tools.figure.adult') }} · {{ heads }} {{ t('course.tools.figure.heads') }}</text>
     </svg>
-    <q-btn-toggle v-model="child" class="q-mt-sm" no-caps rounded unelevated toggle-color="primary" color="grey-3" text-color="dark"
+    <q-btn-toggle v-model="child" class="q-mt-sm" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="dark"
       :options="[{ label: t('course.tools.figure.adult'), value: false }, { label: t('course.tools.figure.child'), value: true }]" />
   </div>
 </template>
@@ -47,6 +47,6 @@ const body = computed(() => {
 
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); }
-.num { font: 700 14px var(--serif-display); fill: #1f3f78; }
-.cap { font: 700 16px var(--serif-display); fill: #4a0f0c; }
+.num { font: 700 14px var(--serif-display); fill: #3b2f5c; }
+.cap { font: 700 16px var(--serif-display); fill: #1a1210; }
 </style>

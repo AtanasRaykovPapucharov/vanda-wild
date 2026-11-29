@@ -21,13 +21,13 @@
       <!-- light source -->
       <g :transform="`translate(${L.x} ${L.y})`" class="sun" @pointerdown.prevent="drag = true">
         <circle r="22" fill="#ffd46b" opacity=".35" />
-        <circle r="13" fill="#ffcf4a" stroke="#c8941b" stroke-width="2" />
+        <circle r="13" fill="#ffcf4a" stroke="#ff9a3d" stroke-width="2" />
       </g>
-      <line :x1="L.x" :y1="L.y" x2="300" y2="190" stroke="#c8941b" stroke-dasharray="4 6" opacity=".6" />
+      <line :x1="L.x" :y1="L.y" x2="300" y2="190" stroke="#ff9a3d" stroke-dasharray="4 6" opacity=".6" />
       <g v-if="labels" class="lbls">
         <g v-for="lb in labelPos" :key="lb.k">
-          <line :x1="lb.ax" :y1="lb.ay" :x2="lb.tx" :y2="lb.ty - 4" stroke="#7d1a14" />
-          <circle :cx="lb.ax" :cy="lb.ay" r="3" fill="#7d1a14" />
+          <line :x1="lb.ax" :y1="lb.ay" :x2="lb.tx" :y2="lb.ty - 4" stroke="#9c3a20" />
+          <circle :cx="lb.ax" :cy="lb.ay" r="3" fill="#9c3a20" />
           <text :x="lb.tx" :y="lb.ty" :text-anchor="lb.anchor" class="lbl">{{ t('course.tools.sphere.' + lb.k) }}</text>
         </g>
       </g>
@@ -77,5 +77,5 @@ const labelPos = computed(() => {
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); touch-action: none; }
 .sun { cursor: grab; }
-.lbl { font: 700 15px var(--serif-display); fill: #4a0f0c; paint-order: stroke; stroke: #f3eee6; stroke-width: 4px; }
+.lbl { font: 700 15px var(--serif-display); fill: #1a1210; paint-order: stroke; stroke: #f3eee6; stroke-width: 4px; }
 </style>

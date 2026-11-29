@@ -35,14 +35,15 @@ export default defineConfig((ctx) => {
     framework: {
       config: {
         brand: {
-          primary: '#b3261e',
-          secondary: '#1f3f78',
-          accent: '#e1a33b',
-          dark: '#1a1414',
-          positive: '#3f7d4e',
-          negative: '#a3271c',
-          info: '#2a5ca8',
-          warning: '#e1a33b'
+          primary: '#cf5230',
+          secondary: '#2f2f38',
+          accent: '#e3a83c',
+          dark: '#0e0a0a',
+          'dark-page': '#0e0a0a',
+          positive: '#2e9e6a',
+          negative: '#c62828',
+          info: '#4a4a55',
+          warning: '#e3a83c'
         },
         notify: { position: 'top', timeout: 2200 }
       },

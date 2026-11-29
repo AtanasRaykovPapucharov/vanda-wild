@@ -1,12 +1,15 @@
 <template>
-  <q-btn flat round dense :icon="icon" :aria-label="$t('settings.theme')" @click="meta.cycleTheme()">
-    <q-tooltip>{{ $t('settings.theme') }}: {{ $t('settings.theme_' + meta.theme) }}</q-tooltip>
+  <q-btn flat round dense :icon="meta.theme === 'dark' ? 'light_mode' : 'dark_mode'" :aria-label="$t('settings.theme')" class="theme-toggle" @click="meta.cycleTheme()">
+    <q-tooltip>{{ meta.theme === 'dark' ? $t('settings.theme_light') : $t('settings.theme_dark') }}</q-tooltip>
   </q-btn>
 </template>
 
 <script setup>
-import { computed } from 'vue'
 import { useMetaStore } from 'stores/meta'
 const meta = useMetaStore()
-const icon = computed(() => ({ auto: 'brightness_auto', dark: 'dark_mode', light: 'light_mode' })[meta.theme])
 </script>
+
+<style scoped>
+.theme-toggle { transition: transform .4s; }
+.theme-toggle:hover { transform: rotate(25deg); }
+</style>

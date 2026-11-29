@@ -2,21 +2,25 @@
   <div class="cover">
     <div class="backdrop" :style="{ backgroundImage: `url(${bg})` }" />
     <div class="veil" />
+    <AuroraBg class="cover-aurora" />
+    <div class="gold-scratches cover-gs1" />
+    <div class="gold-scratches cover-gs2" />
 
     <div class="top-bar row justify-end q-pa-md">
+      <ThemeToggle class="text-white q-mr-sm" />
       <LangToggle dark />
     </div>
 
     <div class="cover-inner">
       <div class="title-block">
-        <div class="kicker hand">{{ $t('app.gift') }} <q-icon name="favorite" size="18px" /></div>
+        <VawLogo :size="$q.screen.lt.sm ? 64 : 92" class="q-mb-md cover-logo" />
         <h1 class="cover-title">
           <template v-for="(w, i) in titleWords" :key="i">
             <span :class="{ amp: w === '&' || w === 'и' || w === 'y' }">{{ w }}</span>{{ ' ' }}
           </template>
         </h1>
         <div class="cover-alt hand">{{ $t('app.titleAlt') }}</div>
-        <div class="cover-sub">{{ $t('app.subtitle') }}</div>
+        <div class="cover-sub"><span class="lead">{{ $t('app.subtitleLead') }}</span>{{ $t('app.subtitleRest') }}</div>
 
         <div class="actions column q-gutter-sm q-mt-xl">
           <q-btn v-if="hasSave" class="btn-paint big" color="accent" text-color="dark" unelevated icon="auto_stories" @click="go">
@@ -28,7 +32,7 @@
           <q-btn class="btn-paint big" :color="hasSave ? 'white' : 'accent'" :text-color="hasSave ? 'white' : 'dark'" :outline="hasSave" :unelevated="!hasSave" icon="brush" :label="$t('title.newGame')" @click="startNew" />
           <div class="row q-gutter-sm">
             <q-btn flat color="white" icon="help_outline" no-caps :label="$t('title.howTo')" @click="howTo = true" />
-            <q-btn flat color="white" icon="cake" no-caps :label="$t('nav.dedication')" :to="{ name: 'dedication' }" />
+            <q-btn v-if="SHOW_DEDICATION" flat color="white" icon="cake" no-caps :label="$t('nav.dedication')" :to="{ name: 'dedication' }" />
           </div>
         </div>
       </div>
@@ -40,22 +44,9 @@
       </div>
     </div>
 
-    <div class="signature hand">Vanda Wild</div>
+    <div class="signature script">Vanda Wild</div>
 
-    <q-dialog v-model="howTo">
-      <q-card class="paper-card howto">
-        <q-card-section>
-          <div class="display text-h4 text-red q-mb-md">{{ $t('title.howTo') }}</div>
-          <p v-for="(p, i) in howToText" :key="i" class="row no-wrap">
-            <q-icon :name="howIcons[i]" color="primary" size="22px" class="q-mr-md q-mt-xs" />
-            <span>{{ p }}</span>
-          </p>
-        </q-card-section>
-        <q-card-actions align="right">
-          <q-btn flat color="primary" :label="$t('common.ok')" v-close-popup />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
+    <HowToDialog v-model="howTo" />
   </div>
 </template>
 
@@ -68,9 +59,14 @@ import { useGameStore } from 'stores/game'
 import { useMetaStore } from 'stores/meta'
 import { paintingById } from 'src/content/structure'
 import LangToggle from 'components/LangToggle.vue'
+import VawLogo from 'components/VawLogo.vue'
+import { SHOW_DEDICATION } from 'src/config'
+import AuroraBg from 'components/AuroraBg.vue'
+import ThemeToggle from 'components/ThemeToggle.vue'
+import HowToDialog from 'components/HowToDialog.vue'
 
 const router = useRouter()
-const { t, tm, rt } = useI18n()
+const { t } = useI18n()
 const $q = useQuasar()
 const game = useGameStore()
 const meta = useMetaStore()
@@ -79,8 +75,6 @@ const bg = paintingById['st-george'].src
 
 const hasSave = computed(() => game.s.path.length > 1)
 const titleWords = computed(() => t('app.title').split(' '))
-const howToText = computed(() => tm('title.howToText').map(m => rt(m)))
-const howIcons = ['record_voice_over', 'casino', 'toll', 'school', 'favorite']
 
 function go () {
   router.push({ name: 'story' })
@@ -106,7 +100,7 @@ function startNew () {
 <style scoped lang="scss">
 .cover {
   position: relative; min-height: 100vh; overflow: hidden;
-  background: #2a0b09; color: #fbeedd;
+  background: hsl(var(--nh), 40%, 6%); color: #fbeedd;
 }
 .backdrop {
   position: absolute; inset: -40px;
@@ -117,26 +111,31 @@ function startNew () {
 .veil {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse at 15% 30%, rgba(125, 26, 20, .75), transparent 60%),
-    radial-gradient(ellipse at 90% 90%, rgba(16, 33, 63, .9), transparent 60%),
-    linear-gradient(180deg, rgba(20, 8, 8, .35), rgba(20, 8, 8, .7));
+    radial-gradient(ellipse at 12% 18%, rgba(207, 82, 48, .55), transparent 55%),
+    radial-gradient(ellipse at 70% 115%, rgba(232, 135, 58, .45), transparent 55%),
+    linear-gradient(180deg, hsla(var(--nh), 40%, 5%, .5), hsla(var(--nh), 40%, 4%, .84));
 }
 .top-bar { position: relative; z-index: 2; }
+.cover-aurora { position: absolute; opacity: .5; mix-blend-mode: screen; }
+.cover-gs1 { width: 620px; height: 620px; right: -120px; top: -160px; opacity: .8; z-index: 1; }
+.cover-gs2 { width: 520px; height: 520px; left: -160px; bottom: -180px; opacity: .55; transform: rotate(180deg); z-index: 1; }
+.title-block { position: relative; padding: 34px 34px 30px; border-radius: 24px; background: linear-gradient(160deg, rgba(196, 85, 58, .22), rgba(12, 8, 7, .45)); border: 1px solid rgba(227, 168, 60, .22); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); box-shadow: 0 30px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .10); }
 .cover-inner {
   position: relative; z-index: 1;
   max-width: 1180px; margin: 0 auto; padding: 2vh 28px 80px;
   display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center;
   min-height: calc(100vh - 80px);
 }
-.kicker { font-size: 1.5rem; color: #ffcf8a; line-height: 1.2; .q-icon { vertical-align: -2px; } }
+.kicker { font-size: 1.5rem; color: #ffd2b8; line-height: 1.2; .q-icon { vertical-align: -2px; } }
 .cover-title {
-  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-size: clamp(2.8rem, 5vw, 4.6rem); white-space: nowrap;
   font-weight: 700; line-height: .95; color: #fff6e6;
   text-shadow: 0 4px 30px rgba(0, 0, 0, .45);
   margin: 10px 0 16px;
-  .amp { font-style: italic; color: #e1a33b; font-weight: 500; }
+  .amp { font-style: italic; color: #e3a83c; font-weight: 500; }
 }
-.cover-alt { font-size: 2.2rem; color: #e1a33b; margin: -6px 0 14px; transform: rotate(-2deg); display: inline-block; }
+.cover-sub .lead { color: #f08a3c; font-weight: 700; font-style: normal; letter-spacing: .02em; }
+.cover-alt { font-family: var(--script); font-size: 2.6rem; color: #d9603e; text-shadow: 0 0 20px rgba(217, 96, 62, .4); margin: -6px 0 14px; transform: rotate(-2deg); display: inline-block; }
 .cover-sub { font-style: italic; font-size: 1.2rem; opacity: .85; max-width: 460px; }
 .actions { max-width: 380px; }
 .btn-paint.big { padding: 10px 22px; font-size: 1.25rem; justify-content: flex-start; }
@@ -161,6 +160,20 @@ function startNew () {
 }
 .howto { max-width: 560px; line-height: 1.6; }
 
+@media (max-width: 599px) {
+  .title-block { padding: 22px 18px; border-radius: 18px; }
+  .cover-inner { padding: 0 18px 40px; gap: 6px; min-height: auto; }
+  .collage { height: 300px !important; width: 300px !important; }
+  .c1 { width: 150px !important; top: 50px !important; }
+  .c2 { width: 130px !important; top: 6px !important; }
+  .c3 { width: 150px !important; left: 75px !important; top: 58px !important; }
+  .cover-title { font-size: 2.6rem; margin: 6px 0 8px; white-space: normal; }
+  .actions { max-width: none; }
+  .btn-paint.big { justify-content: center; }
+  .kicker { font-size: 1.25rem; }
+  .cover-alt { font-size: 2rem; }
+  .signature { display: none; }
+}
 @media (max-width: 900px) {
   .cover-inner { grid-template-columns: 1fr; padding-top: 0; }
   .collage { height: 360px; order: -1; margin: 0 auto; width: 340px; }

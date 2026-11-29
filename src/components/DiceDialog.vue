@@ -4,6 +4,10 @@
       <q-card-section class="text-center q-pb-none">
         <div class="display dice-title">{{ $t('dice.title') }}</div>
         <div class="text-ink-soft q-mt-xs">{{ checkLabel }}</div>
+        <div v-if="!rolled" class="chance-line q-mt-sm">
+          {{ $t('dice.chance') }}: <b>{{ chance }}%</b>
+          <q-linear-progress :value="chance / 100" rounded size="8px" :color="chance >= 70 ? 'positive' : chance >= 40 ? 'accent' : 'primary'" track-color="deep-purple-1" class="q-mt-xs" />
+        </div>
       </q-card-section>
 
       <q-card-section>
@@ -24,7 +28,7 @@
         </div>
 
         <div class="bonus-parts text-center q-mt-sm">
-          <q-chip v-for="(p, i) in bonus.parts" :key="i" dense outline color="brown-6" size="sm">
+          <q-chip v-for="(p, i) in bonus.parts" :key="i" dense outline color="deep-purple-4" size="sm">
             +{{ p.value }} · {{ p.key === 'perk' ? $t(`perks.${p.perk}.name`) : $t('dice.' + p.key) }}
           </q-chip>
         </div>
@@ -67,6 +71,7 @@ const rolled = ref(false)
 
 const bonus = computed(() => props.choice?.dice ? game.diceBonus(props.choice.dice) : { total: 0, parts: [] })
 const total = computed(() => faces.value[0] + faces.value[1] + bonus.value.total)
+const chance = computed(() => props.choice?.dice ? game.chanceFor(props.choice.dice) : 0)
 const success = computed(() => total.value >= (props.choice?.dice?.target || 99))
 const povClass = computed(() => 'pov-' + (props.choice?.dice?.who === 'vanda' ? 'v' : (props.pov || 'j')))
 const checkLabel = computed(() => {
@@ -110,11 +115,12 @@ function accept () {
 <style scoped lang="scss">
 .dice-card { width: 440px; max-width: 94vw; border-top: 6px solid var(--accent); }
 .dice-title { font-size: 2rem; color: var(--accent); }
+.chance-line { max-width: 240px; margin-left: auto; margin-right: auto; font-size: .9rem; }
 .dice-row { min-height: 90px; }
 .die {
   width: 74px; height: 74px; border-radius: 14px;
   background: linear-gradient(145deg, #fffaf0, #eadbc0);
-  box-shadow: 0 6px 14px rgba(60, 30, 20, .25), inset 0 -3px 0 rgba(0, 0, 0, .08), inset 0 0 0 2px var(--accent);
+  box-shadow: 0 6px 14px rgba(40, 20, 18, .25), inset 0 -3px 0 rgba(0, 0, 0, .08), inset 0 0 0 2px var(--accent);
   display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr);
   padding: 10px; position: relative;
   transition: transform .2s;
@@ -123,7 +129,7 @@ function accept () {
 }
 .pip {
   width: 13px; height: 13px; border-radius: 50%; place-self: center;
-  background: radial-gradient(circle at 35% 35%, #e0563a, var(--accent) 70%);
+  background: radial-gradient(circle at 35% 35%, #e86a3a, var(--accent) 70%);
 }
 .p1 { grid-area: 1 / 1; }
 .p2 { grid-area: 1 / 2; }
@@ -146,8 +152,8 @@ function accept () {
 .stat .lbl { font-size: .75rem; color: var(--text-soft); font-family: var(--serif-body); }
 .stat .val { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
 .stat.total .val { font-size: 2.3rem; }
-.stat.ok .val { color: #3f7d4e; }
-.stat.ko .val { color: #a3271c; }
+.stat.ok .val { color: #2e9e6a; }
+.stat.ko .val { color: #c62828; }
 .op { font-size: 1.3rem; color: var(--text-soft); padding-bottom: 6px; }
 .verdict .display { font-size: 2rem; }
 </style>

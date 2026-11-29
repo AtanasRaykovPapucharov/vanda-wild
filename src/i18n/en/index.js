@@ -2,7 +2,9 @@ export default {
   app: {
     title: 'Vanda Wild',
     titleAlt: 'Ванда Дивата',
-    subtitle: 'a gamebook about a mountain, a girl named Jasmine and a painter',
+    subtitle: 'a gamebook about a mountain, and about how you always meet the one you are looking for',
+    subtitleLead: 'a gamebook',
+    subtitleRest: ' about a mountain, and about how you always meet the one you are looking for',
     short: 'Vanda Wild',
     gift: 'A birthday gift for Valentina Grigorova (Vanda Wild)'
   },
@@ -18,24 +20,25 @@ export default {
     home: 'Cover'
   },
   title: {
-    newGame: 'New story',
+    newGame: 'Start the game',
     continue: 'Continue',
     continueAt: 'Chapter {ch} · {pct}% progress',
     howTo: 'How to play',
     language: 'Language',
     confirmNew: 'You will start over. Endings found and your sketchbook stay. Shall we?',
     howToText: [
-      'The story is told sometimes through Jasmine’s eyes, sometimes through Vanda’s. The colour of the page tells you whose voice it is: blue for Jasmine, red and ochre for Vanda.',
-      'At the end of each page you choose what happens. Some choices need a roll of two dice: the sum plus your skill bonus must reach the number of the check.',
-      'Gold coins are luck: spend one to roll the dice again.',
-      'Vanda will give you lessons. Read them, do the task on real paper (or in the in-game sketchbook) and pass the little quiz, so Jasmine’s skills grow and new abilities unlock.',
+      'The story is told sometimes through Jasmine’s eyes, sometimes through Vanda’s. The name at the top of the page and its colour tell you whose voice it is: deep violet for Jasmine, fire red for Vanda.',
+      'At the end of each page you choose what happens next: tap a choice, or press A, B, C (or 1, 2, 3) on the keyboard.',
+      'Some choices need a roll of two dice. Your chance of success is shown next to them. Gold coins let you roll again.',
+      'Vanda will give you lessons, and the “Course” section holds a whole drawing course. Every step makes Jasmine a better painter.',
+      'Made a choice you regret? Step back once. The game saves itself on every page.',
       'There are four endings. Some doors only open with enough love.'
     ]
   },
   pov: { j: 'Jasmine', v: 'Vanda' },
   chapter: 'Chapter {n}',
   chapters: {
-    1: 'The Bowl of Hills',
+    1: 'The Bowl Between the Hills',
     2: 'The Wild One',
     3: 'The Ban',
     4: 'Summer on the Ridge',
@@ -68,6 +71,7 @@ export default {
     master: { name: 'Master Stroke', desc: 'All skills at level 3 or more. +1 on every check.' }
   },
   hud: {
+    open: 'Jasmine’s backpack & skills',
     bond: 'Love',
     coins: 'Gold coins',
     coinsHint: 'One coin = one more roll of the dice',
@@ -88,6 +92,11 @@ export default {
     rose: 'Mateo’s rose'
   },
   story: {
+    stepBack: 'One step back',
+    backHint: 'Undo the last choice',
+    autosaved: 'Saved automatically',
+    chance: '{n}% chance',
+    keyHint: 'key {k}',
     continue: 'Continue',
     locked: 'Locked',
     needs: 'Needs:',
@@ -116,6 +125,7 @@ export default {
     golden: 'Red on Blue'
   },
   dice: {
+    chance: 'Chance of success',
     title: 'Roll the dice',
     roll: 'Roll',
     rolling: 'The dice are rolling…',
@@ -132,6 +142,8 @@ export default {
     failNote: 'Failing is a path too - the story goes on, just differently.'
   },
   toast: {
+    open: 'Open',
+    view: 'View',
     xp: '+{n} {skill}',
     level: '{skill} reached level {n}!',
     perk: 'New ability: {perk}',
@@ -273,6 +285,15 @@ export default {
     next: 'Next step'
   },
   settings: {
+    hue: 'Hue',
+    hueHint: 'Tint of the dark and neutral colours',
+    hue_violet: 'Violet',
+    hue_plum: 'Plum',
+    hue_indigo: 'Indigo',
+    hue_raspberry: 'Raspberry',
+    hue_night: 'Night blue',
+    title: 'Settings',
+    top: 'Back to top',
     font: 'Text size',
     theme: 'Theme',
     theme_auto: 'follow system',
@@ -280,6 +301,16 @@ export default {
     theme_light: 'light',
     reset: 'New game',
     language: 'Language'
+  },
+  tips: {
+    ok: 'Got it',
+    hide: 'Hide',
+    storyTitle: 'Welcome to the book!',
+    story: [
+      'Pick what happens next by tapping, or with the A, B, C keys.',
+      'Jasmine’s skills, love and backpack live in the side panel (the three-line button).',
+      'You can always step back once. The game saves itself.'
+    ]
   },
   common: {
     close: 'Close',

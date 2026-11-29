@@ -10,7 +10,7 @@
             <PaintingFrame id="horse-dove" :caption="false" tilt />
           </div>
           <div class="col-12 col-sm-7">
-            <div class="hand kicker">{{ content.dedication.kicker }}</div>
+            <div class="script kicker">{{ content.dedication.kicker }}</div>
             <h2 class="ded-title">{{ content.dedication.title }}</h2>
           </div>
         </div>
@@ -33,7 +33,7 @@ import PaintingFrame from 'components/PaintingFrame.vue'
 
 const c = useContent()
 const content = computed(() => c.value)
-const colors = ['#b3261e', '#e1a33b', '#1f3f78', '#e0563a', '#8fb3d9']
+const colors = ['#cf5230', '#e3a83c', '#1a1210', '#e86a3a', '#e3a83c']
 function petal (i) {
   const r = (n) => ((i * 9301 + n * 49297) % 233280) / 233280
   return {
@@ -51,7 +51,7 @@ function petal (i) {
 <style scoped lang="scss">
 .dedication {
   position: relative; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 0%, rgba(225, 163, 59, .25), transparent 60%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(227, 168, 60, .25), transparent 60%);
 }
 .petals { position: absolute; inset: 0; pointer-events: none; }
 .petal {

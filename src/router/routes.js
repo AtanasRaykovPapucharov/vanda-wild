@@ -1,3 +1,5 @@
+import { SHOW_DEDICATION } from 'src/config'
+
 const routes = [
   { path: '/', name: 'title', component: () => import('pages/TitlePage.vue') },
   {
@@ -13,7 +15,9 @@ const routes = [
       { path: 'sketchbook', name: 'sketchbook', component: () => import('pages/SketchbookPage.vue') },
       { path: 'gallery', name: 'gallery', component: () => import('pages/GalleryPage.vue') },
       { path: 'progress', name: 'progress', component: () => import('pages/ProgressPage.vue') },
-      { path: 'dedication', name: 'dedication', component: () => import('pages/DedicationPage.vue') }
+      SHOW_DEDICATION
+        ? { path: 'dedication', name: 'dedication', component: () => import('pages/DedicationPage.vue') }
+        : { path: 'dedication', name: 'dedication', redirect: { name: 'story' } }
     ]
   },
   { path: '/:catchAll(.*)*', redirect: '/' }

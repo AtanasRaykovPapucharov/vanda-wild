@@ -3,14 +3,14 @@
     <div class="hero paper-card q-pa-lg q-mb-lg">
       <div class="row items-center q-col-gutter-lg">
         <div class="col-12 col-md-8">
-          <div class="hand kicker">{{ $t('course.kicker') }}</div>
+          <div class="script kicker">{{ $t('course.kicker') }}</div>
           <h2 class="page-title q-mb-sm"><span class="brush-underline">{{ text.title }}</span></h2>
           <p class="intro">{{ text.intro }}</p>
           <q-btn v-if="course.nextLesson" class="btn-paint" color="primary" unelevated icon="play_arrow"
             :label="course.total.done ? $t('course.continue') : $t('course.start')" :to="{ name: 'course-lesson', params: { id: course.nextLesson.id } }" />
         </div>
         <div class="col-12 col-md-4 text-center">
-          <q-circular-progress show-value :value="course.total.pct" size="140px" :thickness="0.13" color="primary" track-color="brown-3">
+          <q-circular-progress show-value :value="course.total.pct" size="140px" :thickness="0.13" color="primary" track-color="deep-purple-2">
             <div class="display pct">{{ course.total.pct }}%</div>
           </q-circular-progress>
           <div class="text-caption text-ink-soft q-mt-sm">{{ $t('course.lessonsDone', { n: course.total.lessons, total: COURSE_LESSONS.length }) }}</div>
@@ -86,6 +86,6 @@ const lessonNumber = (id) => COURSE_LESSONS.findIndex(l => l.id === id) + 1
 .l-title { font-size: 1.2rem; font-weight: 700; line-height: 1.15; }
 .steps { display: flex; flex-direction: column; gap: 4px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--text-soft); opacity: .6; }
-.dot.on { background: #3f7d4e; border-color: #3f7d4e; opacity: 1; }
+.dot.on { background: #2e9e6a; border-color: #2e9e6a; opacity: 1; }
 .credit { border-top: 1px dashed var(--line); padding-top: 12px; line-height: 1.6; }
 </style>

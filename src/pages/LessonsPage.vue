@@ -20,7 +20,7 @@
             <template v-if="st(l.id)">
               <div class="row q-gutter-xs q-mt-sm">
                 <q-chip v-for="step in ['read', 'task', 'quiz']" :key="step" dense size="sm"
-                  :color="st(l.id)[step] ? 'positive' : 'brown-2'" :text-color="st(l.id)[step] ? 'white' : 'brown-9'"
+                  :color="st(l.id)[step] ? 'positive' : 'deep-purple-2'" :text-color="st(l.id)[step] ? 'white' : 'deep-purple-5'"
                   :icon="st(l.id)[step] ? 'check' : stepIcon[step]">
                   {{ $t('lessons.' + step) }}
                 </q-chip>

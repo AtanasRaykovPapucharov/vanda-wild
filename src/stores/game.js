@@ -9,6 +9,16 @@ import {
 } from 'src/content/structure'
 
 const KEY = 'vanda-wild:save:v1'
+const UNDO_KEY = 'vanda-wild:undo:v1'
+const MAX_UNDO = 8
+
+/** probability (0..100) that 2d6 + bonus reaches target */
+export function chanceOf (target, bonus) {
+  const need = target - bonus
+  let ok = 0
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b >= need) ok++
+  return Math.round(ok / 36 * 100)
+}
 
 function freshState () {
   return {
@@ -38,6 +48,19 @@ export const useGameStore = defineStore('game', () => {
   const s = ref(load(KEY, freshState()))
   // migrate/repair saves made by older versions
   if (!NODES[s.value.node]) s.value.node = START_NODE
+
+  // ── one-step-back history (snapshots of the save) ──
+  const undo = ref((() => { try { return JSON.parse(window.localStorage.getItem(UNDO_KEY) || '[]') } catch (e) { return [] } })())
+  const canBack = computed(() => undo.value.length > 0)
+  function snapshot () {
+    undo.value.push(JSON.stringify(s.value))
+    if (undo.value.length > MAX_UNDO) undo.value.shift()
+  }
+  function back () {
+    const snap = undo.value.pop()
+    if (snap) s.value = JSON.parse(snap)
+  }
+  watch(undo, v => { try { window.localStorage.setItem(UNDO_KEY, JSON.stringify(v)) } catch (e) { /* full */ } }, { deep: true })
 
   /** queue of UI events (toasts): { type, ...payload } */
   const events = ref([])
@@ -176,12 +199,14 @@ export const useGameStore = defineStore('game', () => {
   /** plain (non-dice) choice */
   function choose (choice) {
     if (!checkReq(choice.req).ok) return false
+    snapshot()
     applyFx(choice.fx)
     goto(choice.to)
     return true
   }
 
   function hubGo (opt) {
+    snapshot()
     s.value.flags['hub_' + opt.loc] = true
     goto(opt.to)
   }
@@ -198,7 +223,17 @@ export const useGameStore = defineStore('game', () => {
   }
 
   /** called by the dice dialog once the player accepts the final result */
+  function exitHub (to) {
+    snapshot()
+    goto(to)
+  }
+
+  function chanceFor (dice) {
+    return chanceOf(dice.target, diceBonus(dice).total)
+  }
+
   function resolveDice (choice, success) {
+    snapshot()
     s.value.rolls.total++
     if (success) s.value.rolls.ok++
     applyFx(choice.fx)
@@ -228,6 +263,7 @@ export const useGameStore = defineStore('game', () => {
   function newGame () {
     s.value = freshState()
     events.value = []
+    undo.value = []
     const meta = useMetaStore()
     meta.playthroughs++
   }
@@ -240,7 +276,7 @@ export const useGameStore = defineStore('game', () => {
   watch(s, (v) => save(KEY, v), { deep: true })
 
   return {
-    s, events, node, nodeId, levels, perks, hubVisited, progress,
+    s, events, node, nodeId, levels, perks, hubVisited, progress, canBack, back, exitHub, chanceFor,
     bonusFor, checkReq, diceBonus, roll2d6, resolveDice, spendCoin,
     choose, goto, hubGo, applyFx, lessonStep, unlockLesson, newGame, wipe
   }

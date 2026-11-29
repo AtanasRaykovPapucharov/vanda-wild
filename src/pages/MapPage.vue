@@ -17,7 +17,7 @@
       <div v-for="l in LOCATIONS" :key="l.id" class="col-12 col-sm-6 col-md-4">
         <div class="paper-card loc-card q-pa-md" :class="{ unknown: !known(l.id), sel: sel === l.id }" @click="sel = l.id">
           <div class="row items-center no-wrap">
-            <q-avatar :color="known(l.id) ? 'primary' : 'grey-5'" text-color="white" size="38px" :icon="known(l.id) ? l.icon : 'help'" />
+            <q-avatar :color="known(l.id) ? 'primary' : 'deep-purple-2'" text-color="white" size="38px" :icon="known(l.id) ? l.icon : 'help'" />
             <div class="q-ml-md col">
               <div class="display loc-name">{{ known(l.id) ? content.locations[l.id].name : $t('map.unknown') }}</div>
               <q-badge v-if="game.node.loc === l.id" color="accent" text-color="dark" :label="$t('map.youAreHere')" />
@@ -67,7 +67,7 @@ function goHub (id) {
 .loc-card.unknown { opacity: .7; }
 .loc-name { font-size: 1.3rem; font-weight: 700; }
 .desc { line-height: 1.55; font-size: .95rem; }
-.lg-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; border: 2px dashed #9b8a74; background: #efe6d5; }
-.lg-dot.known { background: #b3261e; border: 2px solid #fbf6ec; }
-.lg-dot.here { background: transparent; border: 3px solid #e1a33b; }
+.lg-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; border: 2px dashed #a493c2; background: #efe8f7; }
+.lg-dot.known { background: #cf5230; border: 2px solid #fbf6ec; }
+.lg-dot.here { background: transparent; border: 3px solid #e3a83c; }
 </style>

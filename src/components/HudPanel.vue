@@ -24,7 +24,7 @@
     <div class="row justify-between items-center q-mt-sm">
       <Medallion who="j" :size="26" />
       <svg viewBox="0 0 120 20" class="thread" aria-hidden="true">
-        <path :d="threadPath" fill="none" stroke="#b3261e" stroke-width="2" stroke-linecap="round" />
+        <path :d="threadPath" fill="none" stroke="#cf5230" stroke-width="2" stroke-linecap="round" />
       </svg>
       <Medallion who="v" :size="26" />
     </div>
@@ -96,14 +96,14 @@ watch(() => game.s.bond, () => {
 }
 .bond-fill {
   height: 100%; border-radius: 6px;
-  background: linear-gradient(90deg, #1f3f78, #8e2a5a 50%, #b3261e);
+  background: linear-gradient(90deg, hsl(var(--nh), 35%, 40%), #9c3a20 55%, #e8873a);
   transition: width .8s cubic-bezier(.2, .8, .2, 1);
 }
 .bond-mark { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--ochre); border-radius: 2px; }
 .thread { flex: 1; height: 20px; margin: 0 6px; }
 .coin {
   width: 16px; height: 16px; border-radius: 50%; margin-left: -4px;
-  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e1a33b 55%, #a86e12);
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e3a83c 55%, #d9622b);
   border: 1px solid #8a5a0e;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }

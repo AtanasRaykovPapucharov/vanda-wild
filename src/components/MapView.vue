@@ -21,11 +21,14 @@
         </linearGradient>
         <radialGradient id="lakeG" cx=".4" cy=".4" r=".7">
           <stop offset="0" stop-color="#5f8fd0" />
-          <stop offset="1" stop-color="#1f3f78" />
+          <stop offset="1" stop-color="#3b2f5c" />
         </radialGradient>
+        <linearGradient id="cartSun" x1="0" x2="1">
+          <stop offset="0" stop-color="#9c3a20" /><stop offset=".45" stop-color="#cf5230" /><stop offset="1" stop-color="#e3a83c" />
+        </linearGradient>
         <radialGradient id="glow">
-          <stop offset="0" stop-color="#e1a33b" stop-opacity=".7" />
-          <stop offset="1" stop-color="#e1a33b" stop-opacity="0" />
+          <stop offset="0" stop-color="#e3a83c" stop-opacity=".7" />
+          <stop offset="1" stop-color="#e3a83c" stop-opacity="0" />
         </radialGradient>
       </defs>
 
@@ -68,21 +71,22 @@
 
       <!-- trails -->
       <g fill="none" stroke-linecap="round">
-        <path v-for="(tr, i) in trailPaths" :key="'p' + i" :d="tr.d" :stroke="tr.known ? '#7d1a14' : '#9b8a74'" :stroke-opacity="tr.known ? .65 : .35" stroke-width="2.4" stroke-dasharray="1 7" />
+        <path v-for="(tr, i) in trailPaths" :key="'p' + i" :d="tr.d" :stroke="tr.known ? '#9c3a20' : '#a493c2'" :stroke-opacity="tr.known ? .65 : .35" stroke-width="2.4" stroke-dasharray="1 7" />
       </g>
 
       <!-- cartouche -->
-      <g transform="translate(26 26)">
-        <rect width="300" height="74" rx="6" fill="#fbf6ec" stroke="#7d1a14" stroke-opacity=".4" />
-        <text x="16" y="34" class="cart-title">{{ $t('map.title') }}</text>
-        <text x="16" y="56" class="cart-sub">{{ $t('map.subtitle') }}</text>
+      <g transform="translate(22 22)">
+        <rect :width="cartW" height="76" rx="10" fill="#ffffff" fill-opacity=".94" stroke="#cf5230" stroke-opacity=".45" stroke-width="1.5" />
+        <rect :width="cartW" height="6" rx="3" fill="url(#cartSun)" />
+        <text ref="cartTitle" x="18" y="38" class="cart-title">{{ $t('map.title') }}</text>
+        <text ref="cartSub" x="18" y="60" class="cart-sub">{{ $t('map.subtitle') }}</text>
       </g>
 
       <!-- compass -->
       <g transform="translate(935 620)" opacity=".75">
-        <circle r="30" fill="#fbf6ec" stroke="#7d1a14" stroke-opacity=".35" />
-        <path d="M0 -26 L6 0 L0 26 L-6 0 Z" fill="#b3261e" />
-        <path d="M-26 0 L0 5 L26 0 L0 -5 Z" fill="#1f3f78" opacity=".7" />
+        <circle r="30" fill="#fbf6ec" stroke="#9c3a20" stroke-opacity=".35" />
+        <path d="M0 -26 L6 0 L0 26 L-6 0 Z" fill="#cf5230" />
+        <path d="M-26 0 L0 5 L26 0 L0 -5 Z" fill="#3b2f5c" opacity=".7" />
         <text y="-34" text-anchor="middle" class="compass-n">N</text>
       </g>
 
@@ -98,7 +102,7 @@
         <text v-else class="q" text-anchor="middle" dominant-baseline="central" y="2">?</text>
         <text :y="m.id === 'monastery' ? -32 : 40" text-anchor="middle" class="label">{{ m.label }}</text>
         <g v-if="m.done" transform="translate(16 -16)">
-          <circle r="8" fill="#3f7d4e" />
+          <circle r="8" fill="#2e9e6a" />
           <path d="M-4 0 L-1 3 L4 -3" stroke="#fff" stroke-width="2" fill="none" />
         </g>
       </g>
@@ -107,7 +111,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, onMounted, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LOCATIONS, TRAILS } from 'src/content/structure'
 import { useContent } from 'src/content'
@@ -120,7 +124,22 @@ const props = defineProps({
   selectable: { type: Boolean, default: false }
 })
 const emit = defineEmits(['select'])
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// the cartouche grows with its (translated) text so it never overflows
+const cartTitle = ref(null)
+const cartSub = ref(null)
+const cartW = ref(320)
+function measure () {
+  nextTick(() => {
+    try {
+      const w = Math.max(cartTitle.value?.getComputedTextLength() || 0, cartSub.value?.getComputedTextLength() || 0)
+      if (w) cartW.value = Math.ceil(w + 36)
+    } catch (e) { /* not rendered yet */ }
+  })
+}
+onMounted(() => { measure(); document.fonts?.ready?.then(measure) })
+watch(locale, measure)
 const content = useContent()
 const byId = Object.fromEntries(LOCATIONS.map(l => [l.id, l]))
 
@@ -165,7 +184,7 @@ const trees = (() => {
 const houses = (() => {
   const r = rng(9)
   const out = []
-  const roofs = ['#b3261e', '#8e1d16', '#c8541b', '#7d1a14']
+  const roofs = ['#cf5230', '#9c3a20', '#e8873a', '#9c3a20']
   const walls = ['#f6ecd9', '#efe0c4', '#f9f1e2']
   for (let i = 0; i < 60 && out.length < 26; i++) {
     const a = r() * Math.PI * 2
@@ -211,29 +230,29 @@ function onClick (m) {
   overflow: hidden;
   box-shadow: var(--shadow-lift);
   border: 6px solid #fbf6ec;
-  outline: 1px solid rgba(125, 26, 20, .25);
+  outline: 1px solid rgba(184, 29, 22, .25);
   background: #f1e6cc;
 }
 .map-svg { display: block; width: 100%; height: auto; user-select: none; }
-.cart-title { font-family: var(--serif-display); font-weight: 700; font-size: 26px; fill: #7d1a14; }
-.cart-sub { font-family: var(--serif-body); font-style: italic; font-size: 14px; fill: #5b4e49; }
-.compass-n { font-family: var(--serif-display); font-weight: 700; font-size: 16px; fill: #7d1a14; }
+.cart-title { font-family: var(--serif-display); font-weight: 700; font-size: 25px; fill: #9c3a20; }
+.cart-sub { font-family: var(--serif-body); font-style: italic; font-size: 14px; fill: #5e4f7a; }
+.compass-n { font-family: var(--serif-display); font-weight: 700; font-size: 16px; fill: #9c3a20; }
 
 .marker {
-  .dot { fill: #efe6d5; stroke: #9b8a74; stroke-width: 2; stroke-dasharray: 4 4; transition: all .25s; }
-  .q { font-family: var(--serif-display); font-weight: 700; font-size: 22px; fill: #9b8a74; }
+  .dot { fill: #efe8f7; stroke: #a493c2; stroke-width: 2; stroke-dasharray: 4 4; transition: all .25s; }
+  .q { font-family: var(--serif-display); font-weight: 700; font-size: 22px; fill: #a493c2; }
   .mi { font-family: 'Material Icons'; font-size: 22px; fill: #fff8ea; pointer-events: none; }
   .label {
     font-family: var(--serif-display); font-weight: 700; font-size: 19px; fill: #3b2a20;
     paint-order: stroke; stroke: #fbf6ec; stroke-width: 5px; stroke-linejoin: round;
   }
-  &.known .dot { fill: #b3261e; stroke: #fbf6ec; stroke-width: 3; stroke-dasharray: none; }
-  &.option .dot { fill: #1f3f78; }
+  &.known .dot { fill: #cf5230; stroke: #fbf6ec; stroke-width: 3; stroke-dasharray: none; }
+  &.option .dot { fill: #3b2f5c; }
   &.done .dot { fill: #8e7a64; }
   &.clickable { cursor: pointer; }
   &.clickable:hover .dot, &.clickable:focus .dot { transform: scale(1.15); }
   &.clickable:focus { outline: none; }
-  .pulse { fill: none; stroke: #e1a33b; stroke-width: 4; animation: pulse 1.8s ease-out infinite; transform-origin: center; }
+  .pulse { fill: none; stroke: #e3a83c; stroke-width: 4; animation: pulse 1.8s ease-out infinite; transform-origin: center; }
   .glow { animation: glow 2.4s ease-in-out infinite; }
 }
 @keyframes pulse { 0% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.8); } }

@@ -7,7 +7,7 @@
         <span v-for="i in MAX_LEVEL" :key="i" class="pip" :class="{ on: i <= level }" />
       </div>
     </div>
-    <q-linear-progress :value="frac" rounded size="6px" color="primary" track-color="brown-2" class="q-mt-xs" />
+    <q-linear-progress :value="frac" rounded size="6px" color="primary" track-color="deep-purple-2" class="q-mt-xs" />
     <div v-if="!compact" class="row justify-between meta">
       <span>{{ $t('hud.level', { n: level }) }}</span>
       <span>{{ level >= MAX_LEVEL ? $t('hud.max') : $t('hud.xp', { xp, next }) }}</span>

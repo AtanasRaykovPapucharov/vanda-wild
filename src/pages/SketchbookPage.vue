@@ -31,7 +31,7 @@
 
     <div class="row q-col-gutter-lg">
       <!-- left panel -->
-      <div class="col-12 col-md-3">
+      <div class="col-12 col-md-3 sk-panel">
         <div class="paper-card q-pa-md panel">
           <div class="tool-label">{{ $t('sketch.color') }}</div>
           <div class="swatches">
@@ -71,7 +71,7 @@
           <div class="tool-actions">
             <q-btn class="btn-paint" color="primary" unelevated icon="bookmark_add" :label="$t('sketch.save')" @click="saveCanvas" />
             <q-btn class="btn-paint" color="secondary" outline icon="add_a_photo" :label="$t('sketch.upload')" @click="fileInput.click()" />
-            <q-btn flat color="brown-8" icon="download" no-caps :label="$t('sketch.download')" @click="downloadCanvas" />
+            <q-btn flat color="deep-purple-4" icon="download" no-caps :label="$t('sketch.download')" @click="downloadCanvas" />
           </div>
           <input ref="fileInput" type="file" accept="image/*" class="hidden" @change="onUpload">
           <div class="text-caption text-ink-soft q-mt-sm gt-sm">{{ $t('sketch.shortcuts') }}</div>
@@ -79,7 +79,7 @@
       </div>
 
       <!-- canvas + reference -->
-      <div class="col-12 col-md-9">
+      <div class="col-12 col-md-9 sk-canvas">
         <div class="row q-col-gutter-md">
           <div :class="refSrc && refMode === 'side' ? 'col-12 col-lg-8' : 'col-12'">
             <div class="easel">
@@ -90,7 +90,7 @@
                 <canvas ref="live" :width="W" :height="H" class="cv live" :style="liveStyle" :class="'cur-' + tool"
                   @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @pointerleave="up" />
                 <svg v-if="guide !== 'none'" class="guides" viewBox="0 0 1200 900" preserveAspectRatio="none">
-                  <g stroke="#1f6fd1" stroke-opacity=".55" stroke-width="2" fill="none">
+                  <g stroke="#4e7fe0" stroke-opacity=".55" stroke-width="2" fill="none">
                     <template v-if="guide === 'thirds'"><line x1="400" y1="0" x2="400" y2="900" /><line x1="800" y1="0" x2="800" y2="900" /><line x1="0" y1="300" x2="1200" y2="300" /><line x1="0" y1="600" x2="1200" y2="600" /></template>
                     <template v-if="guide === 'grid'"><line v-for="i in 3" :key="'v' + i" :x1="i * 300" y1="0" :x2="i * 300" y2="900" /><line v-for="i in 3" :key="'h' + i" x1="0" :y1="i * 225" x2="1200" :y2="i * 225" /></template>
                     <template v-if="guide === 'center'"><line x1="600" y1="0" x2="600" y2="900" /><line x1="0" y1="450" x2="1200" y2="450" /><circle cx="600" cy="450" r="12" /></template>
@@ -110,7 +110,7 @@
           <div class="col-12 col-sm-7">
             <div class="paper-card q-pa-md">
               <div class="tool-label"><q-icon name="image" class="q-mr-xs" />{{ $t('sketch.reference') }}</div>
-              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="grey-3" text-color="dark" class="q-mb-sm"
+              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="deep-purple-1" text-color="dark" class="q-mb-sm"
                 :options="[{ value: 'none', label: $t('sketch.refNone') }, { value: 'painting', label: $t('sketch.refPainting') }, { value: 'upload', label: $t('sketch.refUpload') }]" @update:model-value="onRefKind" />
               <div v-if="refKind === 'painting'" class="thumbs q-mb-sm">
                 <img v-for="(p, i) in PAINTINGS" :key="p.id" :src="p.src" :class="{ on: refIndex === i }" :title="content.paintings[p.id].title" alt="" @click="refIndex = i">
@@ -127,7 +127,7 @@
               <div class="tool-label"><q-icon name="timer" class="q-mr-xs" />{{ $t('sketch.gesture') }}</div>
               <div class="text-caption text-ink-soft q-mb-sm">{{ $t('sketch.gestureHint') }}</div>
               <div class="row items-center q-gutter-sm">
-                <q-btn-toggle v-model="gestureSec" dense unelevated rounded toggle-color="secondary" color="grey-3" text-color="dark" :options="[{ value: 30, label: '30s' }, { value: 60, label: '1m' }, { value: 120, label: '2m' }]" :disable="running" />
+                <q-btn-toggle v-model="gestureSec" dense unelevated rounded toggle-color="secondary" color="deep-purple-1" text-color="dark" :options="[{ value: 30, label: '30s' }, { value: 60, label: '1m' }, { value: 120, label: '2m' }]" :disable="running" />
                 <q-btn :color="running ? 'negative' : 'secondary'" unelevated rounded :icon="running ? 'stop' : 'play_arrow'" :label="running ? $t('sketch.stop') : $t('sketch.start')" @click="toggleGesture" />
               </div>
               <div v-if="running || poses" class="timer display q-mt-sm">
@@ -181,6 +181,7 @@ import { useCourseStore } from 'stores/course'
 import { useContent } from 'src/content'
 import { useCourseContent } from 'src/content/course'
 import { PAINTINGS } from 'src/content/structure'
+import { sketchDraft } from 'src/composables/ui'
 
 const $q = useQuasar()
 const { t, locale } = useI18n()
@@ -266,10 +267,20 @@ onMounted(() => {
   ctxM = main.value.getContext('2d', { willReadFrequently: true })
   ctxL = live.value.getContext('2d')
   ctxR = mirror.value.getContext('2d')
+  if (sketchDraft.paper) paper.value = sketchDraft.paper
   fillPaper()
+  if (sketchDraft.dataUrl) {
+    const img = new Image()
+    img.onload = () => ctxM.drawImage(img, 0, 0, W, H)
+    img.src = sketchDraft.dataUrl
+  }
   window.addEventListener('keydown', onKey)
 })
-onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); clearInterval(timer) })
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  clearInterval(timer)
+  try { sketchDraft.dataUrl = main.value.toDataURL('image/png'); sketchDraft.paper = paper.value } catch (e) { /* ignore */ }
+})
 
 function fillPaper () {
   ctxM.save(); ctxM.globalAlpha = 1; ctxM.globalCompositeOperation = 'source-over'
@@ -660,7 +671,7 @@ function del (s) {
 .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; cursor: pointer; opacity: .7; border: 2px solid transparent; flex: none; }
 .thumbs img.on { opacity: 1; border-color: var(--red); }
 .timer { font-size: 2rem; font-weight: 700; color: var(--blue-text); }
-.timer .low { color: #e0563a; }
+.timer .low { color: #e86a3a; }
 .timer .poses { font-size: 1rem; color: var(--text-soft); font-weight: 400; }
 .gallery-h { font-size: 1.8rem; }
 .empty { font-size: 1.6rem; }
@@ -668,7 +679,18 @@ function del (s) {
   background: #fff; padding: 8px 8px 30px; cursor: pointer; box-shadow: var(--shadow-soft);
   transition: transform .2s, box-shadow .2s; position: relative;
   img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eee; }
-  .cap { position: absolute; left: 10px; right: 10px; bottom: 4px; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5b4e49; }
+  .cap { position: absolute; left: 10px; right: 10px; bottom: 4px; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5e4f7a; }
   &:hover { transform: rotate(0) translateY(-3px) !important; box-shadow: var(--shadow-lift); }
+}
+@media (max-width: 1023px) {
+  .sk-panel { order: 2; }
+  .sk-canvas { order: 1; }
+  .panel { position: static; }
+  .tool-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tool-row .q-btn { flex: none; }
+  .easel { padding: 6px; }
+}
+@media (max-width: 599px) {
+  .tool-row .q-btn { padding: 4px; }
 }
 </style>

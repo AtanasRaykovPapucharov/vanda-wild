@@ -2,7 +2,9 @@ export default {
   app: {
     title: 'Vanda la Salvaje',
     titleAlt: 'Vanda Wild',
-    subtitle: 'un librojuego sobre una montaña, una niña llamada Jazmín y una pintora',
+    subtitle: 'un librojuego sobre una montaña y sobre cómo siempre encuentras a quien buscas',
+    subtitleLead: 'un librojuego',
+    subtitleRest: ' sobre una montaña y sobre cómo siempre encuentras a quien buscas',
     short: 'Vanda la Salvaje',
     gift: 'Un regalo de cumpleaños para Valentina Grigorova (Vanda Wild)'
   },
@@ -18,24 +20,25 @@ export default {
     home: 'Portada'
   },
   title: {
-    newGame: 'Nueva historia',
+    newGame: 'Empezar el juego',
     continue: 'Continuar',
     continueAt: 'Capítulo {ch} · {pct}% de progreso',
     howTo: 'Cómo se juega',
     language: 'Idioma',
     confirmNew: 'Vas a empezar de nuevo. Los finales descubiertos y tu cuaderno se quedan. ¿Seguimos?',
     howToText: [
-      'La historia se cuenta a veces con los ojos de Jazmín y a veces con los de Vanda. El color de la página te dice de quién es la voz: azul para Jazmín, rojo y ocre para Vanda.',
-      'Al final de cada página eliges qué pasa. Algunas decisiones piden tirar dos dados: la suma más el bono de tus habilidades debe alcanzar el número de la prueba.',
-      'Las monedas de oro son suerte: con una puedes volver a tirar los dados.',
-      'Vanda te dará lecciones. Léelas, haz la tarea en papel de verdad (o en el cuaderno del juego) y supera el pequeño test, para que crezcan las habilidades de Jazmín y se desbloqueen nuevos talentos.',
+      'La historia se cuenta a veces con los ojos de Jazmín y a veces con los de Vanda. El nombre arriba de la página y su color te dicen de quién es la voz: violeta oscuro para Jazmín, rojo fuego para Vanda.',
+      'Al final de cada página eliges qué pasa: toca una opción o pulsa A, B, C (o 1, 2, 3) en el teclado.',
+      'Algunas decisiones piden tirar dos dados. A su lado verás la probabilidad de éxito. Las monedas de oro te dejan volver a tirar.',
+      'Vanda te dará lecciones, y en la sección «Curso» hay un curso de dibujo completo. Cada paso hace de Jazmín una pintora mejor.',
+      '¿Te arrepientes de una decisión? Puedes volver un paso atrás. El juego se guarda solo en cada página.',
       'Hay cuatro finales. Algunas puertas solo se abren con suficiente cariño.'
     ]
   },
   pov: { j: 'Jazmín', v: 'Vanda' },
   chapter: 'Capítulo {n}',
   chapters: {
-    1: 'El cuenco de colinas',
+    1: 'El cuenco entre colinas',
     2: 'La Salvaje',
     3: 'La prohibición',
     4: 'Verano en la cresta',
@@ -68,6 +71,7 @@ export default {
     master: { name: 'Trazo maestro', desc: 'Todas las habilidades al menos en nivel 3. +1 en todas las pruebas.' }
   },
   hud: {
+    open: 'La mochila y las habilidades de Jazmín',
     bond: 'Cariño',
     coins: 'Monedas de oro',
     coinsHint: 'Una moneda = otra tirada de dados',
@@ -88,6 +92,11 @@ export default {
     rose: 'La rosa de Mateo'
   },
   story: {
+    stepBack: 'Un paso atrás',
+    backHint: 'Deshace la última decisión',
+    autosaved: 'Se guarda automáticamente',
+    chance: '{n}% de probabilidad',
+    keyHint: 'tecla {k}',
     continue: 'Continuar',
     locked: 'Bloqueado',
     needs: 'Necesita:',
@@ -116,6 +125,7 @@ export default {
     golden: 'Rojo sobre azul'
   },
   dice: {
+    chance: 'Probabilidad de éxito',
     title: 'Tira los dados',
     roll: 'Tirar',
     rolling: 'Los dados ruedan…',
@@ -132,6 +142,8 @@ export default {
     failNote: 'Fallar también es un camino: la historia sigue, solo que de otra manera.'
   },
   toast: {
+    open: 'Abrir',
+    view: 'Ver',
     xp: '+{n} {skill}',
     level: '¡{skill} llegó al nivel {n}!',
     perk: 'Nuevo talento: {perk}',
@@ -273,6 +285,15 @@ export default {
     next: 'Siguiente paso'
   },
   settings: {
+    hue: 'Matiz',
+    hueHint: 'Tono de los colores oscuros y neutros',
+    hue_violet: 'Violeta',
+    hue_plum: 'Ciruela',
+    hue_indigo: 'Índigo',
+    hue_raspberry: 'Frambuesa',
+    hue_night: 'Azul noche',
+    title: 'Ajustes',
+    top: 'Arriba',
     font: 'Tamaño del texto',
     theme: 'Tema',
     theme_auto: 'como el sistema',
@@ -280,6 +301,16 @@ export default {
     theme_light: 'claro',
     reset: 'Nueva partida',
     language: 'Idioma'
+  },
+  tips: {
+    ok: 'Entendido',
+    hide: 'Ocultar',
+    storyTitle: '¡Bienvenidos al libro!',
+    story: [
+      'Elige cómo sigue la historia tocando una opción o con las teclas A, B, C.',
+      'Las habilidades, el cariño y la mochila de Jazmín están en el panel lateral (el botón de tres rayas).',
+      'Siempre puedes volver un paso atrás. El juego se guarda solo.'
+    ]
   },
   common: {
     close: 'Cerrar',

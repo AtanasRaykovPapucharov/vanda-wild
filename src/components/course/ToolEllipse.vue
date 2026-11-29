@@ -2,7 +2,7 @@
   <div class="tool">
     <svg viewBox="0 0 640 300" class="svg">
       <rect width="640" height="300" fill="#f4efe6" />
-      <line x1="0" :y1="eyeY" x2="640" :y2="eyeY" stroke="#1f3f78" stroke-dasharray="6 5" />
+      <line x1="0" :y1="eyeY" x2="640" :y2="eyeY" stroke="#3b2f5c" stroke-dasharray="6 5" />
       <text x="634" :y="eyeY - 6" text-anchor="end" class="hz">{{ t('course.tools.ellipse.eye') }}</text>
       <!-- cup: rims change with distance from eye level -->
       <g>
@@ -12,7 +12,7 @@
       </g>
       <!-- ellipse row -->
       <g v-for="(k, i) in [1, 0.75, 0.5, 0.28, 0.1, 0.02]" :key="i" :transform="`translate(${340 + i * 52} 150)`">
-        <ellipse rx="22" :ry="22 * k" fill="none" stroke="#b3261e" stroke-width="2" />
+        <ellipse rx="22" :ry="22 * k" fill="none" stroke="#cf5230" stroke-width="2" />
         <text y="44" text-anchor="middle" class="sm">{{ Math.round(Math.asin(k) * 180 / Math.PI) }}°</text>
       </g>
       <text x="470" y="96" text-anchor="middle" class="sm">{{ t('course.tools.ellipse.row') }}</text>
@@ -37,7 +37,7 @@ const ryBot = computed(() => ry(botY) * 0.8)
 
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); }
-.hz { font: 700 13px var(--serif-display); fill: #1f3f78; }
-.sm { font: 600 12px var(--serif-body); fill: #5b4e49; }
+.hz { font: 700 13px var(--serif-display); fill: #3b2f5c; }
+.sm { font: 600 12px var(--serif-body); fill: #5e4f7a; }
 .lab { font-family: var(--serif-display); font-weight: 700; margin-top: 6px; }
 </style>

@@ -1,7 +1,17 @@
 <template>
   <q-page class="story-page" :class="'pov-' + node.pov" :style="{ '--fs': meta.fontScale }">
     <div class="pov-wash" />
-    <div class="page-wrap page-narrow">
+    <div class="page-wrap page-narrow story-wrap">
+      <!-- tablets & phones: compact status that opens Jasmine's HUD -->
+      <button v-if="!$q.screen.gt.sm" class="status-bar" @click="openHud">
+        <span class="sb-ch">{{ $t('chapter', { n: node.ch }) }}</span>
+        <span class="sb-item"><q-icon name="favorite" color="primary" size="16px" /> {{ game.s.bond }}</span>
+        <span class="sb-item"><q-icon name="toll" color="orange-7" size="16px" /> {{ game.s.coins }}</span>
+        <span class="sb-item sb-skills">
+          <span v-for="k in SKILLS" :key="k" class="sb-skill"><q-icon :name="SKILL_ICONS[k]" size="14px" />{{ game.levels[k] }}</span>
+        </span>
+        <q-icon name="expand_more" size="18px" class="sb-more" />
+      </button>
       <transition name="fade-slide" mode="out-in">
         <article :key="game.nodeId + ':' + locale" class="book-page paper-card">
           <!-- header -->
@@ -10,6 +20,9 @@
               <span>{{ $t('chapter', { n: node.ch }) }}</span>
               <span class="dot">·</span>
               <span class="ch-name">{{ $t('chapters.' + node.ch) }}</span>
+              <span class="ch-dots" aria-hidden="true">
+                <span v-for="i in 8" :key="i" class="cd" :class="{ on: i <= node.ch, now: i === node.ch }" />
+              </span>
             </div>
             <div class="row items-center no-wrap q-mt-md">
               <Medallion :who="node.pov" :size="54" />
@@ -22,6 +35,19 @@
               <q-icon name="place" size="14px" />{{ locName }}
             </div>
           </header>
+
+          <!-- first visit: a gentle how-it-works card -->
+          <transition name="fade-slide">
+            <div v-if="!meta.tipsSeen" class="tips q-mt-md">
+              <div class="row items-center no-wrap q-mb-xs">
+                <q-icon name="tips_and_updates" size="22px" class="q-mr-sm" />
+                <div class="display tips-title col">{{ $t('tips.storyTitle') }}</div>
+                <q-btn flat dense round icon="close" size="sm" :aria-label="$t('tips.hide')" @click="meta.tipsSeen = true" />
+              </div>
+              <ul><li v-for="(tip, i) in tips" :key="i">{{ tip }}</li></ul>
+              <q-btn unelevated rounded dense no-caps color="primary" class="q-px-md" :label="$t('tips.ok')" @click="meta.tipsSeen = true" />
+            </div>
+          </transition>
 
           <!-- illustration -->
           <div v-if="node.art" class="art q-my-lg">
@@ -54,7 +80,7 @@
                 </span>
                 <q-icon v-if="game.hubVisited.includes(o.loc)" name="check_circle" color="positive" size="22px" />
               </button>
-              <button class="choice exit" :disabled="game.hubVisited.length < node.hub.min" @click="game.goto(node.hub.exit); toTop()">
+              <button class="choice exit" :disabled="game.hubVisited.length < node.hub.min" @click="game.exitHub(node.hub.exit); toTop()">
                 <span class="key"><q-icon name="wb_twilight" /></span>
                 <span class="label">{{ text.exit || $t('story.hubExit') }}</span>
                 <q-icon v-if="game.hubVisited.length < node.hub.min" name="lock" size="20px" />
@@ -71,7 +97,7 @@
               <div class="text-caption">{{ $t('story.endingFound', { n: meta.endings.length, total: ENDINGS.length }) }}</div>
             </div>
             <div class="row justify-center q-gutter-sm q-mt-lg">
-              <q-btn class="btn-paint" color="primary" unelevated icon="cake" :label="$t('story.seeDedication')" :to="{ name: 'dedication' }" />
+              <q-btn v-if="SHOW_DEDICATION" class="btn-paint" color="primary" unelevated icon="cake" :label="$t('story.seeDedication')" :to="{ name: 'dedication' }" />
               <q-btn class="btn-paint" color="secondary" outline icon="collections" :label="$t('story.seeGallery')" :to="{ name: 'gallery' }" />
               <q-btn class="btn-paint" color="dark" flat icon="restart_alt" :label="$t('story.playAgain')" @click="restart" />
             </div>
@@ -80,7 +106,7 @@
           <!-- choices -->
           <nav v-else class="choices q-mt-lg">
             <button v-for="(c, i) in node.choices" :key="c.id" class="choice" :class="{ locked: !state(c).ok, dice: !!c.dice }"
-              :disabled="!state(c).ok" @click="pick(c)">
+              :disabled="!state(c).ok" :title="$q.screen.gt.sm ? $t('story.keyHint', { k: letters[i] }) : undefined" @click="pick(c)">
               <span class="key">{{ letters[i] }}</span>
               <span class="label">
                 {{ text.choices?.[c.id] }}
@@ -88,6 +114,7 @@
                   <q-icon name="casino" size="16px" />
                   {{ c.dice.who === 'vanda' ? $t('story.checkVanda', { target: c.dice.target }) : $t('story.check', { skill: $t('skills.' + c.dice.skill), target: c.dice.target }) }}
                   · {{ $t('story.bonus', { n: game.diceBonus(c.dice).total }) }}
+                  <span class="chance" :class="chanceClass(game.chanceFor(c.dice))">{{ $t('story.chance', { n: game.chanceFor(c.dice) }) }}</span>
                 </span>
                 <span v-if="!state(c).ok" class="meta needs">
                   <q-icon name="lock" size="15px" /> {{ $t('story.needs') }} {{ reqText(state(c).missing) }}
@@ -98,7 +125,12 @@
           </nav>
 
           <div class="page-foot">
-            <span>~ {{ game.s.path.length }} ~</span>
+            <q-btn v-if="game.canBack" flat dense no-caps rounded icon="undo" color="deep-purple-3" :label="$t('story.stepBack')" @click="stepBack">
+              <q-tooltip>{{ $t('story.backHint') }}</q-tooltip>
+            </q-btn>
+            <span v-else />
+            <span class="pg">~ {{ game.s.path.length }} ~</span>
+            <span class="saved"><q-icon name="cloud_done" size="15px" /> {{ $t('story.autosaved') }}</span>
           </div>
         </article>
       </transition>
@@ -115,7 +147,11 @@ import { useQuasar } from 'quasar'
 import { useGameStore } from 'stores/game'
 import { useMetaStore } from 'stores/meta'
 import { useContent } from 'src/content'
-import { LOCATIONS, ENDINGS } from 'src/content/structure'
+import { LOCATIONS, ENDINGS, SKILLS, SKILL_ICONS } from 'src/content/structure'
+import { drawerOpen } from 'src/composables/ui'
+import { SHOW_DEDICATION } from 'src/config'
+const openHud = () => { drawerOpen.value = true }
+import { onMounted, onBeforeUnmount } from 'vue'
 import Medallion from 'components/Medallion.vue'
 import PaintingFrame from 'components/PaintingFrame.vue'
 import MapView from 'components/MapView.vue'
@@ -150,6 +186,13 @@ const paragraphs = computed(() => {
 })
 
 const state = (c) => game.checkReq(c.req)
+const { tm, rt } = useI18n()
+const tips = computed(() => tm('tips.story').map(m => rt(m)))
+const chanceClass = (n) => n >= 70 ? 'hi' : n >= 40 ? 'mid' : 'lo'
+function stepBack () {
+  game.back()
+  toTop()
+}
 
 function reqText (missing) {
   return missing.map(m => {
@@ -181,6 +224,18 @@ function onDice (ok) {
   toTop()
 }
 
+// keyboard: A/B/C or 1/2/3 pick a choice
+function onKey (e) {
+  if (diceOpen.value || e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'TEXTAREA'].includes(e.target?.tagName)) return
+  const k = e.key.toLowerCase()
+  const i = '123'.indexOf(k) >= 0 ? '123'.indexOf(k) : 'abc'.indexOf(k)
+  if (i < 0 || !node.value.choices) return
+  const c = node.value.choices[i]
+  if (c && state(c).ok) pick(c)
+}
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+
 function hubSelect (loc) {
   const o = node.value.hub.options.find(x => x.loc === loc)
   if (o && !game.hubVisited.includes(loc)) {
@@ -211,12 +266,17 @@ function restart () {
 }
 .book-page {
   padding: 34px 44px 26px;
-  border-top: 6px solid var(--accent);
   margin-top: 8px;
+  overflow: hidden;
   &::before {
-    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
-    background: linear-gradient(90deg, rgba(90, 60, 30, .10), transparent);
-    border-radius: 6px 0 0 6px; pointer-events: none;
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent) 20%, var(--accent-2) 80%, transparent);
+    pointer-events: none;
+  }
+  &::after {
+    content: ''; position: absolute; inset: -40% -20% auto auto; width: 60%; height: 70%;
+    background: radial-gradient(circle, var(--accent-tint), transparent 70%);
+    pointer-events: none;
   }
 }
 .ribbon {
@@ -264,7 +324,7 @@ function restart () {
   font-size: 1.28em;
   line-height: 1.45;
   color: var(--red-deep);
-  background: linear-gradient(90deg, rgba(225, 163, 59, .14), transparent);
+  background: linear-gradient(90deg, rgba(227, 168, 60, .14), transparent);
   border-left: 3px solid var(--ochre);
   border-radius: 0 8px 8px 0;
   .song-icon { position: absolute; left: 18px; top: 18px; font-size: 1.3em; color: var(--ochre); }
@@ -274,12 +334,12 @@ function restart () {
   line-height: 1.3;
   color: var(--note-text);
   background: var(--note-bg);
-  background-image: repeating-linear-gradient(transparent 0 1.28em, rgba(31, 63, 120, .12) 1.28em calc(1.28em + 1px));
+  background-image: repeating-linear-gradient(transparent 0 1.28em, rgba(47, 47, 56, .12) 1.28em calc(1.28em + 1px));
   padding: 14px 22px;
   margin: 1em 0 1.3em;
   transform: rotate(-.6deg);
-  box-shadow: 0 6px 16px rgba(60, 30, 20, .12);
-  border-left: 3px solid rgba(179, 38, 30, .35);
+  box-shadow: 0 6px 16px rgba(40, 20, 18, .12);
+  border-left: 3px solid rgba(207, 82, 48, .35);
 }
 
 .choices { display: flex; flex-direction: column; gap: 12px; }
@@ -292,9 +352,11 @@ function restart () {
   font-size: calc(1.02rem * var(--fs, 1));
   color: var(--text);
   background: var(--surface-2);
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
-  box-shadow: 0 2px 0 rgba(140, 100, 60, .15);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 0 rgba(60, 40, 35, .15);
   transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
   .key {
     flex: none;
@@ -306,13 +368,13 @@ function restart () {
   }
   .label { flex: 1; line-height: 1.45; }
   .meta { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: .8rem; color: var(--text-soft); font-style: italic; }
-  .needs { color: #a3271c; }
+  .needs { color: #c62828; }
   .arrow { opacity: .25; transition: opacity .2s, transform .2s; }
   &:hover:not(:disabled) {
     transform: translateY(-2px);
     border-color: var(--accent);
     background: var(--surface-hover);
-    box-shadow: 0 8px 18px rgba(60, 30, 20, .12);
+    box-shadow: 0 0 0 1px var(--accent), 0 10px 30px var(--accent-tint), 0 6px 24px rgba(207, 82, 48, .18);
     .arrow { opacity: 1; transform: translateX(3px); color: var(--accent); }
   }
   &:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
@@ -328,17 +390,62 @@ function restart () {
   display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
   padding: 24px 40px;
   color: #fff;
-  background: linear-gradient(135deg, var(--wine), var(--red) 55%, var(--blue));
+  background: var(--sunset);
   border-radius: 14px;
   box-shadow: var(--shadow-lift);
   .display { font-size: 1.1rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
   .ending-title { font-size: 2.2rem; letter-spacing: .01em; text-transform: none; opacity: 1; color: #ffe1a8; }
 }
 
-.page-foot { text-align: center; margin-top: 26px; font-family: var(--serif-display); color: var(--text-soft); opacity: .6; }
+.page-foot {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  margin-top: 26px; color: var(--text-soft);
+  .pg { font-family: var(--serif-display); opacity: .6; }
+  .saved { justify-self: end; font-size: .75rem; opacity: .7; display: inline-flex; align-items: center; gap: 4px; }
+  > :first-child { justify-self: start; }
+}
+.ch-dots { display: inline-flex; gap: 4px; margin-left: 10px; }
+.cd { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .3s; }
+.cd.on { background: var(--accent); opacity: .45; }
+.cd.now { opacity: 1; transform: scale(1.25); }
+.tips {
+  padding: 14px 16px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid var(--line); color: var(--text);
+  ul { margin: 4px 0 10px; padding-left: 1.2em; line-height: 1.55; font-size: .95rem; }
+  .q-icon { color: var(--red); }
+}
+.tips-title { font-size: 1.25rem; font-weight: 700; }
+.chance {
+  margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-style: normal; font-weight: 700; font-size: .72rem;
+  &.hi { background: rgba(46, 158, 106, .15); color: #2e9e6a; }
+  &.mid { background: rgba(227, 168, 60, .16); color: #d9622b; }
+  &.lo { background: rgba(207, 82, 48, .12); color: #cf5230; }
+}
 
+.status-bar {
+  appearance: none; border: 1px solid var(--line); cursor: pointer; font: inherit; color: var(--text);
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 8px 14px; margin-bottom: 10px; border-radius: 30px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  .sb-ch { font-family: var(--serif-display); font-weight: 700; color: var(--heading); white-space: nowrap; }
+  .sb-item { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-size: .9rem; }
+  .sb-skills { gap: 8px; margin-left: auto; color: var(--text-soft); }
+  .sb-skill { display: inline-flex; align-items: center; gap: 1px; font-size: .8rem; }
+  .sb-more { color: var(--text-soft); }
+}
 @media (max-width: 599px) {
-  .book-page { padding: 24px 18px 18px; }
+  .story-wrap { padding: 8px 0 24px; }
+  .status-bar { margin: 0 10px 8px; width: calc(100% - 20px); gap: 10px; padding: 7px 12px; }
+  .sb-skills .sb-skill:nth-child(n+4) { display: none; }
+  .ch-dots { display: none; }
+  .page-foot .saved { font-size: 0; gap: 0; }
+  .page-foot .saved .q-icon { font-size: 18px !important; }
+  .book-page { padding: 22px 16px 18px; border-radius: 0; border-left: 0; border-right: 0; margin-top: 0; }
+  .book-page::before { display: none; }
+  .choice { padding: 14px 12px; gap: 12px; }
+  .choice .key { width: 34px; height: 34px; }
   .node-title { font-size: calc(1.8rem * var(--fs, 1)); }
   .loc-chip { margin-left: 0; }
   .prose { font-size: calc(1.04rem * var(--fs, 1)); }

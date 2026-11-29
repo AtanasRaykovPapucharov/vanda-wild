@@ -11,7 +11,7 @@
         <h1 class="l-h1">{{ lt.title }}</h1>
         <div class="row items-center q-gutter-sm">
           <q-chip dense color="primary" text-color="white" :icon="SKILL_ICONS[lesson.skill]">{{ $t('skills.' + lesson.skill) }}</q-chip>
-          <q-chip dense outline color="brown-6">{{ $t('lessons.steps', { n: course.stepsDone(id) }) }}</q-chip>
+          <q-chip dense outline color="deep-purple-4">{{ $t('lessons.steps', { n: course.stepsDone(id) }) }}</q-chip>
         </div>
       </header>
 

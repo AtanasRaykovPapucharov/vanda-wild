@@ -55,17 +55,17 @@ const found = computed(() => game.s.paintings)
 </script>
 
 <style scoped lang="scss">
-.gallery-page { background: #4a1310; }
+.gallery-page { background: #0e0a0a; }
 .wall {
   min-height: 100%;
   padding: 10px 0 60px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 210, 150, .18), transparent 55%),
+    radial-gradient(ellipse at 50% 0%, rgba(232, 135, 58, .22), transparent 55%),
     var(--noise),
-    linear-gradient(180deg, #5a1712, #3d0f0c);
+    linear-gradient(180deg, #1a1110, #0e0a0a);
   color: #f6e6cf;
 }
-.poster-kicker { font-family: var(--hand); font-size: 2rem; color: #ffcf8a; }
+.poster-kicker { font-family: var(--hand); font-size: 2rem; color: #ffd2b8; }
 .poster-title { font-size: clamp(2.6rem, 6vw, 4.4rem); color: #fff2dc; font-weight: 700; }
 .poster-sub { font-style: italic; opacity: .8; }
 

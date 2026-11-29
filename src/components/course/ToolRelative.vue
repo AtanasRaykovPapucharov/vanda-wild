@@ -5,7 +5,7 @@
       <rect x="300" y="0" width="300" height="220" :fill="reveal ? '#8a8a8a' : '#111'" class="bg" />
       <rect x="110" y="70" width="80" height="80" fill="#8a8a8a" />
       <rect x="410" y="70" width="80" height="80" fill="#8a8a8a" />
-      <rect v-if="reveal" x="190" y="100" width="220" height="20" fill="#8a8a8a" stroke="#e1a33b" stroke-dasharray="4 4" />
+      <rect v-if="reveal" x="190" y="100" width="220" height="20" fill="#8a8a8a" stroke="#e3a83c" stroke-dasharray="4 4" />
     </svg>
     <div class="row items-center q-gutter-md q-mt-sm">
       <q-toggle v-model="reveal" :label="t('course.tools.relative.reveal')" color="primary" />
