@@ -1,0 +1,37 @@
+{
+  "name": "vanda-wild-gamebook",
+  "version": "1.0.0",
+  "description": "Ванда Дивата (Vanda Wild): книга-игра и курс по рисуване",
+  "productName": "Ванда Дивата (Vanda Wild)",
+  "author": "A birthday gift for Vanda Wild",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "check:story": "node scripts/check-story.mjs",
+    "postinstall": "quasar prepare"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.0",
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/lora": "^5.2.0",
+    "@quasar/extras": "^1.17.0",
+    "pinia": "^3.0.0",
+    "quasar": "^2.18.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.1.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@intlify/unplugin-vue-i18n": "^6.0.0",
+    "@quasar/app-vite": "^2.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "sass-embedded": "^1.83.0"
+  },
+  "engines": {
+    "node": "^28 || ^26 || ^24 || ^22 || ^20 || ^18",
+    "npm": ">= 6.13.4"
+  }
+}

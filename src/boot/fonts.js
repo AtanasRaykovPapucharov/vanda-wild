@@ -1,0 +1,23 @@
+import { defineBoot } from '#q-app/wrappers'
+// Self-hosted fonts with Cyrillic + Latin subsets (works offline)
+import '@fontsource/cormorant-garamond/cyrillic-500.css'
+import '@fontsource/cormorant-garamond/cyrillic-600.css'
+import '@fontsource/cormorant-garamond/cyrillic-700.css'
+import '@fontsource/cormorant-garamond/cyrillic-500-italic.css'
+import '@fontsource/cormorant-garamond/latin-500-italic.css'
+import '@fontsource/cormorant-garamond/latin-500.css'
+import '@fontsource/cormorant-garamond/latin-600.css'
+import '@fontsource/cormorant-garamond/latin-700.css'
+import '@fontsource/cormorant-garamond/latin-ext-600.css'
+import '@fontsource/lora/cyrillic-400.css'
+import '@fontsource/lora/cyrillic-400-italic.css'
+import '@fontsource/lora/cyrillic-600.css'
+import '@fontsource/lora/latin-400.css'
+import '@fontsource/lora/latin-400-italic.css'
+import '@fontsource/lora/latin-600.css'
+import '@fontsource/lora/latin-ext-400.css'
+import '@fontsource/caveat/cyrillic-500.css'
+import '@fontsource/caveat/latin-500.css'
+import '@fontsource/caveat/latin-ext-500.css'
+
+export default defineBoot(() => {})
