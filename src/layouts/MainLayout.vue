@@ -16,7 +16,7 @@
 
         <!-- center: the links -->
         <nav v-if="!isPhone" class="hdr-center" :aria-label="$t('nav.story')">
-          <q-tabs dense no-caps inline-label shrink class="hdr-tabs" active-color="accent" indicator-color="transparent" outside-arrows mobile-arrows>
+          <q-tabs dense no-caps inline-label shrink class="hdr-tabs" indicator-color="transparent" outside-arrows mobile-arrows>
             <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="wide ? $t('nav.' + tab.label) : undefined" exact>
               <q-tooltip v-if="!wide">{{ $t('nav.' + tab.label) }}</q-tooltip>
               <q-badge v-if="tab.badge" floating color="primary" text-color="white" rounded>{{ tab.badge }}</q-badge>
@@ -55,10 +55,16 @@
                     <q-item-label>{{ $t('settings.hue') }}</q-item-label>
                     <q-item-label caption>{{ $t('settings.hueHint') }}</q-item-label>
                     <div class="hue-row q-mt-sm">
-                      <button v-for="h in HUES" :key="h.id" type="button" class="hue-dot" :class="{ on: Math.abs(meta.hue - h.v) < 3 }"
-                        :style="{ background: `linear-gradient(135deg, hsl(${h.v}, 45%, 70%), hsl(${h.v}, 45%, 22%))` }" :title="$t('settings.hue_' + h.id)" @click.stop="meta.hue = h.v" />
+                      <button v-for="h in HUES" :key="h.id" type="button" class="hue-dot" :class="{ on: meta.hue === h.nh && meta.accentHue === h.ah }"
+                        :style="{ background: `linear-gradient(135deg, hsl(${h.nh}, 40%, 24%) 0 48%, hsl(${h.ah}, 58%, 48%) 52% 100%)` }"
+                        :aria-label="$t('settings.hue_' + h.id)" @click.stop="pickHue(h)">
+                        <q-tooltip>{{ $t('settings.hue_' + h.id) }}</q-tooltip>
+                      </button>
                     </div>
-                    <q-slider v-model="meta.hue" :min="200" :max="350" :step="1" dense color="primary" class="q-mt-xs hue-slider" @click.stop />
+                    <div class="hue-lbl q-mt-sm">{{ $t('settings.hueBg') }}</div>
+                    <q-slider v-model="meta.hue" :min="0" :max="359" :step="1" dense color="primary" class="hue-slider" @click.stop />
+                    <div class="hue-lbl">{{ $t('settings.hueAccent') }}</div>
+                    <q-slider v-model="meta.accentHue" :min="0" :max="359" :step="1" dense color="primary" class="hue-slider" @click.stop />
                   </q-item-section>
                 </q-item>
                 <q-separator spaced />
@@ -138,7 +144,14 @@ const drawer = drawerOpen
 const isPhone = computed(() => $q.screen.lt.sm)
 const wide = computed(() => $q.screen.width >= 1440)
 const howTo = ref(false)
-const HUES = [{ id: 'violet', v: 275 }, { id: 'plum', v: 300 }, { id: 'indigo', v: 250 }, { id: 'raspberry', v: 330 }, { id: 'night', v: 225 }]
+const HUES = [
+  { id: 'seasons', nh: 275, ah: 14 }, { id: 'terracotta', nh: 14, ah: 14 }, { id: 'crimson', nh: 352, ah: 356 },
+  { id: 'raspberry', nh: 330, ah: 336 }, { id: 'plum', nh: 300, ah: 308 }, { id: 'violet', nh: 275, ah: 280 },
+  { id: 'indigo', nh: 250, ah: 248 }, { id: 'night', nh: 225, ah: 218 }, { id: 'ocean', nh: 205, ah: 198 },
+  { id: 'teal', nh: 180, ah: 176 }, { id: 'forest', nh: 140, ah: 138 }, { id: 'olive', nh: 75, ah: 62 },
+  { id: 'amber', nh: 30, ah: 30 }
+]
+function pickHue (h) { meta.hue = h.nh; meta.accentHue = h.ah }
 
 const openLessons = computed(() => Object.values(game.s.lessons).filter(l => !(l.read && l.task && l.quiz)).length)
 
@@ -180,8 +193,8 @@ function confirmNew () {
 .hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
 .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; margin: 0 18px 0 4px; min-width: 0; }
 .brand {
-  font-family: var(--script); font-size: 1.8rem; line-height: 1; white-space: nowrap; color: #d9603e;
-  text-shadow: 0 0 18px rgba(217, 96, 62, .35);
+  font-family: var(--script); font-size: 1.8rem; line-height: 1; white-space: nowrap; color: var(--red-hi);
+  text-shadow: 0 0 18px hsla(var(--ah), 68%, 55%, .35);
   transform: rotate(-3deg) translateY(1px);
 }
 .hdr-tabs {
@@ -189,26 +202,39 @@ function confirmNew () {
   :deep(.q-tab) { min-height: 42px; padding: 0 12px; border-radius: 20px; margin: 0 1px; opacity: .8; transition: background .2s, opacity .2s, color .2s; }
   :deep(.q-tab__label) { font-family: var(--script); font-weight: 400; font-size: 1.32rem; letter-spacing: .01em; }
   :deep(.q-tab__icon) { font-size: 20px; }
-  :deep(.q-tab--active) { opacity: 1; background: rgba(227, 168, 60, .14); }
-  :deep(.q-tab:hover) { opacity: 1; background: rgba(244, 232, 207, .08); }
+  :deep(.q-tab--active) { opacity: 1; color: hsl(calc(var(--ah) + 6), 88%, 70%); background: hsla(var(--ah), 70%, 52%, .2); box-shadow: inset 0 0 0 1px hsla(var(--ah), 80%, 65%, .25); }
+  :deep(.q-tab:hover) { opacity: 1; background: hsla(var(--ah), 60%, 60%, .1); }
 }
-.hue-row { display: flex; gap: 8px; }
+.hue-row { display: grid; grid-template-columns: repeat(7, 26px); gap: 9px; }
+.hue-lbl { font-size: .74rem; opacity: .8; margin-top: 4px; }
 .hue-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--glass-border); cursor: pointer; transition: transform .15s; }
-.hue-dot.on { transform: scale(1.18); border-color: var(--red); box-shadow: 0 0 0 2px rgba(207, 82, 48, .25); }
-.hue-slider :deep(.q-slider__track) { background: linear-gradient(90deg, hsl(200, 45%, 45%), hsl(250, 45%, 45%), hsl(300, 45%, 45%), hsl(350, 45%, 45%)) !important; }
+.hue-dot.on { transform: scale(1.18); border-color: var(--red); box-shadow: 0 0 0 2px hsla(var(--ah), 62%, 50%, .25); }
+.hue-slider :deep(.q-slider__track) { background: linear-gradient(90deg, hsl(0, 55%, 45%), hsl(60, 55%, 45%), hsl(120, 55%, 45%), hsl(180, 55%, 45%), hsl(240, 55%, 45%), hsl(300, 55%, 45%), hsl(359, 55%, 45%)) !important; }
 .settings-menu :deep(.q-item__label--header) { font-family: var(--script); font-weight: 400; font-size: 1.35rem; color: var(--gold); }
 @media (max-width: 599px) {
   .brand { font-size: 1.55rem; }
 }
 :deep(.q-drawer) {
-  /* the terracotta column with black ink strokes, like on Vanda's own site */
-  background: url('../assets/textures/ink-scribbles.svg') center top / 640px auto repeat-y, radial-gradient(ellipse at 30% 0%, #d8684a, transparent 60%), var(--drawer) !important;
-  --text: #fff3e4; --text-soft: #ffdcc6; --heading: #fff3e4; --blue-text: #fff3e4;
-  --red: #1a0b06; --red-deep: #1a0b06; --track: rgba(26, 11, 6, .3); --line: rgba(26, 11, 6, .28);
-  --surface-2: rgba(255, 240, 225, .14); --glass-border: rgba(255, 230, 210, .28);
+  /* the coloured column with black ink strokes, like on Vanda's own site; follows the accent hue */
+  background:
+    url('../assets/textures/ink-scribbles.svg') center top / 640px auto repeat-y,
+    radial-gradient(ellipse at 20% 0%, hsla(calc(var(--ah) + 4), 70%, 52%, .55), transparent 60%),
+    linear-gradient(180deg, hsl(var(--ah), 52%, 42%) 0%, hsl(var(--ah), 54%, 29%) 100%) !important;
+  --text: #fff6ea; --text-soft: #f6dcc8; --heading: #fff6ea; --blue-text: #fff6ea; --ink-soft: #f1d6c2;
+  --red: #ffd27a; --red-deep: rgba(255, 236, 205, .6); --orange: #ffd27a;
+  --track: rgba(0, 0, 0, .32); --line: rgba(255, 236, 214, .18);
+  --surface-2: rgba(0, 0, 0, .22); --glass-border: rgba(255, 230, 210, .22);
   color: var(--text);
-  .q-linear-progress { color: #fff1dc !important; }
-  .q-separator { background: rgba(26, 11, 6, .3); }
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  .text-ink-soft { color: var(--ink-soft) !important; }
+  .text-primary { color: #ffd27a !important; }
+  .q-linear-progress { color: #ffd27a !important; }
+  .q-linear-progress__track { background: rgba(0, 0, 0, .38) !important; opacity: 1 !important; }
+  .q-separator { background: rgba(255, 236, 214, .2); }
+  .pip { border-color: rgba(255, 236, 205, .7) !important; }
+  .pip.on { background: #ffd27a !important; border-color: #ffd27a !important; box-shadow: 0 0 6px rgba(255, 210, 122, .6); }
+  .bond-fill { background: linear-gradient(90deg, #f6dcc8, #ffd27a) !important; }
+  .item-chip { background: rgba(0, 0, 0, .25) !important; border-color: rgba(255, 236, 214, .25) !important; color: #fff6ea !important; }
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
   border-right: 1px solid var(--glass-border);

@@ -35,6 +35,6 @@ const current = computed(() => LOCALES.find(l => l.code === meta.locale) || LOCA
   transition: background .2s, color .2s, opacity .2s;
 }
 .lang:hover { opacity: 1; }
-.lang.on { background: #cf5230; color: #fff; opacity: 1; box-shadow: 0 2px 6px rgba(207, 82, 48, .35); }
+.lang.on { background: var(--red); color: #fff; opacity: 1; box-shadow: 0 2px 6px hsla(var(--ah), 62%, 50%, .35); }
 .lang-compact { font-family: var(--sans); font-weight: 600; letter-spacing: .06em; padding: 0 4px; }
 </style>

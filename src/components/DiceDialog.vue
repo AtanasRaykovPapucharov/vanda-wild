@@ -129,7 +129,7 @@ function accept () {
 }
 .pip {
   width: 13px; height: 13px; border-radius: 50%; place-self: center;
-  background: radial-gradient(circle at 35% 35%, #e86a3a, var(--accent) 70%);
+  background: radial-gradient(circle at 35% 35%, var(--red-hi), var(--accent) 70%);
 }
 .p1 { grid-area: 1 / 1; }
 .p2 { grid-area: 1 / 2; }

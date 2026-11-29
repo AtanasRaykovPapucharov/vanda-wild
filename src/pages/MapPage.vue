@@ -68,6 +68,6 @@ function goHub (id) {
 .loc-name { font-size: 1.3rem; font-weight: 700; }
 .desc { line-height: 1.55; font-size: .95rem; }
 .lg-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; border: 2px dashed #a493c2; background: #efe8f7; }
-.lg-dot.known { background: #cf5230; border: 2px solid #fbf6ec; }
+.lg-dot.known { background: var(--red); border: 2px solid #fbf6ec; }
 .lg-dot.here { background: transparent; border: 3px solid #e3a83c; }
 </style>

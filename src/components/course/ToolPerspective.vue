@@ -103,9 +103,9 @@ const box2 = computed(() => {
 
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); touch-action: none; }
-.guide { stroke: #cf5230; stroke-width: 1; stroke-dasharray: 4 5; opacity: .55; }
+.guide { stroke: var(--red); stroke-width: 1; stroke-dasharray: 4 5; opacity: .55; }
 .vp { cursor: ew-resize; }
-.vpl { font: 700 12px var(--serif-body); fill: #cf5230; }
+.vpl { font: 700 12px var(--serif-body); fill: var(--red); }
 .hz { font: 700 13px var(--serif-display); fill: #3b2f5c; }
 .lab { font-family: var(--serif-display); font-weight: 700; }
 </style>

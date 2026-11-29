@@ -35,6 +35,6 @@ const stroke = (i) => `M4 6 Q 12 ${-2 - (i % 3)} 20 6 T 36 6`
 .lbl { font: 600 13px var(--serif-body); fill: var(--text-soft); }
 .gn { font: 700 13px var(--serif-display); fill: var(--text); }
 .g { cursor: pointer; }
-.g.pick rect { stroke: #cf5230; stroke-width: 3; }
+.g.pick rect { stroke: var(--red); stroke-width: 3; }
 .g.sel rect { stroke: #e3a83c; stroke-width: 4; }
 </style>

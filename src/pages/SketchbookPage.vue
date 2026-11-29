@@ -671,7 +671,7 @@ function del (s) {
 .thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 4px; cursor: pointer; opacity: .7; border: 2px solid transparent; flex: none; }
 .thumbs img.on { opacity: 1; border-color: var(--red); }
 .timer { font-size: 2rem; font-weight: 700; color: var(--blue-text); }
-.timer .low { color: #e86a3a; }
+.timer .low { color: var(--red-hi); }
 .timer .poses { font-size: 1rem; color: var(--text-soft); font-weight: 400; }
 .gallery-h { font-size: 1.8rem; }
 .empty { font-size: 1.6rem; }

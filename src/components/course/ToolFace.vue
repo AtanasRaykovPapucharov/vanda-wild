@@ -60,7 +60,7 @@ const eyeGap = computed(() => eW.value)
 <style scoped>
 .svg { width: 100%; display: block; border-radius: 6px; box-shadow: var(--shadow-soft); }
 .g line { stroke: #3b2f5c; stroke-dasharray: 5 5; opacity: .7; }
-.g line.mid { stroke: #cf5230; opacity: .9; }
+.g line.mid { stroke: var(--red); opacity: .9; }
 .gl { font: 700 13px var(--serif-display); fill: #3b2f5c; }
-.gl.mid { fill: #cf5230; }
+.gl.mid { fill: var(--red); }
 </style>

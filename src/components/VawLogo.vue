@@ -13,9 +13,9 @@
         <stop offset="1" stop-color="#0a0606" />
       </radialGradient>
       <linearGradient :id="id('fire')" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#9c3a20" />
-        <stop offset=".55" stop-color="#cf5230" />
-        <stop offset="1" stop-color="#e8873a" />
+        <stop offset="0" style="stop-color: var(--red-deep, #9c3a20)" />
+        <stop offset=".55" style="stop-color: var(--red, #cf5230)" />
+        <stop offset="1" style="stop-color: var(--orange, #e8873a)" />
       </linearGradient>
     </defs>
 

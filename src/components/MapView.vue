@@ -234,9 +234,9 @@ function onClick (m) {
   background: #f1e6cc;
 }
 .map-svg { display: block; width: 100%; height: auto; user-select: none; }
-.cart-title { font-family: var(--serif-display); font-weight: 700; font-size: 25px; fill: #9c3a20; }
+.cart-title { font-family: var(--serif-display); font-weight: 700; font-size: 25px; fill: var(--red-deep); }
 .cart-sub { font-family: var(--serif-body); font-style: italic; font-size: 14px; fill: #5e4f7a; }
-.compass-n { font-family: var(--serif-display); font-weight: 700; font-size: 16px; fill: #9c3a20; }
+.compass-n { font-family: var(--serif-display); font-weight: 700; font-size: 16px; fill: var(--red-deep); }
 
 .marker {
   .dot { fill: #efe8f7; stroke: #a493c2; stroke-width: 2; stroke-dasharray: 4 4; transition: all .25s; }
@@ -246,7 +246,7 @@ function onClick (m) {
     font-family: var(--serif-display); font-weight: 700; font-size: 19px; fill: #3b2a20;
     paint-order: stroke; stroke: #fbf6ec; stroke-width: 5px; stroke-linejoin: round;
   }
-  &.known .dot { fill: #cf5230; stroke: #fbf6ec; stroke-width: 3; stroke-dasharray: none; }
+  &.known .dot { fill: var(--red); stroke: #fbf6ec; stroke-width: 3; stroke-dasharray: none; }
   &.option .dot { fill: #3b2f5c; }
   &.done .dot { fill: #8e7a64; }
   &.clickable { cursor: pointer; }

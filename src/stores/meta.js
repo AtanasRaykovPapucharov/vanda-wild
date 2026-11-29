@@ -26,6 +26,8 @@ export const useMetaStore = defineStore('meta', () => {
   const theme = ref(saved.mode === 'light' ? 'light' : 'dark') // new key: old saves start in dark
   /** hue (0..360) of every neutral colour; violet by default */
   const hue = ref(Number.isFinite(saved.hue) ? saved.hue : 275)
+  /** hue of the accent: side column, links, buttons; terracotta by default */
+  const accentHue = ref(Number.isFinite(saved.accentHue) ? saved.accentHue : 14)
   function cycleTheme () {
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
   }
@@ -37,7 +39,7 @@ export const useMetaStore = defineStore('meta', () => {
     fontScale.value = Math.min(1.3, Math.max(0.85, +(fontScale.value + d).toFixed(2)))
   }
 
-  watch([locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue], () => {
+  watch([locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue, accentHue], () => {
     save(KEY, {
       locale: locale.value,
       fontScale: fontScale.value,
@@ -46,9 +48,10 @@ export const useMetaStore = defineStore('meta', () => {
       seenIntro: seenIntro.value,
       mode: theme.value,
       tipsSeen: tipsSeen.value,
-      hue: hue.value
+      hue: hue.value,
+      accentHue: accentHue.value
     })
   }, { deep: true })
 
-  return { locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue, cycleTheme, addEnding, bumpFont }
+  return { locale, fontScale, endings, playthroughs, seenIntro, theme, tipsSeen, hue, accentHue, cycleTheme, addEnding, bumpFont }
 })
