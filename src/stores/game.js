@@ -180,6 +180,17 @@ export const useGameStore = defineStore('game', () => {
   function goto (id) {
     const n = NODES[id]
     if (!n) { console.warn('Missing node', id); return }
+    s.value.bridge = null
+    // a hub is shown once: after the first place, the summer walks on
+    // through the places not yet seen, in order, and then leaves the hub
+    if (n.hub && n.hub.options.some(o => s.value.flags['hub_' + o.loc])) {
+      const next = n.hub.options.find(o => !s.value.flags['hub_' + o.loc])
+      if (next) {
+        s.value.flags['hub_' + next.loc] = true
+        return goto(next.to)
+      }
+      return goto(n.hub.exit)
+    }
     s.value.node = id
     s.value.path.push(id)
     if (n.loc && !s.value.locations.includes(n.loc)) {
@@ -201,7 +212,10 @@ export const useGameStore = defineStore('game', () => {
     if (!checkReq(choice.req).ok) return false
     snapshot()
     applyFx(choice.fx)
+    // remember the choice: the next page opens with a sentence or two that follow from it
+    const from = s.value.node
     goto(choice.to)
+    s.value.bridge = { from, choice: choice.id }
     return true
   }
 

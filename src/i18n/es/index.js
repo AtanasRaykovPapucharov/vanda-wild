@@ -41,7 +41,7 @@ export default {
   chapter: 'Capítulo {n}',
   chapters: {
     1: 'El cuenco entre colinas',
-    2: 'La Salvaje',
+    2: 'La salvaje',
     3: 'La prohibición',
     4: 'Verano en la cresta',
     5: 'Un paquete de Japón',
@@ -109,8 +109,8 @@ export default {
     check: 'Prueba: {skill} {target}+',
     checkVanda: 'Prueba de Vanda: {target}+',
     bonus: 'bono +{n}',
-    hubTitle: '¿Dónde pasarás el día?',
-    hubHint: 'Visita al menos {min} lugares. Visitados: {n}',
+    hubTitle: '¿Dónde empieza el verano?',
+    hubHint: 'Elige el primer lugar. Después el verano te llevará por todos los demás, uno tras otro.',
     hubExit: 'El verano sigue…',
     visited: 'visitado',
     ending: 'Final',
@@ -258,7 +258,7 @@ export default {
   },
   gallery: {
     title: 'Rojo sobre azul',
-    subtitle: 'Exposición de Vanda la Salvaje · Casa de Cultura «Probuda», Samodívets',
+    subtitle: 'Exposición de Vanda · Casa de Cultura «Probuda», Samodívets',
     discovered: 'Cuadros descubiertos: {n} de {total}',
     hidden: 'Bajo la tela',
     hiddenHint: 'Este cuadro aún espera que lo descubras en la historia.',

@@ -315,12 +315,12 @@ export default {
       choices: { a: 'Mañana es la excursión al bosque. Cerrar el cuaderno.' }
     },
     kids: {
-      title: 'La leyenda de la Salvaje',
+      title: 'La leyenda de la salvaje',
       text: [
         'Cinco o seis chicos se apiñaban alrededor de un banco. En medio estaba Bobi - pecoso, con la gorra del revés, que obviamente lo sabía todo de todo.',
-        '- Esa de allí arriba es Vanda la Salvaje - dijo, señalando la casita de la cresta. Vive sola con tres lobos y cien gatos. Bebe rakía de un tarro, fuma como una locomotora y pinta con sangre. Todo lo pinta rojo. El año pasado un chico fue a robarle manzanas y ella le gritó algo en español. Desde entonces el chico solo habla español.',
+        '- Esa de allí arriba es Vanda. La salvaje - dijo, señalando la casita de la cresta. Vive sola con tres lobos y cien gatos. Bebe rakía de un tarro, fuma como una locomotora y pinta con sangre. Todo lo pinta rojo. El año pasado un chico fue a robarle manzanas y ella le gritó algo en español. Desde entonces el chico solo habla español.',
         'Los chicos chillaron encantados. Jazmín no. Miró la cresta, donde el humo salía en espiral de la chimenea, y pensó que alguien que lo pinta todo de rojo debe de tener mucho que decir.',
-        '- La Salvaje - repitió en voz baja, y la palabra no le sonó nada temible. Le sonó a nombre de pájaro.'
+        '- La salvaje - repitió en voz baja, y la palabra no le sonó nada temible. Le sonó a nombre de pájaro.'
       ],
       choices: { a: 'Mañana es la excursión al bosque. Acostarse temprano.' }
     },
@@ -409,8 +409,8 @@ export default {
         'La luz del farol la cegó. Detrás había una mujer alta, con el pelo alborotado pegado por la lluvia y un pañuelo rojo. Olía a tabaco, a trementina y a algo horneado. Tres perros daban vueltas a su alrededor y le lamían la cara a Jazmín como si la conocieran de toda la vida.',
         '- Vaya, me he encontrado un gorrión empapado - dijo la mujer. Tenía la voz ronca pero cálida, como una vieja caja de madera. ¿Cómo te llamas, gorrión?',
         '- Jazmín - susurró Jazmín.',
-        '- Jazmín. Muy bien. Una flor que huele más fuerte de noche. - La mujer se quitó el pañuelo y se lo puso sobre los hombros. El pañuelo estaba caliente. Yo soy Vanda. Seguro que ya te han dicho que soy la Salvaje. Te han dicho bien. Venga, súbete a mi espalda: con ese tobillo no se trepa.',
-        'Y Vanda la Salvaje sacó a Jazmín del barranco a cuestas: resoplando, maldiciendo y cantando, exactamente en ese orden.'
+        '- Jazmín. Muy bien. Una flor que huele más fuerte de noche. - La mujer se quitó el pañuelo y se lo puso sobre los hombros. El pañuelo estaba caliente. Yo soy Vanda. Venga, súbete a mi espalda: con ese tobillo no se trepa.',
+        'Y Vanda sacó a Jazmín del barranco a cuestas: resoplando, maldiciendo y cantando, exactamente en ese orden.'
       ],
       ifFlag: {
         vanda_hurt: 'Jazmín vio la sangre en su palma y se asustó. - No es nada - dijo Vanda con un gesto. Para eso son las manos de los pintores: para mancharse.'
@@ -429,6 +429,10 @@ export default {
         a: '- Hoy he visto este caballo en el bosque. ¿Cuál es su historia?',
         b: 'Sacar el cuaderno mojado y enseñar, con timidez, su dibujo.',
         c: 'No decir nada. Solo mirar los cuadros hasta que hierva la sopa.'
+      },
+      after: {
+        b: 'Jazmín sacó el cuaderno mojado y se lo tendió con timidez. Vanda lo tomó con las dos manos, como algo vivo, y lo abrió por el último dibujo.',
+        c: 'Jazmín no dijo nada. Miró los cuadros hasta que hirvió la sopa. Vanda la dejó en paz, pero luego, sin preguntar, cogió el cuaderno mojado de la mesa y lo abrió por el último dibujo.'
       }
     },
     horse_story: {
@@ -458,7 +462,7 @@ export default {
       text: [
         'La despertó un claxon. Frente a la casa estaba el todoterreno del campamento, y frente al todoterreno, la señora Todorova, roja como los cuadros de Vanda, pero de otra manera.',
         '- ¡Te hemos buscado toda la noche! ¡Los de rescate de montaña! ¡La policía! ¡Y tú aquí! Con… con… - Todorova miró a Vanda, que estaba en el umbral en camisón, con una taza de café y un cigarrillo, y no terminó.',
-        '- Con la Salvaje - terminó Vanda por ella. Dígalo, que no muerdo. Hoy no.',
+        '- Con la salvaje - terminó Vanda por ella. Dígalo, que no muerdo. Hoy no.',
         '- Jazmín, al coche. Y no vuelves a venir aquí. Nunca. Este no es lugar para niños.',
         'Vanda dio tal portazo que el cuadro del caballo se torció en la pared. Jazmín subió al todoterreno con lágrimas en los ojos. Pero al arrancar vio que la puerta se abría otra vez. Vanda salió al porche, levantó la mano y gritó algo que el viento trajo a trozos:',
         '- …mi puerta… nunca… ¡se cierra con llave!'
@@ -576,6 +580,10 @@ export default {
       choices: {
         a: 'Tomar a Vanda de la mano y preguntarle cómo eran sus hermanas de pequeñas.',
         b: 'Pintar el lago solo con dos colores: rojo y azul.'
+      },
+      after: {
+        a: 'Jazmín tomó a Vanda de la mano y le preguntó cómo eran sus hermanas de pequeñas. Vanda habló hasta que la luna se escondió tras las rocas del Águila: de las trenzas de la pequeña, de las órdenes de la mediana, de un tarro de mermelada robado. A la vuelta, en la oscuridad, las dos caminaban del brazo como viejas amigas.',
+        b: 'Jazmín pintó el lago solo con rojo y azul. Vanda miró la hoja un buen rato y dijo: «Aquí el azul escucha al rojo. Recuérdalo.» A la mañana siguiente el dibujo colgaba sobre la estufa, sujeto con un clip.'
       }
     },
     square: {
@@ -591,6 +599,10 @@ export default {
       choices: {
         a: 'Correr a contarle a Vanda lo de Mateo (y ver si se sonroja).',
         b: 'Sentarse en el café y esbozar cómo viaja la mirada por «Tango rojo».'
+      },
+      after: {
+        a: 'Jazmín subió corriendo a la cresta y se lo contó todo a Vanda: la coleta, el acento, San Jorge. Vanda resopló que no le interesaban los argentinos, ni con escoba ni sin ella. Pero se le pusieron rojas las orejas, y esa noche preguntó dos veces cómo se llamaba el de la plaza.',
+        b: 'Jazmín se sentó en el café y siguió con el lápiz cómo viaja el ojo por «Tango rojo»: de las caras hacia abajo por el vestido, dentro de la espiral y de vuelta. El dueño le trajo una limonada «invita la casa» y le contó que Vanda se había sentado justo en esa mesa.'
       }
     },
     chitalishte: {
@@ -600,12 +612,16 @@ export default {
         'Llevó a Vanda y a Jazmín a la biblioteca. Sobre las estanterías colgaba un gran cuadro naranja: todo Samodívets, con casas hechas de partituras, un cuervo, gente tocando la trompeta y palabras escritas directamente sobre la pintura. Vanda se lo había regalado a la casa de cultura hacía mucho, cuando aún creía que había vuelto solo para un verano.',
         '- Vanda - dijo el abuelo Petko, colocándose la pajarita. A finales de agosto la casa de cultura cumple cien años. Quiero que hagamos una exposición. Tuya. Todo lo que has pintado aquí. La gente tiene que verlo.',
         'Vanda palideció. Luego se puso roja. Luego sacó un cigarrillo en la casa de cultura, donde no se fuma, y el abuelo Petko hizo como que no veía.',
-        '- No - dijo. La gente hablará. Mis hermanas dirán: ahí está otra vez la Salvaje, presumiendo.',
+        '- No - dijo. La gente hablará. Mis hermanas dirán: ahí está otra vez la salvaje, presumiendo.',
         'Jazmín miraba el cuadro naranja. Un collage. Vanda había pegado sobre el lienzo partituras de verdad, cartas de verdad, trocitos de su vida. Había sido valiente. ¿Por qué ahora tenía miedo?'
       ],
       choices: {
         a: '(Vanda) - He dicho que no. Y da un portazo en la biblioteca.',
         b: '(Vanda) Siente la manita de Jazmín en la suya y dice: «Me lo pensaré».'
+      },
+      after: {
+        a: 'La puerta de la biblioteca se cerró con tal golpe que de las estanterías llovió polvo. El abuelo Petko solo se arregló la pajarita. «Ya vendrá», le dijo a Jazmín. «Vanda primero dice que no y luego piensa.» Durante una semana entera nadie mencionó la exposición.',
+        b: '«Me lo pensaré» quedó flotando en el aire como una promesa. Al salir, el abuelo Petko le guiñó un ojo a Jazmín, y Vanda no dijo nada en toda la subida, apretándole la mano un poco más fuerte de lo necesario.'
       }
     },
     kitchen: {
@@ -615,28 +631,36 @@ export default {
         '- Saudade - dijo Vanda mientras cortaba cebolla. Los portugueses tienen una palabra para esto: echar de menos algo que quizá nunca tuviste. Nunca he estado en Lisboa. Pero cuando cocino, estoy allí. Calles empinadas, tranvías amarillos y, abajo, el océano. Y una muchacha sentada en la barandilla con un laúd, cantando.',
         'Se secó las manos en el delantal y sacó de un cajón un dibujo: una muchacha de pelo largo con un laúd, frente al mar, dibujada con miles de líneas negras finísimas. «Canción junto al mar». - Lo dibujé sin haber visto nunca aquel mar. Solo con negro. Mira: la luz está donde no dibujé nada.',
         'Luego descolgó la guitarra de la pared. Tocaba torcido, con tres acordes y medio, pero de una manera que Jazmín no había oído nunca, como si la guitarra fuera una vieja amiga que discute con ella. Y cantó en español, con voz grave y ronca:',
-        '♪ Me llaman la Salvaje,\nla loca del pincel;\npinto caballos rojos\npa’ no llorar por él.',
+        '♪ Me llaman la salvaje,\nla loca del pincel;\npinto caballos rojos\npa’ no llorar por él.',
         '- Es para mi hijo - dijo Vanda. Está en Japón. Las escribo al estilo de Chavela Vargas, una mexicana grandísima: cantaba como si bebiera con el diablo y le ganara.'
       ],
       choices: {
         a: 'Cantar con ella, aunque no se sepa la letra.',
         b: 'Dibujar la cebolla del alféizar: dónde está la luz y dónde la oscuridad.'
+      },
+      after: {
+        a: 'Jazmín cantó con ella sin saberse la letra, solo «la-la» y «pincel», y Vanda se rio tanto que tuvo que dejar la guitarra. Las alubias casi se queman. Desde esa noche, la canción de los caballos rojos fue de las dos.',
+        b: 'Jazmín dibujó la cebolla del alféizar: clara donde la toca el sol, oscura donde la cebolla se hace su propia sombra. Vanda asintió. «¿Ves? La luz está donde no has dibujado nada.» Y las alubias seguían hirviendo a fuego lento.'
       }
     },
 
     // ── Capítulo 5 ──────────────────────────────────────────
     mare: {
-      title: 'La yegua Vanda Wild',
+      title: 'Vanda la Salvaje',
       text: [
         'El sábado Vanda «cerró con llave» el taller - es decir, cerró la puerta, porque llave no había - y llevó a Jazmín al prado del abuelo Stoyán. Los perros corrían delante. La gata Ocre se quedó a vigilar la casa con desprecio.',
         'Bajo la gran haya pastaba una yegua. No era marrón, ni baya, ni alazana. Era roja como las brasas, y la crin le llegaba casi al suelo y ondeaba con la brisa más leve como la llama de una vela.',
-        '- Te presento - dijo Vanda -. Esta es Vanda Wild. Sí, le puse mi nombre. Dos salvajes con un solo nombre, para no discutir cuál es más salvaje. - La yegua resopló y le dio un empujón con el hocico en el hombro, igual que Vanda empujaba a la gente cuando quería que se callara.',
+        '- Te presento - dijo Vanda -. Esta es Vanda la Salvaje. Así me llaman a mí en el pueblo, pero yo no soy salvaje, solo rara. La salvaje es ella. Por eso le di el nombre: que lo lleve quien de verdad se lo merece. - La yegua resopló y le dio un empujón con el hocico en el hombro, igual que Vanda empujaba a la gente cuando quería que se callara.',
         'El abuelo Stoyán se sacó la pipa de la boca. - No deja que nadie la monte. Solo ella. Cuando Vanda se sube a su lomo, no se sabe dónde acaba una y dónde empieza la otra.',
         'Jazmín miró la yegua roja, luego el pelo revuelto y el chal rojo de Vanda, y luego otra vez la yegua. Le picaban los dedos por un lápiz.'
       ],
       choices: {
         a: 'Pedirle a Vanda que la monte.',
         b: 'Dibujar la yegua mientras pasta - rápido, solo con gestos.'
+      },
+      after: {
+        a: 'Vanda no esperó a que se lo pidieran dos veces. Silbó con dos dedos y la yegua levantó la cabeza, como si llevara toda la mañana esperando justo eso.',
+        b: 'Jazmín esbozó la yegua con cinco o seis gestos rápidos: el lomo, el cuello, la crin como una llama. Vanda echó un vistazo al cuaderno. «Bien. Ahora mírala en movimiento», dijo, y silbó con dos dedos.'
       }
     },
     mare_ride: {
@@ -651,6 +675,10 @@ export default {
       choices: {
         a: 'Vanda sube a Jazmín detrás de ella para una vuelta lenta.',
         b: 'Jazmín intenta pintar la fusión solo con rojos y amarillos.'
+      },
+      after: {
+        a: 'Vanda le tendió la mano y subió a Jazmín detrás de ella. Una vuelta lenta, al paso, alrededor de la haya. Jazmín apoyó la mejilla en la espalda de Vanda, la crin le hacía cosquillas en la cara y por un momento tampoco ella supo dónde acababa.',
+        b: 'Jazmín pintó la fusión solo con rojos y amarillos, sin una sola línea negra. De lejos parecía fuego; de cerca, una mujer y una yegua. «Exacto», dijo Vanda. «De lejos, un sentimiento. De cerca, una historia.»'
       }
     },
     letter: {
@@ -794,12 +822,16 @@ export default {
         '- Hace muchos años - continuó la monja - una joven de Samodívets subió hasta aquí y pasó un verano entero restaurando el icono. Estaba ennegrecido por las velas, agrietado. Ella lo salvó. Después vino cada verano, hasta el final de su vida. Y dejó aquí algo. Decía que algún día vendría alguien de su sangre que lo entendería.',
         'Trajo de su celda un cuaderno amarillento atado con un cordel. Vanda lo abrió con unos dedos que no le obedecían.',
         'Dentro estaban los caballos. Rojos. Prados, palomas, el pozo, la higuera. Y en las últimas páginas, tres niñas pequeñas en un lago bajo una luna azul, con un caballo rojo que resopla. Debajo, con tinta desvaída: «Mis nietas. La mayor canta».',
-        'Vanda no supo cuándo se había sentado en el suelo. Toda la vida había creído que pintó «Baño nocturno» de memoria. Y había sido una herencia. Su abuela la había visto. La había visto tal como era: cantando a lomos del caballo. La Salvaje.',
+        'Vanda no supo cuándo se había sentado en el suelo. Toda la vida había creído que pintó «Baño nocturno» de memoria. Y había sido una herencia. Su abuela la había visto. La había visto tal como era: cantando a lomos del caballo. Salvaje.',
         'Jazmín se sentó a su lado en el suelo frío y apoyó la cabeza en su hombro. No dijo nada. No hacía falta.'
       ],
       choices: {
         a: '(Vanda) Fotografiar las páginas y enviárselas a sus hermanas: «La abuela nos vio. A las tres».',
         b: '(Vanda) Apretar el cuaderno contra el pecho y guardarlo, por ahora, solo para ella.'
+      },
+      after: {
+        a: 'Vanda fotografió las páginas una a una, con los dedos temblando, y se las envió a sus hermanas con una sola frase: «La abuela nos vio. A las tres.» Luego se guardó el teléfono en el fondo del bolsillo, como si le diera miedo la respuesta.',
+        b: 'Vanda apretó el cuaderno contra el pecho. «Algunas cosas hay que llevarlas sola primero», dijo, «antes de poder enseñarlas.» La madre Magdalina asintió, como si hubiera esperado justo eso.'
       }
     },
     return: {
@@ -810,7 +842,7 @@ export default {
         '♪ Jazmín, florecita del monte,\nno tengas miedo al color;\nel rojo es la sangre que canta,\nel azul, la noche de Dios.',
         'Luego se detuvo. - Mmm. No está mal. La terminaré.',
         'En la fuente vieja, antes de separarse, Vanda dijo, mirando el cuenco de colinas donde se encendían las primeras ventanas de Samodívets:',
-        '- Haré la exposición. - Luego miró a Jazmín. Y tú vas a enseñar en ella un cuadro tuyo. No discutas. Soy la Salvaje.'
+        '- Haré la exposición. - Luego miró a Jazmín. Y tú vas a enseñar en ella un cuadro tuyo. No discutas. Ya sabes que soy una salvaje.'
       ],
       ifFlag: {
         sisters_msg: 'El móvil de Vanda vibró. Y otra vez. Y luego tres veces seguidas. No lo miró. Pero sonrió durante toda la bajada.'
@@ -882,7 +914,7 @@ export default {
         'Era viernes por la noche y en la plaza había milonga. Las parejas giraban bajo guirnaldas de bombillas, el bandoneón gemía en el altavoz y, en el centro, Mateo enseñaba el paso básico al abuelo Petko.',
         'Vanda cruzó la plaza como una tormenta. - ¿Dónde está? - gritó, y la música pareció detenerse sola. ¿Dónde está mi San Jorge, ladrón con coleta?',
         'Mateo palideció. - Vanda… Yo nunca… ¿Cómo pudiste pensar…?',
-        '- ¡Pude! - Oyó su propia voz, alta, fea, y vio las caras a su alrededor: escandalizadas, curiosas, algunas encantadas. La Salvaje, otra vez rabiando. Algo dentro de ella se encogió.',
+        '- ¡Pude! - Oyó su propia voz, alta, fea, y vio las caras a su alrededor: escandalizadas, curiosas, algunas encantadas. La salvaje, otra vez rabiando. Algo dentro de ella se encogió.',
         'Y justo entonces Jazmín se abrió paso entre la gente, sin aliento, con barro hasta las rodillas: - ¡Vanda! ¡Lo he encontrado! ¡Mecho! ¡Se lo llevó Mecho!'
       ],
       choices: { a: '- ¿¡Mecho!?' }
@@ -904,7 +936,7 @@ export default {
         '- No quería robarlo - dijo Jazmín. Quería protegerlo. Como San Jorge.'
       ],
       ifFlag: {
-        confronted: 'Pero la risa de Vanda se apagó al recordar la plaza. Las caras. Su propia voz. Mateo, pálido. Estuvo mucho rato callada. Luego se levantó, se peinó, se puso una camisa limpia y bajó al pueblo. Encontró a Mateo recogiendo los altavoces. - Me equivoqué - dijo. Solo eso. Para Vanda la Salvaje fue más difícil que toda la subida por las rocas del Águila. - Lo sé - dijo Mateo, y las arruguitas de sus ojos sonrieron. Ahora me debés un baile.'
+        confronted: 'Pero la risa de Vanda se apagó al recordar la plaza. Las caras. Su propia voz. Mateo, pálido. Estuvo mucho rato callada. Luego se levantó, se peinó, se puso una camisa limpia y bajó al pueblo. Encontró a Mateo recogiendo los altavoces. - Me equivoqué - dijo. Solo eso. Para Vanda fue más difícil que toda la subida por las rocas del Águila. - Lo sé - dijo Mateo, y las arruguitas de sus ojos sonrieron. Ahora me debés un baile.'
       },
       ifNotFlag: {
         confronted: 'Por la noche Mateo subió a la cresta, una vez más, con flores. Esta vez, en lugar de agarrar la escoba, Vanda le sirvió un vasito de rakía y le contó lo de Mecho. Mateo se rio hasta atragantarse. - Vení mañana a la milonga - dijo. Solo un baile. Después podés volver a echarme con la escoba.'
@@ -917,19 +949,23 @@ export default {
         'Vanda llevaba veinte años sin bailar. Estaba al borde de la plaza con las manos en los bolsillos, mirando a las parejas como un gato mira el agua.',
         'Mateo se acercó y no dijo nada. Solo le tendió la mano.',
         '- Abrazo - dijo en voz baja cuando por fin ella le puso la mano en el hombro. El tango no son pasos. El tango es escuchar al otro con el pecho. Vos llevás tus cuadros. Acá, dejate llevar. Solo un ratito.',
-        'El bandoneón suspiró. Y Vanda, la Salvaje, que nunca se dejaba llevar por nadie, cerró los ojos… y echó a andar. Primero rígida, luego suave, luego como el agua. Tras los ojos cerrados le aparecieron cuadros que aún no había pintado: una mujer de vestido rojo, envuelta en un viento azul, que gira y gira…',
+        'El bandoneón suspiró. Y Vanda, que nunca se dejaba llevar por nadie, cerró los ojos… y echó a andar. Primero rígida, luego suave, luego como el agua. Tras los ojos cerrados le aparecieron cuadros que aún no había pintado: una mujer de vestido rojo, envuelta en un viento azul, que gira y gira…',
         'Jazmín estaba sentada en los escalones de la casa de cultura con el cuaderno en las rodillas. Miraba bailar a Vanda y tenía ganas de llorar sin saber por qué.'
       ],
       choices: {
         a: '(Vanda) Bailar hasta la última canción y, al final, aceptar la rosa que le ofrece Mateo.',
         b: '(Vanda) Después de un baile, sentarse con Jazmín y dibujar juntas a los bailarines con líneas rápidas de treinta segundos.'
+      },
+      after: {
+        a: 'Vanda bailó hasta la última canción. Cuando paró la música, Mateo le dio una rosa roja y ella, quién sabe por qué, la tomó y se la puso detrás de la oreja. Toda la semana hasta la exposición la rosa estuvo en un tarro en el alféizar.',
+        b: 'Después de un baile, Vanda se sentó junto a Jazmín y las dos dibujaron a los bailarines en treinta segundos cada uno: solo movimiento, sin caras. A medianoche el cuaderno estaba lleno de parejas girando.'
       }
     },
     opening: {
       title: 'Rojo sobre azul',
       text: [
         'El sábado a las seis de la tarde la Casa de Cultura «Probuda» estaba llena como para una boda. Vino todo Samodívets: el abuelo Stoyán con su pipa, el dueño del café, los chicos del campamento con Bobi a la cabeza, la señora Todorova con peinado nuevo. La madre Magdalina mandó con un monje una cesta de higos.',
-        'Sobre la puerta colgaba un cartel rotulado a mano por Jazmín: «ROJO SOBRE AZUL. Vanda la Salvaje. Pinturas». Y dentro, en las paredes, toda la vida de Vanda: el caballo y la paloma, el baño nocturno, la niña de las monedas, el niño protegido, la cuerda, la muchacha del laúd, el tango rojo, el Samodívets naranja y, en el centro, en el lugar de honor, San Jorge, con un ligero olor a longaniza. A su lado, nuevecito, todavía fresco: «Tango azul», una mujer de vestido rojo envuelta en el viento. Vanda lo había pintado en una sola noche, después de la milonga.',
+        'Sobre la puerta colgaba un cartel rotulado a mano por Jazmín: «ROJO SOBRE AZUL. Pinturas de Vanda». Y dentro, en las paredes, toda la vida de Vanda: el caballo y la paloma, el baño nocturno, la niña de las monedas, el niño protegido, la cuerda, la muchacha del laúd, el tango rojo, el Samodívets naranja y, en el centro, en el lugar de honor, San Jorge, con un ligero olor a longaniza. A su lado, nuevecito, todavía fresco: «Tango azul», una mujer de vestido rojo envuelta en el viento. Vanda lo había pintado en una sola noche, después de la milonga.',
         'Y en un rincón, pequeño, con una cartela escrita por el abuelo Petko con letra de calígrafo: el cuadro de Jazmín. La gente se paraba delante. ¡La gente! ¡Se paraba!',
         'La señora Todorova se plantó ante «Baño nocturno» y no se movió en mucho rato. Luego le dijo a Vanda en voz baja: - No lo sabía. Perdóneme. - Vanda la abrazó, y Todorova se puso roja como un cuadro.'
       ],
@@ -959,7 +995,7 @@ export default {
       title: 'Un billete a Tokio',
       text: [
         'Vanda vendió el cuadro. Mateo lloró al descolgarlo de la pared, y entonces Vanda supo que había hecho lo correcto.',
-        'El turno terminó. En la estación de autobuses Vanda abrazó a Jazmín tan fuerte que el cuaderno crujió. - Escríbeme - le dijo. Y dibuja todos los días. Una línea, un aliento. Si no dibujas, me enteraré. Soy la Salvaje.',
+        'El turno terminó. En la estación de autobuses Vanda abrazó a Jazmín tan fuerte que el cuaderno crujió. - Escríbeme - le dijo. Y dibuja todos los días. Una línea, un aliento. Si no dibujas, me enteraré. Ya sabes que soy una salvaje.',
         'En octubre llegó a la gran ciudad un sobre con sellos japoneses. Dentro, una foto: Vanda y un hombre alto con sus mismos ojos bajo una puerta roja, entre una nube de hojas de arce. Y un pequeño dibujo a tinta hecho con una sola línea: una niña con un cuaderno.',
         'Detrás ponía: «Mi hijo dice que tu línea es mejor que la mía. No te lo creas demasiado. Te he dibujado de memoria, lo que significa que te llevo dentro. El verano que viene la puerta no estará cerrada con llave. V.».',
         'Jazmín colgó el dibujo sobre su escritorio. Luego abrió el cuaderno por una página en blanco… y la blancura ya no la asustó.'

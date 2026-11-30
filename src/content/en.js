@@ -318,9 +318,9 @@ export default {
       title: 'The Legend of the Wild One',
       text: [
         'Five or six kids had crowded around a bench. In the middle sat Boby - freckled, his cap on backwards - who obviously knew everything about everything.',
-        '“That one up there is Vanda the Wild,” he said, pointing at the house on the ridge. “She lives alone with three wolves and a hundred cats. Drinks rakia out of a jar, smokes like a steam engine and paints with blood. Everything she paints is red. Last year a boy went up to steal her apples, and she screamed something at him in Spanish. Since then he only speaks Spanish.”',
+        '“That one up there is Vanda. The wild one,” he said, pointing at the house on the ridge. “She lives alone with three wolves and a hundred cats. Drinks rakia out of a jar, smokes like a steam engine and paints with blood. Everything she paints is red. Last year a boy went up to steal her apples, and she screamed something at him in Spanish. Since then he only speaks Spanish.”',
         'The kids squealed with delight. Jasmine didn’t. She looked up at the ridge, where smoke curled from the chimney, and thought that someone who paints everything red must have a lot to say.',
-        '“The Wild One,” she repeated quietly, and the words didn’t sound frightening at all. They sounded like the name of a bird.'
+        '“The wild one,” she repeated quietly, and the words didn’t sound frightening at all. They sounded like the name of a bird.'
       ],
       choices: { a: 'Tomorrow is the forest hike. Go to bed early.' }
     },
@@ -409,8 +409,8 @@ export default {
         'The lantern light blinded her. Behind it stood a tall woman with wild hair plastered by the rain and a red scarf. She smelled of tobacco, of turpentine and of something baked. Three dogs swirled around her and licked Jasmine’s face as if they had known her for ages.',
         '“Well, I’ve found myself a wet little sparrow,” said the woman. Her voice was hoarse but warm, like an old wooden box. “What’s your name, sparrow?”',
         '“Jasmine,” whispered Jasmine.',
-        '“Jasmine. Good. A flower that smells strongest at night.” The woman took off her scarf and wrapped it around Jasmine’s shoulders. The scarf was warm. “I’m Vanda. They’ve probably told you already that I’m the Wild One. They told you right. Come on, climb on my back - no climbing on that ankle.”',
-        'And Vanda the Wild carried Jasmine out of the ravine on her back - puffing, cursing and singing, in exactly that order.'
+        '“Jasmine. Good. A flower that smells strongest at night.” The woman took off her scarf and wrapped it around Jasmine’s shoulders. The scarf was warm. “I’m Vanda. Come on, climb on my back - no climbing on that ankle.”',
+        'And Vanda carried Jasmine out of the ravine on her back - puffing, cursing and singing, in exactly that order.'
       ],
       ifFlag: {
         vanda_hurt: 'Jasmine saw the blood on her palm and flinched. “It’s nothing,” Vanda waved. “That’s what painters’ hands are for: getting dirty.”'
@@ -429,6 +429,10 @@ export default {
         a: '“I saw this horse today, in the forest. What’s its story?”',
         b: 'Take out the wet sketchbook and shyly show her drawing.',
         c: 'Say nothing. Just look at the paintings until the soup boils.'
+      },
+      after: {
+        b: 'Jasmine took out the wet sketchbook and shyly held it out. Vanda took it with both hands, like something alive, and opened it at the last drawing.',
+        c: 'Jasmine said nothing. She looked at the paintings until the soup boiled. Vanda left her in peace, but then, without asking, she picked the wet sketchbook up from the table and opened it at the last drawing.'
       }
     },
     horse_story: {
@@ -458,7 +462,7 @@ export default {
       text: [
         'A car horn woke her. In front of the house stood the camp jeep, and in front of the jeep - Mrs Todorova, as red as Vanda’s paintings, but in a different way.',
         '“We’ve been searching all night! The mountain rescue! The police! And you’re - here! With… with…” Todorova looked at Vanda, who stood in the doorway in her nightgown with a cup of coffee and a cigarette, and didn’t finish.',
-        '“With the Wild One,” Vanda finished for her. “Say it, I won’t bite. Not today.”',
+        '“With the wild one,” Vanda finished for her. “Say it, I won’t bite. Not today.”',
         '“Jasmine, in the car. And you are never coming here again. Ever. This is no place for children.”',
         'Vanda slammed the door so hard that the horse painting went crooked on the wall. Jasmine climbed into the jeep with tears in her eyes. But as they drove off, she saw the door open again. Vanda stepped out onto the porch, raised her hand and shouted something the wind carried down in pieces:',
         '“…my door… is never… locked!”'
@@ -576,6 +580,10 @@ export default {
       choices: {
         a: 'Take Vanda’s hand and ask what her sisters were like as little girls.',
         b: 'Paint the lake with only two colours - red and blue.'
+      },
+      after: {
+        a: 'Jasmine took Vanda’s hand and asked what her sisters had been like as little girls. Vanda talked until the moon slipped behind Eagle Rocks: about the youngest one’s braids, the middle one’s orders, a stolen jar of jam. On the way back, in the dark, the two of them walked arm in arm like old friends.',
+        b: 'Jasmine painted the lake in only red and blue. Vanda looked at the page for a long time and said, “Here the blue listens to the red. Remember that.” The next morning the painting hung above the stove, held up by a paper clip.'
       }
     },
     square: {
@@ -591,6 +599,10 @@ export default {
       choices: {
         a: 'Run to Vanda and tell her about Mateo (and see whether she blushes).',
         b: 'Sit in the café and sketch how the eye travels through “Red Tango”.'
+      },
+      after: {
+        a: 'Jasmine ran up the ridge and told Vanda everything: the ponytail, the accent, St George. Vanda snorted that she had no interest in Argentinians, with or without brooms. But her ears turned red, and twice that evening she asked what the man on the square was called.',
+        b: 'Jasmine sat in the café and followed with her pencil how the eye travels across “Red Tango”: from the faces down the dress, into the spiral and back again. The owner brought her a lemonade “on the house” and told her Vanda had sat at exactly this table.'
       }
     },
     chitalishte: {
@@ -600,12 +612,16 @@ export default {
         'He took Vanda and Jasmine into the library. Above the shelves hung a big orange painting - all of Samodivets, with houses made of sheet music, a crow, people playing trumpets and words written straight onto the paint. Vanda had given it to the hall long ago, back when she still thought she had come back here for just one summer.',
         '“Vanda,” said old Petko, straightening his bow tie. “At the end of August the hall turns a hundred. I want us to hold an exhibition. Yours. Everything you have painted here. People need to see it.”',
         'Vanda went pale. Then red. Then she took out a cigarette in the hall, where smoking is not allowed, and old Petko pretended not to see.',
-        '“No,” she said. “People will talk. My sisters will say: there she goes again, the Wild One, showing off.”',
+        '“No,” she said. “People will talk. My sisters will say: there she goes again, the wild one, showing off.”',
         'Jasmine was looking at the orange painting. A collage. Vanda had glued real sheet music onto the canvas, real letters, little pieces of her life. She had been brave. Why was she afraid now?'
       ],
       choices: {
         a: '(Vanda) “I said no.” And she slams the library door.',
         b: '(Vanda) She feels Jasmine’s small hand in hers and says, “I’ll think about it.”'
+      },
+      after: {
+        a: 'The library door slammed so hard that dust rained from the shelves. Old Petko only straightened his bow tie. “She’ll come round,” he told Jasmine. “Vanda says no first and thinks afterwards.” For a whole week nobody mentioned the exhibition.',
+        b: '“I’ll think about it” hung in the air like a promise. On the way out old Petko winked at Jasmine, and Vanda was silent all the way up the hill, holding her hand a little tighter than she needed to.'
       }
     },
     kitchen: {
@@ -615,12 +631,16 @@ export default {
         '“Saudade,” said Vanda, chopping onions. “The Portuguese have a word for it: missing something you may never have had. I’ve never been to Lisbon. But when I cook, I’m there. Steep streets, yellow trams, and down below - the ocean. And a girl sits on the railing with a lute, singing.”',
         'She wiped her hands on her apron and took a drawing out of a drawer: a girl with long hair and a lute against the sea, drawn with thousands of thin black lines. “Song by the Sea”. “I drew it without ever seeing that sea. Only in black. Look: the light is where I drew nothing.”',
         'Then she took the guitar down from the wall. She played crookedly, with three and a half chords, but in a way Jasmine had never heard - as if the guitar were an old friend arguing with her. And she sang in Spanish, in a low, husky voice:',
-        '♪ Me llaman la Salvaje,\nla loca del pincel;\npinto caballos rojos\npa’ no llorar por él.',
-        '“They call me the Wild One, the crazy one with the brush. I paint red horses so I won’t cry for him,” Vanda translated. “It’s for my son. He’s in Japan. I write them in the style of Chavela Vargas - a great Mexican, she sang as if she were drinking with the devil and winning.”'
+        '♪ Me llaman la salvaje,\nla loca del pincel;\npinto caballos rojos\npa’ no llorar por él.',
+        '“They call me the wild one, the crazy one with the brush. I paint red horses so I won’t cry for him,” Vanda translated. “It’s for my son. He’s in Japan. I write them in the style of Chavela Vargas - a great Mexican, she sang as if she were drinking with the devil and winning.”'
       ],
       choices: {
         a: 'Sing along with her - even without knowing the words.',
         b: 'Draw the onion on the windowsill: where the light is and where the dark is.'
+      },
+      after: {
+        a: 'Jasmine sang along without knowing the words, just “la-la” and “pincel”, and Vanda laughed so hard she had to put the guitar down. The beans nearly burned. From that evening on, the song about red horses belonged to both of them.',
+        b: 'Jasmine drew the onion on the windowsill: light where the sun touched it, dark where the onion made its own shadow. Vanda nodded. “See? The light is where you drew nothing.” And the beans went on simmering.'
       }
     },
 
@@ -630,13 +650,17 @@ export default {
       text: [
         'On Saturday Vanda “locked” the studio - that is, she shut the door, because there was no key - and led Jasmine down to old Stoyan’s pasture. The dogs ran ahead. Ochre the cat stayed behind to guard the house with contempt.',
         'Under the big beech a mare was grazing. She wasn’t brown, or bay, or chestnut. She was red like embers, and her mane reached almost to the ground and fluttered in the slightest breeze like a candle flame.',
-        '“Meet her,” said Vanda. “This is Vanda Wild. Yes, I named her after myself. Two wild ones with one name, so we don’t have to argue about who is wilder.” The mare snorted and nudged her shoulder with her muzzle, exactly the way Vanda nudged people when she wanted them to be quiet.',
+        '“Meet her,” said Vanda. “This is Vanda Wild. That’s what they call me in town, but I’m not wild, just odd. She is the wild one. So I gave her the name - let someone who really deserves it carry it.” The mare snorted and nudged her shoulder with her muzzle, exactly the way Vanda nudged people when she wanted them to be quiet.',
         'Old Stoyan took the pipe out of his mouth. “She lets nobody ride her. Only her. When Vanda gets on her back, you can’t tell where one ends and the other begins.”',
         'Jasmine looked at the red mare, then at Vanda’s tousled hair and red scarf, then at the mare again. Her fingers itched for a pencil.'
       ],
       choices: {
         a: 'Ask Vanda to ride her.',
         b: 'Draw the mare while she grazes - quickly, in gestures only.'
+      },
+      after: {
+        a: 'Vanda didn’t wait to be asked twice. She whistled through two fingers and the mare lifted her head, as if she had been waiting for exactly that all morning.',
+        b: 'Jasmine sketched the mare in five or six quick gestures: the back, the neck, the mane like a flame. Vanda peered into the sketchbook. “Good. Now see her moving,” she said, and whistled through two fingers.'
       }
     },
     mare_ride: {
@@ -651,6 +675,10 @@ export default {
       choices: {
         a: 'Vanda pulls Jasmine up behind her for one slow lap.',
         b: 'Jasmine tries to paint the merging with only reds and yellows.'
+      },
+      after: {
+        a: 'Vanda held out a hand and pulled Jasmine up behind her. One slow lap, at a walk, around the beech. Jasmine rested her cheek against Vanda’s back, the mane tickled her face, and for a moment she too could not tell where she ended.',
+        b: 'Jasmine painted the merging in only reds and yellows, without a single black line. From far away it looked like fire; up close, like a woman and a mare. “Exactly,” said Vanda. “From far away, a feeling. Up close, a story.”'
       }
     },
     letter: {
@@ -794,12 +822,16 @@ export default {
         '“Many years ago,” the nun went on, “a young woman from Samodivets came up here and spent a whole summer restoring the icon. It was blackened by candle smoke and cracked. She saved it. After that she came every summer, until the end of her life. And she left something here. She said that one day someone of her blood would come who would understand it.”',
         'She brought a yellowed sketchbook tied with string from her cell. Vanda opened it with fingers that wouldn’t obey her.',
         'Inside were the horses. Red. Pastures, doves, the well, the fig tree. And on the last pages - three little girls in a lake under a blue moon, with a red horse snorting. Underneath, in faded ink: “My granddaughters. The eldest sings.”',
-        'Vanda didn’t notice when she sat down on the floor. All her life she had thought she painted “Night Bathing” from memory. But it had been an inheritance. Her grandmother had seen her. Seen her as she was - singing on the horse’s back. The Wild One.',
+        'Vanda didn’t notice when she sat down on the floor. All her life she had thought she painted “Night Bathing” from memory. But it had been an inheritance. Her grandmother had seen her. Seen her as she was - singing on the horse’s back. Wild.',
         'Jasmine sat down next to her on the cold floor and laid her head on her shoulder. She said nothing. There was no need.'
       ],
       choices: {
         a: '(Vanda) Photograph the pages and send them to her sisters: “Grandmother saw us. All three of us.”',
         b: '(Vanda) Press the sketchbook to her chest and keep it to herself, for now.'
+      },
+      after: {
+        a: 'Vanda photographed the pages one by one, her fingers shaking, and sent them to her sisters with a single sentence: “Grandma saw us. All three of us.” Then she pushed the phone deep into her pocket, as if she were afraid of the answer.',
+        b: 'Vanda pressed the sketchbook to her chest. “Some things you have to carry alone first,” she said, “before you can show them.” Mother Magdalina nodded, as if she had expected exactly that.'
       }
     },
     return: {
@@ -810,7 +842,7 @@ export default {
         '♪ Jazmín, florecita del monte,\nno tengas miedo al color;\nel rojo es la sangre que canta,\nel azul, la noche de Dios.',
         '“Jasmine, little mountain flower, don’t be afraid of colour; red is the blood that sings, blue is God’s night,” she translated. Then she stopped. “Hm. Not bad. I’ll finish it.”',
         'At the old fountain, before they parted, Vanda said, gazing at the bowl of hills where the first windows of Samodivets were lighting up:',
-        '“I’ll do the exhibition.” Then she looked at Jasmine. “And you’ll show one of your own paintings in it. Don’t argue. I’m the Wild One.”'
+        '“I’ll do the exhibition.” Then she looked at Jasmine. “And you’ll show one of your own paintings in it. Don’t argue. I’m the wild one, remember?”'
       ],
       ifFlag: {
         sisters_msg: 'Vanda’s phone buzzed. Then again. Then three times in a row. She didn’t look at it. But she smiled all the way down.'
@@ -882,7 +914,7 @@ export default {
         'It was Friday evening and there was a milonga in the square. Couples swirled under strings of light bulbs, the bandoneon moaned from the speaker, and in the middle Mateo was teaching old Petko the basic step.',
         'Vanda crossed the square like a storm. “Where is it?!” she shouted, and the music seemed to stop by itself. “Where is my St George, you thief with a ponytail?!”',
         'Mateo went pale. “Vanda… I would never… How could you think…”',
-        '“I could!” She heard her own voice - loud, ugly - and saw the faces around: shocked, curious, some gleefully satisfied. The Wild One raging again. Something in her shrank.',
+        '“I could!” She heard her own voice - loud, ugly - and saw the faces around: shocked, curious, some gleefully satisfied. The wild one raging again. Something in her shrank.',
         'And just then Jasmine pushed through the crowd, breathless, muddy to the knees: “Vanda! I found it! Mecho! Mecho dragged it off!”'
       ],
       choices: { a: '“Mecho?!”' }
@@ -904,7 +936,7 @@ export default {
         '“He didn’t want to steal it,” said Jasmine. “He wanted to guard it. Like St George.”'
       ],
       ifFlag: {
-        confronted: 'But Vanda’s laughter faded when she remembered the square. The faces. Her own voice. Mateo, pale. She sat in silence for a long time. Then she got up, combed her hair, put on a clean shirt and went down into town. She found Mateo packing up the speakers. “I was wrong,” she said. Just that. For Vanda the Wild it was harder than the whole climb over Eagle Rocks. “I know,” said Mateo, and the lines around his eyes smiled. “Now you owe me a dance.”'
+        confronted: 'But Vanda’s laughter faded when she remembered the square. The faces. Her own voice. Mateo, pale. She sat in silence for a long time. Then she got up, combed her hair, put on a clean shirt and went down into town. She found Mateo packing up the speakers. “I was wrong,” she said. Just that. For Vanda it was harder than the whole climb over Eagle Rocks. “I know,” said Mateo, and the lines around his eyes smiled. “Now you owe me a dance.”'
       },
       ifNotFlag: {
         confronted: 'In the evening Mateo came up to the ridge - once again, with flowers. This time, instead of grabbing the broom, Vanda poured him a little glass of rakia and told him about Mecho. Mateo laughed until he choked. “Come to the milonga tomorrow,” he said. “Just one dance. After that you can chase me with the broom again.”'
@@ -917,19 +949,23 @@ export default {
         'Vanda hadn’t danced in twenty years. She stood at the edge of the square with her hands in her pockets, watching the couples the way a cat watches water.',
         'Mateo came over and said nothing. He just held out his hand.',
         '“Abrazo,” he said quietly, when she finally put her hand on his shoulder. “The embrace. Tango isn’t steps. Tango is listening to the other person with your chest. You lead your paintings. Here, let yourself be led. Just for a while.”',
-        'The bandoneon sighed. And Vanda, the Wild One, who never let anyone lead her, closed her eyes - and went. Stiffly at first, then softly, then - like water. Behind her closed eyes appeared paintings she hadn’t painted yet: a woman in a red dress, wrapped in a blue wind, turning and turning…',
+        'The bandoneon sighed. And Vanda, who never let anyone lead her, closed her eyes - and went. Stiffly at first, then softly, then - like water. Behind her closed eyes appeared paintings she hadn’t painted yet: a woman in a red dress, wrapped in a blue wind, turning and turning…',
         'Jasmine sat on the steps of the community hall with her sketchbook on her knees. She watched Vanda dance and felt like crying without knowing why.'
       ],
       choices: {
         a: '(Vanda) Dance until the last song - and at the end take the rose Mateo offers her.',
         b: '(Vanda) After one dance, sit down with Jasmine and both draw the dancers in quick thirty-second lines.'
+      },
+      after: {
+        a: 'Vanda danced until the last song. When the music stopped, Mateo handed her a red rose and she, who knows why, took it and tucked it behind her ear. All week until the exhibition the rose stood in a jar on the windowsill.',
+        b: 'After one dance Vanda sat down beside Jasmine and the two of them drew the dancers in thirty seconds each: only movement, no faces. By midnight the sketchbook was full of turning couples.'
       }
     },
     opening: {
       title: 'Red on Blue',
       text: [
         'On Saturday at six in the evening the “Probuda” Community Hall was as full as for a wedding. All of Samodivets came: old Stoyan with his pipe, the café owner, the kids from camp led by Boby, Mrs Todorova with a new hairdo. Mother Magdalina sent a basket of figs with one of the monks.',
-        'Above the door hung a poster lettered by hand by Jasmine: “RED ON BLUE. Vanda the Wild. Paintings.” And inside, on the walls - Vanda’s whole life: the horse and the dove, the night bathing, the girl with the gold coins, the guarded child, the rope, the girl with the lute, the red tango, orange Samodivets, and in the middle, in the place of honour - St George, smelling faintly of sausage. Next to it, brand new, still wet - “Blue Tango”: a woman in a red dress wrapped in the wind. Vanda had painted it in one night after the milonga.',
+        'Above the door hung a poster lettered by hand by Jasmine: “RED ON BLUE. Paintings by Vanda.” And inside, on the walls - Vanda’s whole life: the horse and the dove, the night bathing, the girl with the gold coins, the guarded child, the rope, the girl with the lute, the red tango, orange Samodivets, and in the middle, in the place of honour - St George, smelling faintly of sausage. Next to it, brand new, still wet - “Blue Tango”: a woman in a red dress wrapped in the wind. Vanda had painted it in one night after the milonga.',
         'And in the corner, small, with a label in old Petko’s calligraphy - Jasmine’s painting. People stopped in front of it. People! Stopped!',
         'Mrs Todorova stood in front of “Night Bathing” and didn’t move for a long time. Then she said quietly to Vanda, “I didn’t know. Forgive me.” Vanda hugged her, and Todorova turned as red as a painting.'
       ],
@@ -959,7 +995,7 @@ export default {
       title: 'A Ticket to Tokyo',
       text: [
         'Vanda sold the painting. Mateo cried when he took it down from the wall, and then Vanda knew she had done the right thing.',
-        'Camp ended. At the bus station Vanda hugged Jasmine so hard that the sketchbook crackled. “Write to me,” she said. “And draw every day. One line, one breath. If you don’t draw, I’ll know. I’m the Wild One.”',
+        'Camp ended. At the bus station Vanda hugged Jasmine so hard that the sketchbook crackled. “Write to me,” she said. “And draw every day. One line, one breath. If you don’t draw, I’ll know. I’m the wild one, remember?”',
         'In October an envelope with Japanese stamps arrived in the big city. Inside - a photo: Vanda and a tall man with her eyes under a red gate, in a cloud of maple leaves. And a small ink drawing made with one single line: a girl with a sketchbook.',
         'On the back it said: “My son says your line is better than mine. Don’t get a big head. I drew you from memory - which means I carry you inside me. Next summer the door is not locked. V.”',
         'Jasmine pinned the drawing above her desk. Then she opened her sketchbook at a clean page - and the whiteness no longer scared her.'

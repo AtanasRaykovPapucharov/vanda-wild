@@ -35,6 +35,12 @@ for (const [lang, c] of Object.entries(langs)) {
     if (!t.title || !t.text?.length) err(`[${lang}] ${id}: empty title/text`)
     for (const ch of n.choices || []) if (!t.choices?.[ch.id]) err(`[${lang}] ${id}: missing choice ${ch.id}`)
     if (n.hub) for (const o of n.hub.options) if (!t.options?.[o.loc]) err(`[${lang}] ${id}: missing hub option ${o.loc}`)
+    // bridges: same choices in every language, only for real choices
+    const ref = langs.bg.nodes[id]?.after || {}
+    for (const k of new Set([...Object.keys(ref), ...Object.keys(t.after || {})])) {
+      if (!t.after?.[k]) err(`[${lang}] ${id}: missing bridge ${k}`)
+      if (!(n.choices || []).some(ch => ch.id === k)) err(`[${lang}] ${id}: bridge for unknown choice ${k}`)
+    }
   }
   for (const id of Object.keys(c.nodes)) if (!NODES[id]) err(`[${lang}] orphan text ${id}`)
   for (const l of LESSONS) {

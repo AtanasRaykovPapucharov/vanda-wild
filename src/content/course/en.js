@@ -367,7 +367,7 @@ export default {
         'In each one, move the main subject and the horizon.',
         'Pick the best and draw it large.'
       ],
-      tip: 'Lay the grid over my paintings. You’ll see that even the Wild One follows some rules when nobody is looking.',
+      tip: 'Lay the grid over my paintings. You’ll see that even a wild one follows some rules when nobody is looking.',
       quiz: [{ q: 'Why does an asymmetrical composition usually work better?', options: ['It looks livelier and more natural', 'It is easier to draw', 'It doesn’t work better'] }]
     },
     elements: {

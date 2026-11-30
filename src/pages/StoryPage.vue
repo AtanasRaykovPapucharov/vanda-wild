@@ -49,6 +49,9 @@
             </div>
           </transition>
 
+          <!-- what happened after the last choice, before the new scene begins -->
+          <p v-if="bridgeText" class="bridge">{{ bridgeText }}</p>
+
           <!-- illustration -->
           <div v-if="node.art" class="art q-my-lg">
             <PaintingFrame :id="node.art" />
@@ -62,14 +65,14 @@
                 <div v-for="(line, j) in p.lines" :key="j">{{ line }}</div>
               </blockquote>
               <div v-else-if="p.kind === 'note'" class="note hand">{{ p.text }}</div>
-              <p v-else :class="{ first: i === 0 }">{{ p.text }}</p>
+              <p v-else :class="{ first: p.first }">{{ p.text }}</p>
             </template>
           </section>
 
           <!-- hub with the map -->
           <section v-if="node.hub" class="hub q-mt-lg">
             <div class="display hub-title">{{ $t('story.hubTitle') }}</div>
-            <div class="text-ink-soft q-mb-md">{{ $t('story.hubHint', { min: node.hub.min, n: game.hubVisited.length }) }}</div>
+            <div class="text-ink-soft q-mb-md">{{ $t('story.hubHint') }}</div>
             <MapView :visited="game.s.locations" :current="node.loc" :options="hubLocs" :done="game.hubVisited" @select="hubSelect" />
             <div class="choices q-mt-lg">
               <button v-for="o in node.hub.options" :key="o.loc" class="choice" :class="{ done: game.hubVisited.includes(o.loc) }"
@@ -80,7 +83,7 @@
                 </span>
                 <q-icon v-if="game.hubVisited.includes(o.loc)" name="check_circle" color="positive" size="22px" />
               </button>
-              <button class="choice exit" :disabled="game.hubVisited.length < node.hub.min" @click="game.exitHub(node.hub.exit); toTop()">
+              <button v-if="game.hubVisited.length >= node.hub.options.length" class="choice exit" :disabled="game.hubVisited.length < node.hub.min" @click="game.exitHub(node.hub.exit); toTop()">
                 <span class="key"><q-icon name="wb_twilight" /></span>
                 <span class="label">{{ text.exit || $t('story.hubExit') }}</span>
                 <q-icon v-if="game.hubVisited.length < node.hub.min" name="lock" size="20px" />
@@ -171,6 +174,12 @@ const locName = computed(() => content.value.locations[node.value.loc]?.name)
 const hubLocs = computed(() => node.value.hub?.options.map(o => o.loc) || [])
 const locIcon = (id) => LOCATIONS.find(l => l.id === id)?.icon || 'place'
 
+// a sentence or two that follow from the choice made on the previous page
+const bridgeText = computed(() => {
+  const br = game.s.bridge
+  return (br && content.value.nodes[br.from]?.after?.[br.choice]) || ''
+})
+
 const paragraphs = computed(() => {
   const tx = text.value
   const list = [...(tx.text || [])]
@@ -178,11 +187,14 @@ const paragraphs = computed(() => {
   if (tx.ifFlag) for (const [f, v] of Object.entries(tx.ifFlag)) if (game.s.flags[f]) add(v)
   if (tx.ifNotFlag) for (const [f, v] of Object.entries(tx.ifNotFlag)) if (!game.s.flags[f]) add(v)
   if (tx.outro) add(tx.outro)
-  return list.map(p => {
+  const out = list.map(p => {
     if (p.startsWith('♪')) return { kind: 'song', lines: p.slice(1).trim().split('\n') }
     if (p.startsWith('✎')) return { kind: 'note', text: p.slice(1).trim() }
     return { kind: 'p', text: p }
   })
+  const firstP = out.findIndex(p => p.kind === 'p')
+  if (firstP >= 0) out[firstP].first = true
+  return out
 })
 
 const state = (c) => game.checkReq(c.req)
@@ -298,6 +310,13 @@ function restart () {
 .loc-chip { margin-left: 70px; }
 .art { max-width: 520px; margin-left: auto; margin-right: auto; }
 
+.bridge {
+  margin: 20px 0 0; padding: 4px 0 4px 16px;
+  font-style: italic; font-size: calc(1.06rem * var(--fs, 1)); line-height: 1.7;
+  color: var(--text-soft);
+  border-left: 3px solid var(--accent);
+  text-wrap: pretty;
+}
 .prose {
   margin-top: 22px;
   font-size: calc(1.1rem * var(--fs, 1));

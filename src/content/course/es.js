@@ -367,7 +367,7 @@ export default {
         'En cada una, cambia de sitio el motivo principal y el horizonte.',
         'Elige la mejor y dibújala en grande.'
       ],
-      tip: 'Pon la cuadrícula sobre mis cuadros. Verás que hasta la Salvaje sigue algunas reglas cuando nadie mira.',
+      tip: 'Pon la cuadrícula sobre mis cuadros. Verás que hasta una salvaje sigue algunas reglas cuando nadie mira.',
       quiz: [{ q: '¿Por qué una composición asimétrica suele funcionar mejor?', options: ['Parece más viva y natural', 'Es más fácil de dibujar', 'No funciona mejor'] }]
     },
     elements: {

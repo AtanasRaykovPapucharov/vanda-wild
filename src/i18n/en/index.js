@@ -1,7 +1,7 @@
 export default {
   app: {
     title: 'Vanda Wild',
-    titleAlt: 'Ванда Дивата',
+    titleAlt: 'Дивата Ванда',
     subtitle: 'a gamebook about a mountain, and about how you always meet the one you are looking for',
     tagline: 'About a mountain, and about how you always meet the one you are looking for.',
     subtitleLead: 'a gamebook',
@@ -109,8 +109,8 @@ export default {
     check: 'Check: {skill} {target}+',
     checkVanda: 'Vanda’s check: {target}+',
     bonus: 'bonus +{n}',
-    hubTitle: 'Where will you spend the day?',
-    hubHint: 'Visit at least {min} places. Visited: {n}',
+    hubTitle: 'Where should the summer begin?',
+    hubHint: 'Choose the first place. The summer will then take you through all the others, one after another.',
     hubExit: 'The summer goes on…',
     visited: 'visited',
     ending: 'Ending',
@@ -258,7 +258,7 @@ export default {
   },
   gallery: {
     title: 'Red on Blue',
-    subtitle: 'An exhibition by Vanda Wild · “Probuda” Community Hall, Samodivets',
+    subtitle: 'An exhibition by Vanda · “Probuda” Community Hall, Samodivets',
     discovered: 'Paintings discovered: {n} of {total}',
     hidden: 'Under canvas',
     hiddenHint: 'This painting is still waiting for you to find it in the story.',
