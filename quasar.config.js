@@ -40,7 +40,7 @@ export default defineConfig((ctx) => {
           accent: '#e3a83c',
           dark: '#0e0a0a',
           'dark-page': '#0e0a0a',
-          positive: '#2e9e6a',
+          positive: '#1f7a4f',
           negative: '#c62828',
           info: '#4a4a55',
           warning: '#e3a83c'

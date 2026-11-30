@@ -153,7 +153,7 @@ function reset () {
 </script>
 
 <style scoped lang="scss">
-.pct { font-size: 2.6rem; font-weight: 700; color: var(--red); }
+.pct { font-size: 2.6rem; font-weight: 700; color: var(--accent-text); }
 .stat-grid {
   display: grid; gap: 8px; text-align: left;
   div { display: flex; align-items: center; gap: 8px; }

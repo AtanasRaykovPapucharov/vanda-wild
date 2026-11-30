@@ -22,13 +22,14 @@ export default {
   },
   title: {
     newGame: 'Empezar el juego',
+    restart: 'Empezar de nuevo',
     continue: 'Continuar',
     continueAt: 'Capítulo {ch} · {pct}% de progreso',
     howTo: 'Cómo se juega',
     language: 'Idioma',
     confirmNew: 'Vas a empezar de nuevo. Los finales descubiertos y tu cuaderno se quedan. ¿Seguimos?',
     howToText: [
-      'La historia se cuenta a veces con los ojos de Jazmín y a veces con los de Vanda. El nombre arriba de la página y su color te dicen de quién es la voz: violeta oscuro para Jazmín, rojo fuego para Vanda.',
+      'La historia se cuenta a veces con los ojos de Jazmín y a veces con los de Vanda. El nombre y el medallón arriba de la página te dicen de quién es la voz. Vanda siempre va en rojo fuego.',
       'Al final de cada página eliges qué pasa: toca una opción o pulsa A, B, C (o 1, 2, 3) en el teclado.',
       'Algunas decisiones piden tirar dos dados. A su lado verás la probabilidad de éxito. Las monedas de oro te dejan volver a tirar.',
       'Vanda te dará lecciones, y en la sección «Curso» hay un curso de dibujo completo. Cada paso hace de Jazmín una pintora mejor.',

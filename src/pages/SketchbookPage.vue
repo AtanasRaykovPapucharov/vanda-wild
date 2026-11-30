@@ -110,7 +110,7 @@
           <div class="col-12 col-sm-7">
             <div class="paper-card q-pa-md">
               <div class="tool-label"><q-icon name="image" class="q-mr-xs" />{{ $t('sketch.reference') }}</div>
-              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="deep-purple-1" text-color="dark" class="q-mb-sm"
+              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="deep-purple-1" text-color="deep-purple-4" class="q-mb-sm"
                 :options="[{ value: 'none', label: $t('sketch.refNone') }, { value: 'painting', label: $t('sketch.refPainting') }, { value: 'upload', label: $t('sketch.refUpload') }]" @update:model-value="onRefKind" />
               <div v-if="refKind === 'painting'" class="thumbs q-mb-sm">
                 <img v-for="(p, i) in PAINTINGS" :key="p.id" :src="p.src" :class="{ on: refIndex === i }" :title="content.paintings[p.id].title" alt="" @click="refIndex = i">
@@ -127,7 +127,7 @@
               <div class="tool-label"><q-icon name="timer" class="q-mr-xs" />{{ $t('sketch.gesture') }}</div>
               <div class="text-caption text-ink-soft q-mb-sm">{{ $t('sketch.gestureHint') }}</div>
               <div class="row items-center q-gutter-sm">
-                <q-btn-toggle v-model="gestureSec" dense unelevated rounded toggle-color="secondary" color="deep-purple-1" text-color="dark" :options="[{ value: 30, label: '30s' }, { value: 60, label: '1m' }, { value: 120, label: '2m' }]" :disable="running" />
+                <q-btn-toggle v-model="gestureSec" dense unelevated rounded toggle-color="secondary" color="deep-purple-1" text-color="deep-purple-4" :options="[{ value: 30, label: '30s' }, { value: 60, label: '1m' }, { value: 120, label: '2m' }]" :disable="running" />
                 <q-btn :color="running ? 'negative' : 'secondary'" unelevated rounded :icon="running ? 'stop' : 'play_arrow'" :label="running ? $t('sketch.stop') : $t('sketch.start')" @click="toggleGesture" />
               </div>
               <div v-if="running || poses" class="timer display q-mt-sm">
@@ -640,7 +640,7 @@ function del (s) {
 .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .swatch {
   width: 100%; aspect-ratio: 1; border-radius: 50%; cursor: pointer;
-  border: 2px solid rgba(0, 0, 0, .15); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15);
+  border: 2px solid var(--line); outline: 1px solid hsla(var(--nh), 40%, 80%, .18); outline-offset: -1px; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .15);
   transition: transform .15s;
   &.on { transform: scale(1.15); border: 3px solid var(--ochre); }
   &.paper { width: 32px; border-radius: 6px; }

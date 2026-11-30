@@ -55,14 +55,14 @@ const found = computed(() => game.s.paintings)
 </script>
 
 <style scoped lang="scss">
-.gallery-page { background: #0e0a0a; }
+.gallery-page { background: hsl(var(--nh), 45%, 4%); }
 .wall {
   min-height: 100%;
   padding: 10px 0 60px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(232, 135, 58, .22), transparent 55%),
+    radial-gradient(ellipse at 50% 0%, hsla(var(--ah), 90%, 55%, .2), transparent 55%),
     var(--noise),
-    linear-gradient(180deg, #1a1110, #0e0a0a);
+    linear-gradient(180deg, hsl(var(--nh), 40%, 9%), hsl(var(--nh), 45%, 4%));
   color: #f6e6cf;
 }
 .poster-kicker { font-family: var(--hand); font-size: 2rem; color: #ffd2b8; }
@@ -81,7 +81,7 @@ const found = computed(() => game.s.paintings)
 .slot.star { grid-column: span 1; }
 .spot {
   position: absolute; left: 50%; top: -30px; width: 140%; height: 120%; transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 230, 180, .22), transparent 60%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 244, 220, .16), transparent 60%);
   pointer-events: none;
 }
 .slot :deep(.frame) { max-width: 100%; }
@@ -91,18 +91,18 @@ const found = computed(() => game.s.paintings)
   box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
   .pt { font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
   .pm { font-size: .75rem; font-style: italic; color: #6b5a50; }
-  .pstar { font-size: .75rem; color: var(--red); font-weight: 700; margin-top: 2px; }
+  .pstar { font-size: .75rem; color: var(--accent-text); font-weight: 700; margin-top: 2px; }
 }
 .cloth {
   aspect-ratio: 4 / 5; border-radius: 3px;
   background:
     repeating-linear-gradient(100deg, rgba(255, 255, 255, .05) 0 6px, transparent 6px 22px),
-    linear-gradient(160deg, #d9cbb2, #b8a588 60%, #9c8a6e);
-  display: grid; place-items: center; color: rgba(70, 50, 30, .55);
+    linear-gradient(160deg, var(--drawer-top, #7a2e1a), var(--drawer-bot, #3a140b) 75%);
+  display: grid; place-items: center; color: rgba(255, 222, 165, .85);
   box-shadow: 0 18px 30px rgba(0, 0, 0, .45);
   clip-path: polygon(0 4%, 12% 0, 30% 3%, 50% 0, 72% 3%, 88% 0, 100% 4%, 98% 100%, 2% 100%);
 }
 .statement { color: var(--text); max-width: 760px; margin-left: auto; margin-right: auto; transform: rotate(-.5deg); }
-.st-h { font-size: 1.6rem; color: var(--red); }
+.st-h { font-size: 1.6rem; color: var(--accent-text); }
 .st-text { font-size: 1.6rem; line-height: 1.3; margin: 8px 0 0; }
 </style>

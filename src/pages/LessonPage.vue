@@ -102,15 +102,15 @@ function check () {
 <style scoped lang="scss">
 .lesson { padding: 32px 40px; border-top: 6px solid var(--red); line-height: 1.7; }
 .lesson-h1 { font-size: 2.5rem; color: var(--heading); }
-.vanda-quote { font-size: 1.6rem; color: var(--red); margin-top: 6px; line-height: 1.2; }
+.vanda-quote { font-size: 1.6rem; color: var(--accent-text); margin-top: 6px; line-height: 1.2; }
 .block { padding: 18px 0 22px; border-top: 1px dashed rgba(184, 29, 22, .25); }
 .block-head { display: flex; align-items: center; font-family: var(--serif-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 10px; color: var(--blue-text); }
 .step {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   background: var(--blue); color: #fff; font-size: 1.1rem; margin-right: 10px;
 }
-.ref-title { font-size: 1.3rem; font-weight: 700; color: var(--red); }
-.task-list { padding-left: 1.2em; li { margin-bottom: 8px; } li::marker { color: var(--red); font-weight: 700; } }
+.ref-title { font-size: 1.3rem; font-weight: 700; color: var(--accent-text); }
+.task-list { padding-left: 1.2em; li { margin-bottom: 8px; } li::marker { color: var(--accent-text); font-weight: 700; } }
 .quiz-q { margin-bottom: 14px; .q-text { font-weight: 600; } }
 .feedback { font-size: 1.3rem; }
 @media (max-width: 599px) {

@@ -35,7 +35,7 @@
     </svg>
     <div class="row items-center q-gutter-md q-mt-sm">
       <q-toggle v-model="guides" :label="t('course.tools.face.guides')" color="primary" />
-      <q-btn-toggle v-model="child" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="dark"
+      <q-btn-toggle v-model="child" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="deep-purple-4"
         :options="[{ label: t('course.tools.figure.adult'), value: false }, { label: t('course.tools.figure.child'), value: true }]" />
     </div>
   </div>

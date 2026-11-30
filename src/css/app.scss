@@ -19,7 +19,7 @@
   --ochre: #e3a83c;
   --ochre-soft: #f6dcb0;
   --ink: hsl(var(--nh), 30%, 10%);
-  --ink-soft: hsl(var(--nh), 14%, 42%);
+  --ink-soft: hsl(var(--nh), 18%, 36%);
   --paper: hsl(var(--nh), 35%, 98%);
   --sunset: linear-gradient(100deg, var(--red-deep) 0%, var(--red) 40%, var(--orange) 75%, #e3a83c 100%);
   --fire: linear-gradient(90deg, transparent 0%, var(--red-deep) 12%, var(--red) 40%, var(--orange) 70%, #e3a83c 92%, transparent 100%);
@@ -40,7 +40,7 @@
   --surface-hover: hsla(var(--ph), 100%, 99%, .95);
   --line: rgba(80, 45, 25, .14);
   --text: #1f140e;
-  --text-soft: hsl(var(--nh), 14%, 40%);
+  --text-soft: hsl(var(--nh), 18%, 35%);
   --heading: #1a100b;
   --blue-text: hsl(var(--nh), 30%, 28%);
   --note-bg: rgba(255, 244, 222, .85);
@@ -48,11 +48,11 @@
   --prose: #24180f;
   --drawer: hsl(var(--ah), 50%, 34%);
   --track: rgba(80, 45, 25, .14);
-  --footer-bg: hsla(var(--ah), 30%, 7%, .84);
+  --footer-bg: hsla(var(--nh), 35%, 5%, .86);
   --tint: hsla(var(--ah), 62%, 50%, .05);
   --body-glow-1: hsl(calc(var(--ah) + 16), 80%, 86%);
   --body-glow-2: hsl(var(--nh), 45%, 88%);
-  --header-bg: hsla(var(--ah), 30%, 6%, .84);
+  --header-bg: hsla(var(--nh), 35%, 5%, .86);
   --header-text: #f4e8cf;
   /* glass */
   --glass-blur: 18px;
@@ -84,7 +84,7 @@ body.body--dark {
   --text-soft: hsl(var(--nh), 20%, 73%);
   --heading: hsl(var(--nh), 50%, 97%);
   --blue-text: hsl(var(--nh), 45%, 84%);
-  --note-bg: hsla(10, 45%, 14%, .7);
+  --note-bg: hsla(calc(var(--ah) - 8), 70%, 13%, .7);
   --note-text: #f6d2b8;
   --prose: hsl(var(--nh), 30%, 92%);
   --drawer: hsl(var(--ah), 50%, 34%);
@@ -119,13 +119,13 @@ h1, h2, h3, h4, .display {
   font-weight: 600;
   letter-spacing: .01em;
   line-height: 1.1;
-  margin: 0;
 }
+h1, h2, h3, h4 { margin: 0; }
 
 .hand { font-family: var(--hand); }
 .display { font-family: var(--serif-display); }
 .text-ink-soft { color: var(--text-soft); }
-.text-red { color: var(--red); }
+.text-red { color: var(--accent-text); }
 .text-blue { color: var(--blue-text); }
 .text-ochre { color: #d9622b; }
 
@@ -233,7 +233,9 @@ h1, h2, h3, h4, .display {
 .frame {
   display: inline-block;
   padding: 10px;
-  background: linear-gradient(135deg, #3b2a20, #6e4f37 40%, #2e2018);
+  /* black lacquer frame with a thin gold edge (no brown wood) */
+  background: linear-gradient(135deg, hsl(var(--nh), 30%, 7%), hsl(var(--nh), 25%, 16%) 40%, hsl(var(--nh), 35%, 5%));
+  outline: 1px solid rgba(227, 168, 60, .55); outline-offset: -4px;
   border-radius: 3px;
   box-shadow: var(--shadow-lift), inset 0 0 0 1px rgba(255, 255, 255, .08);
   .mat {
@@ -275,7 +277,7 @@ h1, h2, h3, h4, .display {
   color: var(--text);
   .q-tab { text-transform: none; font-family: var(--serif-display); font-weight: 700; font-size: .95rem; min-height: 56px; }
   .q-tab__label { font-size: .85rem; }
-  .q-tab--active { color: var(--red); }
+  .q-tab--active { color: var(--accent-text); }
 }
 .app-footer .phone-tabs .q-tab--active { color: hsl(calc(var(--ah) + 6), 88%, 70%); }
 
@@ -347,4 +349,82 @@ h1, h2, h3, h4, .display {
 .gold-scratches {
   position: absolute; pointer-events: none;
   background: url('../assets/textures/gold-scratches.svg') center / cover no-repeat;
+}
+
+
+// ── contrast: readable text on every background, in every hue ──────────
+// --accent-ink / --accent-bright / --drawer-* are computed in boot/theme.js
+// with the same luminance for every hue (see tone()).
+:root {
+  --accent-ink: hsl(var(--ah), 62%, 30%);
+  --accent-bright: hsl(var(--ah), 85%, 70%);
+  --accent-text: var(--accent-ink);
+  --sec-text: hsl(var(--nh), 34%, 30%);
+  --muted-text: hsl(var(--nh), 24%, 32%);
+  --muted-fill: hsl(var(--nh), 32%, 88%);
+  --gold-text: #87570a;
+  --orange-text: #9c4708;
+  --pos-text: #1c6e45;
+  --neg-text: #a8231c;
+  --track-col: hsla(var(--nh), 30%, 35%, .16);
+}
+body.body--dark {
+  --accent-text: var(--accent-bright);
+  --sec-text: hsl(var(--nh), 48%, 82%);
+  --muted-text: hsl(var(--nh), 26%, 72%);
+  --muted-fill: hsl(var(--nh), 26%, 21%);
+  --gold-text: #f2c463;
+  --orange-text: #ffb066;
+  --pos-text: #7fdfa6;
+  --neg-text: #ff958c;
+  --track-col: hsla(var(--nh), 45%, 85%, .14);
+}
+.text-primary { color: var(--accent-text) !important; }
+.text-secondary { color: var(--sec-text) !important; }
+.text-accent { color: var(--gold-text) !important; }
+.text-positive { color: var(--pos-text) !important; }
+.text-negative { color: var(--neg-text) !important; }
+.text-orange-7, .text-orange-8, .text-orange-9, .text-ochre { color: var(--orange-text) !important; }
+.text-deep-purple-1, .text-deep-purple-2, .text-deep-purple-3, .text-deep-purple-5 { color: var(--muted-text) !important; }
+.text-deep-purple-4 { color: var(--sec-text) !important; }
+.bg-deep-purple-1, .bg-deep-purple-2 { background: var(--muted-fill) !important; }
+.text-red { color: var(--accent-text) !important; }
+/* tracks stay quiet, whatever colour the component asks for */
+.q-linear-progress__track.q-linear-progress__track { color: var(--track-col) !important; background: var(--track-col) !important; opacity: 1 !important; }
+.q-circular-progress__track.q-circular-progress__track { color: var(--track-col) !important; }
+/* text on gold is always dark, on a filled accent always white */
+.bg-accent, .bg-accent .q-icon { color: #24160a; }
+.q-btn.bg-primary, .q-chip.bg-primary, .q-avatar.bg-primary, .q-badge.bg-primary { color: #fff !important; }
+/* the coloured column: everything light */
+.q-drawer {
+  --accent-text: #ffd27a; --sec-text: #fbe6d4; --muted-text: #f1d6c2; --muted-fill: rgba(0, 0, 0, .25);
+  --gold-text: #ffd27a; --orange-text: #ffc48a; --track-col: rgba(0, 0, 0, .34);
+}
+body:not(.body--dark) .q-drawer { --pos-text: #a6f0c2; --neg-text: #ffb3ab; }
+.bg-deep-purple-1.text-dark, .bg-deep-purple-2.text-dark { color: var(--sec-text) !important; }
+/* the header and the phone footer are always dark glass */
+.q-header, .q-footer, .app-footer { --accent-text: var(--accent-bright); --sec-text: #f4e8cf; --muted-text: rgba(244, 232, 207, .75); }
+.q-drawer .q-chip .q-icon, .q-drawer .q-chip { color: #fff6ea; }
+.q-drawer .q-icon.text-ochre, .q-drawer .q-icon.text-orange-8 { color: #ffd27a !important; }
+/* disabled controls stay legible */
+.q-btn.disabled, .q-btn[disabled] { opacity: .5 !important; }
+
+/* dialogs and menus: solid enough that nothing shows through the text */
+:root { --dialog-bg: hsl(var(--ph), 70%, 97%); }
+body.body--dark { --dialog-bg: hsl(var(--nh), 30%, 11%); }
+.q-dialog .q-card, .q-dialog .paper-card, .q-menu {
+  background: linear-gradient(180deg, hsla(var(--ah), 60%, 60%, .06), transparent 40%), var(--dialog-bg) !important;
+}
+.q-dialog .q-card { border-radius: 18px !important; }
+
+/* the coloured column: the side drawer and the cover card share it */
+:root { --drawer-top: var(--col-top-l, hsl(var(--ah), 60%, 42%)); --drawer-bot: var(--col-bot-l, hsl(var(--ah), 62%, 28%)); }
+body.body--dark { --drawer-top: var(--col-top-d, hsl(var(--ah), 60%, 30%)); --drawer-bot: var(--col-bot-d, hsl(var(--ah), 62%, 14%)); }
+.vw-column {
+  background:
+    url('../assets/textures/ink-scribbles.svg') center top / 640px auto repeat-y,
+    radial-gradient(ellipse at 20% 0%, hsla(calc(var(--ah) + 4), 75%, 55%, .38), transparent 60%),
+    linear-gradient(180deg, var(--drawer-top) 0%, var(--drawer-bot) 100%);
+  color: #fff6ea;
+  --accent-text: #ffd27a; --sec-text: #fbe6d4; --muted-text: #f1d6c2; --text: #fff6ea; --text-soft: #f6dcc8;
 }

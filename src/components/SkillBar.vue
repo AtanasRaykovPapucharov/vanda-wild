@@ -33,7 +33,7 @@ const frac = computed(() => level.value >= MAX_LEVEL ? 1 : (xp.value - prev.valu
 <style scoped lang="scss">
 .skill-bar { margin-bottom: 12px; }
 .skill-bar.compact { margin-bottom: 9px; }
-.icon { color: var(--red); }
+.icon { color: var(--accent-text); }
 .name { font-family: var(--serif-display); font-weight: 700; font-size: 1.08rem; color: var(--text); }
 .pips { gap: 3px; }
 .pip {

@@ -69,10 +69,10 @@ const lessonNumber = (id) => COURSE_LESSONS.findIndex(l => l.id === id) + 1
 
 <style scoped lang="scss">
 .hero { border-top: 6px solid var(--red); }
-.kicker { font-size: 1.6rem; color: var(--red); }
+.kicker { font-size: 1.6rem; color: var(--accent-text); }
 .intro { font-size: 1.08rem; line-height: 1.7; max-width: 640px; }
-.pct { font-size: 2rem; font-weight: 700; color: var(--red); }
-.mod-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 700; color: var(--red); }
+.pct { font-size: 2rem; font-weight: 700; color: var(--accent-text); }
+.mod-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 700; color: var(--accent-text); }
 .mod-title { font-size: 1.7rem; font-weight: 700; color: var(--heading); }
 .mod-desc { font-style: italic; }
 .mod-pct { font-family: var(--serif-display); font-size: 1.6rem; font-weight: 700; color: var(--text-soft); }
@@ -82,7 +82,7 @@ const lessonNumber = (id) => COURSE_LESSONS.findIndex(l => l.id === id) + 1
   transition: transform .2s, box-shadow .2s;
   &:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 }
-.num { font-size: 2rem; font-weight: 700; color: var(--red); min-width: 34px; text-align: center; opacity: .8; }
+.num { font-size: 2rem; font-weight: 700; color: var(--accent-text); min-width: 34px; text-align: center; opacity: .8; }
 .l-title { font-size: 1.2rem; font-weight: 700; line-height: 1.15; }
 .steps { display: flex; flex-direction: column; gap: 4px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--text-soft); opacity: .6; }

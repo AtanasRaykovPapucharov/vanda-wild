@@ -13,7 +13,7 @@
       </g>
       <text :x="child ? 400 : 240" :y="top + heads * u + 26" text-anchor="middle" class="cap">{{ child ? t('course.tools.figure.child') : t('course.tools.figure.adult') }} · {{ heads }} {{ t('course.tools.figure.heads') }}</text>
     </svg>
-    <q-btn-toggle v-model="child" class="q-mt-sm" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="dark"
+    <q-btn-toggle v-model="child" class="q-mt-sm" no-caps rounded unelevated toggle-color="primary" color="deep-purple-1" text-color="deep-purple-4"
       :options="[{ label: t('course.tools.figure.adult'), value: false }, { label: t('course.tools.figure.child'), value: true }]" />
   </div>
 </template>

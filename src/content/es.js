@@ -23,7 +23,7 @@ export default {
     forest: { name: 'El bosque de las Samodivas', desc: 'Resina, helechos y silencio. Dicen que las hadas del bosque bailan en sus claros. A veces, también los caballos.' },
     ravine: { name: 'El barranco', desc: 'Estrecho, mojado y empinado. Aquí encontró Vanda a su gorrioncito empapado.' },
     ridge: { name: 'La cresta del Viento', desc: 'La casita de madera de Vanda: cuadros en todas las paredes, tres perros, gatos, fado en la radio y una puerta que nunca se cierra con llave.' },
-    meadow: { name: 'El prado del abuelo Stoyán', desc: 'Hierba dorada, fresas silvestres y un caballo oscuro con una paloma blanca en el lomo.' },
+    meadow: { name: 'El prado del abuelo Stoyán', desc: 'Hierba dorada, fresas silvestres, un caballo oscuro con una paloma blanca en el lomo y la yegua roja de Vanda.' },
     rocks: { name: 'Las rocas del Águila', desc: 'Una cornisa de dos pasos de ancho. A la derecha: nada azul, y águilas.' },
     monastery: { name: 'Monasterio de San Jorge de las Nubes', desc: 'En lo alto del pico del Águila, entre las nubes. Allí está el icono milagroso: el santo que no mata al dragón, sino que lo doma.' }
   },
@@ -82,6 +82,12 @@ export default {
       medium: 'pintura',
       vanda: 'Se lo robé al icono de la abuela. El dragón no está vencido: está domado. Como todo lo salvaje.',
       look: 'Rojo puro sobre azul puro: el contraste más fuerte entre cálido y frío. La diagonal de la lanza corta el lienzo y lo pone todo en movimiento.'
+    },
+    'fire-mare': {
+      title: 'Crin de fuego',
+      medium: 'pintura',
+      vanda: 'La mujer y la yegua son una. El pelo se vuelve crin, la crin se vuelve fuego y el fuego se vuelve verano.',
+      look: 'Todo el cuadro es rojo, naranja y amarillo, y aun así no es plano: las pinceladas oscuras de abajo le dan peso y las claras de arriba le dan aire. El ojo entra por la cara bajo la corona y baja por el pelo como por una cascada.'
     },
     'tango-woman': {
       title: 'Tango azul',
@@ -553,7 +559,8 @@ export default {
         lake: 'un baño nocturno y los recuerdos de Vanda sobre sus hermanas',
         square: 'el reloj atrasa y alguien está pegando carteles de tango',
         chitalishte: 'la vieja casa de cultura y una propuesta inesperada',
-        ridge: 'la cocina de Vanda, fado y una canción en español'
+        ridge: 'la cocina de Vanda, fado y una canción en español',
+        meadow: 'el prado del abuelo Stoyán y una yegua con crin de fuego'
       },
       exit: 'El verano sigue… (llega un paquete de Japón)'
     },
@@ -618,6 +625,34 @@ export default {
     },
 
     // ── Capítulo 5 ──────────────────────────────────────────
+    mare: {
+      title: 'La yegua Vanda Wild',
+      text: [
+        'El sábado Vanda «cerró con llave» el taller - es decir, cerró la puerta, porque llave no había - y llevó a Jazmín al prado del abuelo Stoyán. Los perros corrían delante. La gata Ocre se quedó a vigilar la casa con desprecio.',
+        'Bajo la gran haya pastaba una yegua. No era marrón, ni baya, ni alazana. Era roja como las brasas, y la crin le llegaba casi al suelo y ondeaba con la brisa más leve como la llama de una vela.',
+        '- Te presento - dijo Vanda -. Esta es Vanda Wild. Sí, le puse mi nombre. Dos salvajes con un solo nombre, para no discutir cuál es más salvaje. - La yegua resopló y le dio un empujón con el hocico en el hombro, igual que Vanda empujaba a la gente cuando quería que se callara.',
+        'El abuelo Stoyán se sacó la pipa de la boca. - No deja que nadie la monte. Solo ella. Cuando Vanda se sube a su lomo, no se sabe dónde acaba una y dónde empieza la otra.',
+        'Jazmín miró la yegua roja, luego el pelo revuelto y el chal rojo de Vanda, y luego otra vez la yegua. Le picaban los dedos por un lápiz.'
+      ],
+      choices: {
+        a: 'Pedirle a Vanda que la monte.',
+        b: 'Dibujar la yegua mientras pasta - rápido, solo con gestos.'
+      }
+    },
+    mare_ride: {
+      title: 'Donde acaba una',
+      text: [
+        'Vanda no puso silla. Nunca la ponía. Agarró la crin con las dos manos, saltó como a los veinte años, pasó la pierna por encima - y la yegua arrancó antes de que Vanda se hubiera sentado bien.',
+        'Al paso. Luego al trote. Luego al galope, por todo el prado, arriba hasta la haya y abajo hasta el arroyo, con los perros ladrando detrás y quedándose atrás.',
+        'El viento atrapó el pelo y el chal de Vanda y los trenzó con la crin. Rojo en rojo. Vanda cerró los ojos. Siempre era así: primero sientes el caballo debajo de ti, luego solo a ti misma, luego desaparecen las dos y solo queda el movimiento. Como cuando pintas y olvidas que tienes un pincel en la mano.',
+        '- ¡Ella es lo mío que no se quedó en la ciudad! - le gritó a Jazmín sin frenar -. Lo que mis hermanas no entienden. ¡Si alguna vez me buscas y no me encuentras, mira aquí!',
+        'Cuando se pararon junto a Jazmín, sin aliento las dos, ella no supo decir cuál estaba más agitada, cuál más roja y cuál más feliz. Esa noche Vanda le enseñó un cuadro pintado años atrás, antes incluso de tener la yegua: una mujer con corona cuyo pelo se vuelve crin, y la crin, llama. «La vi en un sueño», dijo Vanda. «Luego la encontré en el prado del abuelo Stoyán. Algunos cuadros primero se pintan y después suceden.»'
+      ],
+      choices: {
+        a: 'Vanda sube a Jazmín detrás de ella para una vuelta lenta.',
+        b: 'Jazmín intenta pintar la fusión solo con rojos y amarillos.'
+      }
+    },
     letter: {
       title: 'Un paquete de Japón',
       text: [
@@ -710,6 +745,9 @@ export default {
         'Esta vez Jazmín no corrió tras él ni tuvo prisa. Se sentó en la hierba y dibujó mucho rato: primero un gesto, rápido como treinta segundos; luego un contorno, lento como una hormiga. El abuelo Stoyán se acercó, miró el dibujo, gruñó satisfecho y le dio una vieja moneda de oro que había desenterrado en el campo. - Para la suerte - dijo. Este caballo no se deja ver por cualquiera.',
         'Vanda miraba desde un lado y no decía nada, que en Vanda era el mayor de los elogios.'
       ],
+      ifFlag: {
+        rode_mare: 'Un poco más allá pastaba la yegua roja. Vio a Vanda, relinchó y vino corriendo. Vanda apoyó la frente en la de la yegua, y por un momento Jazmín volvió a no saber dónde acababa una y dónde empezaba la otra.'
+      },
       choices: { a: 'Hacia el monasterio.' }
     },
     monastery: {

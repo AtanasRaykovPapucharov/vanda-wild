@@ -64,7 +64,7 @@ function petal (i) {
   100% { transform: translateY(110vh) rotate(540deg); }
 }
 .card { padding: 36px 40px; margin-top: 16px; border-top: 6px solid var(--red); position: relative; z-index: 1; }
-.kicker { font-size: 1.8rem; color: var(--red); }
+.kicker { font-size: 1.8rem; color: var(--accent-text); }
 .ded-title { font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--heading); font-weight: 700; }
 .ded-text { font-size: 1.12rem; line-height: 1.8; }
 .sign { font-size: 2.2rem; color: var(--blue-text); text-align: right; transform: rotate(-3deg); }

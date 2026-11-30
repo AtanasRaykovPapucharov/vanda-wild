@@ -57,17 +57,18 @@ function open (l) {
 <style scoped lang="scss">
 .lesson-card { overflow: hidden; height: 100%; cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .lesson-card:hover:not(.locked) { transform: translateY(-4px) rotate(-.3deg); box-shadow: var(--shadow-lift); }
-.lesson-card.locked { cursor: default; filter: grayscale(.6); opacity: .75; }
+.lesson-card.locked { cursor: default; }
+.lesson-card.locked .lesson-title { opacity: .7; }
 .thumb {
   height: 150px; background-size: cover; background-position: center; position: relative;
-  background-color: #d9c8aa;
-  background-image: repeating-linear-gradient(45deg, #d9c8aa 0 10px, #d2c09f 10px 20px);
+  background-color: hsl(var(--nh), 26%, 22%);
+  background-image: repeating-linear-gradient(45deg, hsl(var(--nh), 26%, 22%) 0 10px, hsl(var(--nh), 26%, 26%) 10px 20px);
 }
 .num {
   position: absolute; left: 12px; top: 8px; font-size: 2.6rem; font-weight: 700; color: #fff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
 }
-.lock { position: absolute; inset: 0; margin: auto; color: rgba(90, 60, 30, .55); }
+.lock { position: absolute; inset: 0; margin: auto; color: hsla(var(--nh), 50%, 90%, .75); }
 .check { position: absolute; right: 10px; top: 10px; color: #fff; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5)); }
 .lesson-title { font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
 </style>

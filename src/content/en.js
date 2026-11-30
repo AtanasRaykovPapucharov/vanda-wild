@@ -23,7 +23,7 @@ export default {
     forest: { name: 'Forest of the Samodivi', desc: 'Resin, ferns and silence. They say the wood fairies dance in its clearings. Sometimes horses do too.' },
     ravine: { name: 'The Ravine', desc: 'Narrow, wet and steep. This is where Vanda found her wet little sparrow.' },
     ridge: { name: 'Wind Ridge', desc: 'Vanda’s wooden house: paintings on every wall, three dogs, cats, fado on the radio and a door that is never locked.' },
-    meadow: { name: 'Old Stoyan’s Pasture', desc: 'Golden grass, wild strawberries and a dark horse with a white dove on its back.' },
+    meadow: { name: 'Old Stoyan’s Pasture', desc: 'Golden grass, wild strawberries, a dark horse with a white dove on its back and Vanda’s red mare.' },
     rocks: { name: 'Eagle Rocks', desc: 'A ledge two footsteps wide. On the right - blue nothing, and eagles.' },
     monastery: { name: 'Monastery of St George of the Clouds', desc: 'On top of Eagle Peak, among the clouds. Here hangs the miraculous icon - the saint who does not kill the dragon, but tames it.' }
   },
@@ -82,6 +82,12 @@ export default {
       medium: 'painting',
       vanda: 'I stole him from grandmother’s icon. The dragon is not defeated - it is tamed. Like everything wild.',
       look: 'Pure red on pure blue - the strongest contrast of warm and cool. The diagonal of the spear cuts the canvas and sets everything in motion.'
+    },
+    'fire-mare': {
+      title: 'Mane of Fire',
+      medium: 'painting',
+      vanda: 'The woman and the mare are one. Hair turns into mane, mane turns into fire, and fire turns into summer.',
+      look: 'The whole painting is red, orange and yellow, and yet it is not flat: the dark strokes below give it weight, the light ones above give it air. The eye enters at the face under the wreath and flows down the hair like down a waterfall.'
     },
     'tango-woman': {
       title: 'Blue Tango',
@@ -553,7 +559,8 @@ export default {
         lake: 'a night swim and Vanda’s memories of her sisters',
         square: 'the clock runs slow and someone is putting up tango posters',
         chitalishte: 'the old community hall and an unexpected proposal',
-        ridge: 'Vanda’s kitchen, fado and a song in Spanish'
+        ridge: 'Vanda’s kitchen, fado and a song in Spanish',
+        meadow: 'old Stoyan’s pasture and a mare with a mane of fire'
       },
       exit: 'The summer goes on… (a parcel arrives from Japan)'
     },
@@ -618,6 +625,34 @@ export default {
     },
 
     // ── Chapter 5 ───────────────────────────────────────────
+    mare: {
+      title: 'The Mare Called Vanda Wild',
+      text: [
+        'On Saturday Vanda “locked” the studio - that is, she shut the door, because there was no key - and led Jasmine down to old Stoyan’s pasture. The dogs ran ahead. Ochre the cat stayed behind to guard the house with contempt.',
+        'Under the big beech a mare was grazing. She wasn’t brown, or bay, or chestnut. She was red like embers, and her mane reached almost to the ground and fluttered in the slightest breeze like a candle flame.',
+        '“Meet her,” said Vanda. “This is Vanda Wild. Yes, I named her after myself. Two wild ones with one name, so we don’t have to argue about who is wilder.” The mare snorted and nudged her shoulder with her muzzle, exactly the way Vanda nudged people when she wanted them to be quiet.',
+        'Old Stoyan took the pipe out of his mouth. “She lets nobody ride her. Only her. When Vanda gets on her back, you can’t tell where one ends and the other begins.”',
+        'Jasmine looked at the red mare, then at Vanda’s tousled hair and red scarf, then at the mare again. Her fingers itched for a pencil.'
+      ],
+      choices: {
+        a: 'Ask Vanda to ride her.',
+        b: 'Draw the mare while she grazes - quickly, in gestures only.'
+      }
+    },
+    mare_ride: {
+      title: 'Where One Ends',
+      text: [
+        'Vanda didn’t use a saddle. She never did. She grabbed the mane with both hands, jumped like a twenty-year-old, swung a leg over - and the mare set off before Vanda had even sat down properly.',
+        'A walk. Then a trot. Then a gallop, across the whole pasture, up to the beech and down to the stream, with the dogs barking after them and falling behind.',
+        'The wind caught Vanda’s hair and scarf and braided them into the mane. Red into red. Vanda closed her eyes. It was like this every time: first you feel the horse beneath you, then only yourself, then both disappear and only the movement is left. Like when you paint and forget you are holding a brush.',
+        '“She is the part of me that didn’t stay in the city!” she shouted to Jasmine without slowing down. “The part my sisters don’t understand. If you ever look for me and can’t find me, look here!”',
+        'When they stopped next to Jasmine, both out of breath, she couldn’t tell which of them was more winded, which was redder and which was happier. That evening Vanda showed her a painting made years ago, before she even had the mare: a woman with a wreath whose hair becomes a mane, and the mane a flame. “I saw her in a dream,” said Vanda. “Then I found her at old Stoyan’s. Some paintings are painted first and happen later.”'
+      ],
+      choices: {
+        a: 'Vanda pulls Jasmine up behind her for one slow lap.',
+        b: 'Jasmine tries to paint the merging with only reds and yellows.'
+      }
+    },
     letter: {
       title: 'A Parcel from Japan',
       text: [
@@ -710,6 +745,9 @@ export default {
         'This time Jasmine didn’t run after it and didn’t hurry. She sat in the grass and drew for a long time - first a gesture, quick as thirty seconds, then a contour, slow as an ant. Old Stoyan came over, looked at the drawing, grunted approvingly and gave her an old gold coin he had dug up in the field. “For luck,” he said. “That horse doesn’t show itself to just anyone.”',
         'Vanda watched from the side and said nothing, which, for Vanda, was the highest praise.'
       ],
+      ifFlag: {
+        rode_mare: 'A little further on the red mare was grazing. She saw Vanda, neighed and came running. Vanda rested her forehead against the mare’s, and for a moment Jasmine again couldn’t tell where one ended and the other began.'
+      },
       choices: { a: 'On to the monastery.' }
     },
     monastery: {

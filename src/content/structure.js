@@ -12,6 +12,7 @@ import stGeorge from 'src/assets/paintings/st-george.jpg'
 import girlCoins from 'src/assets/paintings/girl-coins.jpg'
 import tangoWoman from 'src/assets/paintings/tango-woman.jpg'
 import redTango from 'src/assets/paintings/red-tango.jpg'
+import fireMare from 'src/assets/paintings/fire-mare.jpg'
 
 export const START_NODE = 'start'
 
@@ -52,7 +53,8 @@ export const PAINTINGS = [
   { id: 'guarded-child', src: guardedChild, tone: 'ochre' },
   { id: 'tightrope', src: tightrope, tone: 'red' },
   { id: 'st-george', src: stGeorge, tone: 'blue', star: true },
-  { id: 'tango-woman', src: tangoWoman, tone: 'blue' }
+  { id: 'tango-woman', src: tangoWoman, tone: 'blue' },
+  { id: 'fire-mare', src: fireMare, tone: 'red' }
 ]
 export const paintingById = Object.fromEntries(PAINTINGS.map(p => [p.id, p]))
 
@@ -244,7 +246,8 @@ export const NODES = {
         { loc: 'lake', to: 'lake' },
         { loc: 'square', to: 'square' },
         { loc: 'chitalishte', to: 'chitalishte' },
-        { loc: 'ridge', to: 'kitchen' }
+        { loc: 'ridge', to: 'kitchen' },
+        { loc: 'meadow', to: 'mare' }
       ],
       min: 3,
       exit: 'letter'
@@ -276,6 +279,22 @@ export const NODES = {
     choices: [
       { id: 'a', to: 'hub', fx: { bond: 6, xp: { courage: 3 } } },
       { id: 'b', to: 'hub', fx: { xp: { light: 5 } } }
+    ]
+  },
+
+  // the red mare called Vanda Wild: when Vanda rides her, they become one
+  mare: {
+    pov: 'j', ch: 4, loc: 'meadow',
+    choices: [
+      { id: 'a', to: 'mare_ride', fx: { bond: 3 } },
+      { id: 'b', to: 'mare_ride', fx: { xp: { line: 3 } } }
+    ]
+  },
+  mare_ride: {
+    pov: 'v', ch: 4, loc: 'meadow', art: 'fire-mare', fx: { flag: 'rode_mare', xp: { courage: 2 } },
+    choices: [
+      { id: 'a', to: 'hub', fx: { bond: 6 } },
+      { id: 'b', to: 'hub', fx: { xp: { color: 5 } } }
     ]
   },
 

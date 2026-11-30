@@ -1,9 +1,9 @@
 <template>
   <q-dialog :model-value="modelValue" @update:model-value="v => $emit('update:modelValue', v)">
     <q-card class="paper-card howto">
-      <q-card-section class="row items-center no-wrap q-pb-none">
+      <q-card-section class="row items-center no-wrap q-pb-none howto-head">
         <VawLogo :size="44" />
-        <div class="display howto-title q-ml-md">{{ $t('title.howTo') }}</div>
+        <div class="display howto-title">{{ $t('title.howTo') }}</div>
         <q-space />
         <q-btn flat round dense icon="close" v-close-popup :aria-label="$t('common.close')" />
       </q-card-section>
@@ -13,7 +13,7 @@
           <div class="col howto-p">{{ p }}</div>
         </div>
       </q-card-section>
-      <q-card-actions align="right">
+      <q-card-actions align="right" class="q-px-md q-pb-md">
         <q-btn class="btn-paint" unelevated color="primary" :label="$t('tips.ok')" v-close-popup />
       </q-card-actions>
     </q-card>
@@ -33,6 +33,7 @@ const icons = ['record_voice_over', 'touch_app', 'casino', 'school', 'undo', 'fa
 
 <style scoped>
 .howto { max-width: 580px; width: 94vw; }
+.howto-head { gap: 14px; }
 .howto-title { font-size: 1.9rem; font-weight: 700; }
 .howto-p { line-height: 1.6; padding-top: 4px; }
 </style>

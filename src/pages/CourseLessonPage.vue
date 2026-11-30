@@ -113,16 +113,16 @@ function check () {
 
 <style scoped lang="scss">
 .lesson { padding: 32px 40px; border-top: 6px solid var(--blue); line-height: 1.7; }
-.mod-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--red); }
+.mod-kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--accent-text); }
 .l-h1 { font-size: 2.5rem; color: var(--heading); margin: 4px 0 8px; }
 .block { padding: 18px 0 22px; border-top: 1px dashed var(--line); }
 .block-head { display: flex; align-items: center; font-family: var(--serif-display); font-weight: 700; font-size: 1.5rem; margin-bottom: 10px; color: var(--blue-text); }
 .step { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.1rem; margin-right: 10px; }
 .lead { font-size: 1.12rem; }
-.points { padding-left: 1.1em; li { margin-bottom: 8px; } li::marker { color: var(--red); content: '✦  '; } }
+.points { padding-left: 1.1em; li { margin-bottom: 8px; } li::marker { color: var(--accent-text); content: '✦  '; } }
 .tool-box { padding: 14px; border-radius: 10px; background: var(--tint); border: 1px solid var(--line); }
-.tool-title { font-family: var(--serif-display); font-weight: 700; font-size: 1.15rem; color: var(--red); margin-bottom: 8px; }
-.task-list { padding-left: 1.2em; li { margin-bottom: 8px; } li::marker { color: var(--red); font-weight: 700; } }
+.tool-title { font-family: var(--serif-display); font-weight: 700; font-size: 1.15rem; color: var(--accent-text); margin-bottom: 8px; }
+.task-list { padding-left: 1.2em; li { margin-bottom: 8px; } li::marker { color: var(--accent-text); font-weight: 700; } }
 .tip { font-size: 1.5rem; line-height: 1.3; color: var(--note-text); background: var(--note-bg); padding: 12px 18px; border-left: 3px solid var(--red); transform: rotate(-.4deg); margin-top: 12px; }
 .sig { font-size: 1.1rem; opacity: .7; }
 .quiz-q { margin-bottom: 14px; .q-text { font-weight: 600; } }

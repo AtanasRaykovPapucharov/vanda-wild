@@ -99,7 +99,7 @@
             <div class="row justify-center q-gutter-sm q-mt-lg">
               <q-btn v-if="SHOW_DEDICATION" class="btn-paint" color="primary" unelevated icon="cake" :label="$t('story.seeDedication')" :to="{ name: 'dedication' }" />
               <q-btn class="btn-paint" color="secondary" outline icon="collections" :label="$t('story.seeGallery')" :to="{ name: 'gallery' }" />
-              <q-btn class="btn-paint" color="dark" flat icon="restart_alt" :label="$t('story.playAgain')" @click="restart" />
+              <q-btn class="btn-paint" color="secondary" flat icon="restart_alt" :label="$t('story.playAgain')" @click="restart" />
             </div>
           </section>
 
@@ -323,11 +323,11 @@ function restart () {
   font-style: italic;
   font-size: 1.28em;
   line-height: 1.45;
-  color: var(--red-deep);
+  color: var(--accent-text);
   background: linear-gradient(90deg, rgba(227, 168, 60, .14), transparent);
   border-left: 3px solid var(--ochre);
   border-radius: 0 8px 8px 0;
-  .song-icon { position: absolute; left: 18px; top: 18px; font-size: 1.3em; color: var(--ochre); }
+  .song-icon { position: absolute; left: 18px; top: 18px; font-size: 1.3em; color: var(--gold-text); }
 }
 .note {
   font-size: 1.5em;
@@ -369,7 +369,7 @@ function restart () {
   .label { flex: 1; line-height: 1.45; }
   .meta { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: .8rem; color: var(--text-soft); font-style: italic; }
   .needs { color: #c62828; }
-  .arrow { opacity: .25; transition: opacity .2s, transform .2s; }
+  .arrow { opacity: .55; transition: opacity .2s, transform .2s; }
   &:hover:not(:disabled) {
     transform: translateY(-2px);
     border-color: var(--accent);
@@ -379,8 +379,8 @@ function restart () {
   }
   &:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
   &.dice .key { background: linear-gradient(135deg, var(--accent), var(--ochre)); }
-  &.locked, &:disabled { cursor: not-allowed; opacity: .6; background: var(--surface-3); }
-  &.done { opacity: .55; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .2); }
+  &.locked, &:disabled { cursor: not-allowed; color: var(--text-soft); background: var(--surface-3); border-style: dashed; }
+  &.done { color: var(--text-soft); text-decoration: line-through; text-decoration-color: currentColor; text-decoration-thickness: 1px; }
   &.exit .key { background: var(--ochre); color: var(--text); }
 }
 
@@ -400,8 +400,8 @@ function restart () {
 .page-foot {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
   margin-top: 26px; color: var(--text-soft);
-  .pg { font-family: var(--serif-display); opacity: .6; }
-  .saved { justify-self: end; font-size: .75rem; opacity: .7; display: inline-flex; align-items: center; gap: 4px; }
+  .pg { font-family: var(--serif-display); opacity: .9; }
+  .saved { justify-self: end; font-size: .78rem; opacity: .95; display: inline-flex; align-items: center; gap: 4px; }
   > :first-child { justify-self: start; }
 }
 .ch-dots { display: inline-flex; gap: 4px; margin-left: 10px; }
@@ -412,14 +412,14 @@ function restart () {
   padding: 14px 16px; border-radius: 12px;
   background: var(--accent-soft); border: 1px solid var(--line); color: var(--text);
   ul { margin: 4px 0 10px; padding-left: 1.2em; line-height: 1.55; font-size: .95rem; }
-  .q-icon { color: var(--red); }
+  .q-icon { color: var(--accent-text); }
 }
 .tips-title { font-size: 1.25rem; font-weight: 700; }
 .chance {
   margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-style: normal; font-weight: 700; font-size: .72rem;
   &.hi { background: rgba(46, 158, 106, .15); color: #2e9e6a; }
   &.mid { background: rgba(227, 168, 60, .16); color: #d9622b; }
-  &.lo { background: hsla(var(--ah), 62%, 50%, .12); color: var(--red); }
+  &.lo { background: hsla(var(--ah), 62%, 50%, .12); color: var(--accent-text); }
 }
 
 .status-bar {

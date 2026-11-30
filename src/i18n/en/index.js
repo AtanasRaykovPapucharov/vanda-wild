@@ -22,13 +22,14 @@ export default {
   },
   title: {
     newGame: 'Start the game',
+    restart: 'Start over',
     continue: 'Continue',
     continueAt: 'Chapter {ch} · {pct}% progress',
     howTo: 'How to play',
     language: 'Language',
     confirmNew: 'You will start over. Endings found and your sketchbook stay. Shall we?',
     howToText: [
-      'The story is told sometimes through Jasmine’s eyes, sometimes through Vanda’s. The name at the top of the page and its colour tell you whose voice it is: deep violet for Jasmine, fire red for Vanda.',
+      'The story is told sometimes through Jasmine’s eyes, sometimes through Vanda’s. The name and the medallion at the top of the page tell you whose voice it is. Vanda is always in fire red.',
       'At the end of each page you choose what happens next: tap a choice, or press A, B, C (or 1, 2, 3) on the keyboard.',
       'Some choices need a roll of two dice. Your chance of success is shown next to them. Gold coins let you roll again.',
       'Vanda will give you lessons, and the “Course” section holds a whole drawing course. Every step makes Jasmine a better painter.',
