@@ -199,4 +199,30 @@ function startNew () {
   .btn-paint.big.start-btn { padding: 8px 14px; font-size: 1.02rem; :deep(.q-icon) { font-size: 1.1rem; margin-left: 6px; } }
   .restart { padding: 4px 12px; font-size: .92rem; }
 }
+@media (max-width: 400px) {
+  /* narrow phones: the two small buttons share the row evenly */
+  /* everything stacked, the main button on top, "how to play" last */
+  .actions-row { display: flex; flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+  .start-btn { margin-left: 0; width: 100%; }
+  .howto-btn { align-self: center; }
+  .restart { padding: 4px 10px; font-size: .9rem; }
+  .btn-paint.big.start-btn { padding: 8px 12px; font-size: .98rem; }
+  .continue-btn { width: 100%; }
+  .cover-title { font-size: 2.3rem; }
+}
+/* phone on its side: card and paintings next to each other */
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 600px) {
+  .cover-inner { grid-template-columns: 1.2fr 1fr; gap: 20px; min-height: auto; padding: 0 20px 24px; }
+  .collage { order: 0; height: 300px; width: 100%; }
+  .c-left { width: 150px; top: 70px; left: 0; }
+  .c-right { width: 150px; top: 10px; right: 0; }
+  .c-front { width: 180px; left: 50%; margin-left: -90px; top: 60px; }
+  .title-block { padding: 20px 22px 18px; }
+  .cover-title { font-size: 2.4rem; margin: 8px 0; }
+  .cover-sub { font-size: 1rem; }
+  .brand-name { font-size: 1.8rem; }
+  .top-bar { padding: 8px 16px; }
+  .actions-row { flex-wrap: nowrap; }
+  .continue-row { margin-top: 14px; }
+}
 </style>

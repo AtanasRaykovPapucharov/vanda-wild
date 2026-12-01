@@ -89,6 +89,18 @@ export default {
       vanda: 'La mujer y la yegua son una. El pelo se vuelve crin, la crin se vuelve fuego y el fuego se vuelve verano.',
       look: 'Todo el cuadro es rojo, naranja y amarillo, y aun así no es plano: las pinceladas oscuras de abajo le dan peso y las claras de arriba le dan aire. El ojo entra por la cara bajo la corona y baja por el pelo como por una cascada.'
     },
+    'boat-angel': {
+      title: 'Canción en la barca',
+      medium: 'pintura',
+      vanda: 'El ángel no rema. No ayuda ni estorba. Solo escucha. A veces eso basta.',
+      look: 'Todo gira: el mar, el cielo, el pelo. Solo las dos figuras están quietas: la mujer de la guitarra y el ángel. El rojo cálido de la barca flota en el azul frío, y por eso parece aún más cerca.'
+    },
+    'blue-violin': {
+      title: 'Violín azul',
+      medium: 'pintura y collage',
+      vanda: 'La pinté sobre periódicos viejos, en mi invierno más negro. La música no te salva. Solo se sienta a tu lado hasta que te salvas tú.',
+      look: 'El azul es frío, pero está donde hay movimiento: el pelo, el violín, la mano. El calor está solo en la cara. Bajo la pintura se ven recortes de periódico: el collage es un recuerdo pegado directamente en el cuadro.'
+    },
     'tango-woman': {
       title: 'Tango azul',
       medium: 'pintura',
@@ -700,6 +712,7 @@ export default {
       title: 'El dibujo en el umbral',
       text: [
         'La niña se fue sin decir palabra. Vanda se quedó en el porche hasta que se puso el sol, hasta que se acabó el brandy, hasta que los perros se cansaron de empujarla con el hocico. Cantó dos veces la canción de su hijo, y luego otra más, en voz baja.',
+        'Frente a ella, en la pared, colgaba «Violín azul»: una mujer con los ojos cerrados que toca, con el pelo derramándose como agua. Vanda lo había pintado en su invierno más negro, directamente sobre recortes de periódico. En uno todavía se leía DEPRESIÓN. Entonces pensaba que la música la salvaría. Esa noche volvió a pensarlo.',
         'Cuando oscureció, vio en el umbral una hoja sujeta con una piedra. Un dibujo a lápiz. Ella misma - Vanda - en el porche, con un cigarrillo y la guitarra, la boca abierta en una carcajada. Las líneas aún eran tímidas. Pero la luz era exacta: le caía en la cara desde el ocaso, y la sombra estaba tumbada detrás de ella como un perro.',
         'Debajo, con letra de niña: «No estás sola. J.».',
         'Vanda se echó a llorar. Luego se rio tan fuerte que Mecho ladró. Luego hizo las dos cosas a la vez, lo más difícil del mundo, que solo sabe hacer la gente de corazón grande.',
@@ -841,6 +854,7 @@ export default {
         'Vanda caminaba con el cuaderno de la abuela bajo la chaqueta, igual que Jazmín había llevado el suyo en el barranco: como a un pajarito. En algún momento empezó a tararear y luego a cantar, inventando la letra sobre la marcha:',
         '♪ Jazmín, florecita del monte,\nno tengas miedo al color;\nel rojo es la sangre que canta,\nel azul, la noche de Dios.',
         'Luego se detuvo. - Mmm. No está mal. La terminaré.',
+        'Jazmín recordó un cuadro de la casita: una barca roja en un mar de remolinos, una mujer con guitarra de pie en la proa y un ángel azul sentado en el borde. «El ángel no rema», había dicho entonces Vanda. «Solo escucha.» Ahora Jazmín sabía quién era el ángel. La abuela del cuaderno.',
         'En la fuente vieja, antes de separarse, Vanda dijo, mirando el cuenco de colinas donde se encendían las primeras ventanas de Samodívets:',
         '- Haré la exposición. - Luego miró a Jazmín. Y tú vas a enseñar en ella un cuadro tuyo. No discutas. Ya sabes que soy una salvaje.'
       ],
@@ -965,9 +979,10 @@ export default {
       title: 'Rojo sobre azul',
       text: [
         'El sábado a las seis de la tarde la Casa de Cultura «Probuda» estaba llena como para una boda. Vino todo Samodívets: el abuelo Stoyán con su pipa, el dueño del café, los chicos del campamento con Bobi a la cabeza, la señora Todorova con peinado nuevo. La madre Magdalina mandó con un monje una cesta de higos.',
-        'Sobre la puerta colgaba un cartel rotulado a mano por Jazmín: «ROJO SOBRE AZUL. Pinturas de Vanda». Y dentro, en las paredes, toda la vida de Vanda: el caballo y la paloma, el baño nocturno, la niña de las monedas, el niño protegido, la cuerda, la muchacha del laúd, el tango rojo, el Samodívets naranja y, en el centro, en el lugar de honor, San Jorge, con un ligero olor a longaniza. A su lado, nuevecito, todavía fresco: «Tango azul», una mujer de vestido rojo envuelta en el viento. Vanda lo había pintado en una sola noche, después de la milonga.',
+        'Sobre la puerta colgaba un cartel rotulado a mano por Jazmín: «ROJO SOBRE AZUL. Pinturas de Vanda». Y dentro, en las paredes, toda la vida de Vanda: el caballo y la paloma, el baño nocturno, la niña de las monedas, el niño protegido, la cuerda, la muchacha del laúd, el tango rojo, el Samodívets naranja, la barca con el ángel, el violín azul, la crin de fuego y, en el centro, en el lugar de honor, San Jorge, con un ligero olor a longaniza. A su lado, nuevecito, todavía fresco: «Tango azul», una mujer de vestido rojo envuelta en el viento. Vanda lo había pintado en una sola noche, después de la milonga.',
         'Y en un rincón, pequeño, con una cartela escrita por el abuelo Petko con letra de calígrafo: el cuadro de Jazmín. La gente se paraba delante. ¡La gente! ¡Se paraba!',
-        'La señora Todorova se plantó ante «Baño nocturno» y no se movió en mucho rato. Luego le dijo a Vanda en voz baja: - No lo sabía. Perdóneme. - Vanda la abrazó, y Todorova se puso roja como un cuadro.'
+        'La señora Todorova se plantó ante «Baño nocturno» y no se movió en mucho rato. Luego le dijo a Vanda en voz baja: - No lo sabía. Perdóneme. - Vanda la abrazó, y Todorova se puso roja como un cuadro.',
+        'En la mesita junto a la puerta, el abuelo Petko había colocado postales de los cuadros. Vanda las firmaba una a una con lápiz rojo, «Vanda Wild», con una W grande como una montaña, y en algunas añadía una sola palabra solo para quien se la llevaba. La cola llegó hasta la calle.'
       ],
       ifFlag: {
         sisters_msg: 'Y entonces se abrió la puerta y entraron dos mujeres: una alta y seria, la otra menuda, con los ojos de Vanda. Las hermanas. Habían visto las fotos del cuaderno de la abuela y habían tomado el autobús esa misma noche. La mediana, la que siempre mandaba, se plantó ante «Baño nocturno» y dijo con voz temblorosa: - Somos nosotras. Tú siempre cantabas. - Y las tres se abrazaron en medio de la sala, y el abuelo Petko tuvo que limpiarse las gafas.'

@@ -317,6 +317,22 @@ h1, h2, h3, h4 { margin: 0; }
   .q-tab__icon { font-size: 22px; transition: transform .2s; }
   .q-tab__label { font-family: var(--sans); font-weight: 600; font-size: .58rem; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .q-tab--active .q-tab__icon { transform: translateY(-1px) scale(1.12); }
+  // on narrow phones only the active tab keeps its label, so nothing is cut off
+  @media (max-width: 420px) {
+    .q-tab:not(.q-tab--active) .q-tab__label { display: none; }
+    .q-tab--active .q-tab__label { overflow: visible; }
+  }
+  @media (min-width: 600px) {
+    .q-tab__label { font-size: .7rem; }
+    .q-tab__icon { font-size: 24px; }
+  }
+  // phone on its side: little height, so a slimmer bar with icon and label side by side
+  @media (max-height: 500px) and (orientation: landscape) {
+    .q-tab { min-height: 44px; }
+    .q-tab__content { flex-direction: row; gap: 6px; }
+    .q-tab__icon { font-size: 20px; }
+    .q-tab--active::before { top: 7px; height: 30px; width: 100%; left: 0; margin-left: 0; }
+  }
   .q-tab--active::before {
     content: ''; position: absolute; top: 6px; left: 50%; width: 46px; height: 30px; margin-left: -23px;
     border-radius: 16px; background: hsla(var(--ah), 70%, 55%, .2);
@@ -412,7 +428,7 @@ body:not(.body--dark) .q-drawer { --pos-text: #a6f0c2; --neg-text: #ffb3ab; }
 /* dialogs and menus: solid enough that nothing shows through the text */
 :root { --dialog-bg: hsl(var(--ph), 70%, 97%); }
 body.body--dark { --dialog-bg: hsl(var(--nh), 30%, 11%); }
-.q-dialog .q-card, .q-dialog .paper-card, .q-menu {
+.q-dialog .q-card, .q-dialog .q-card:not(.paper-card), .q-dialog .paper-card, .q-menu {
   background: linear-gradient(180deg, hsla(var(--ah), 60%, 60%, .06), transparent 40%), var(--dialog-bg) !important;
 }
 .q-dialog .q-card { border-radius: 18px !important; }

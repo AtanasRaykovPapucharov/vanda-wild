@@ -13,6 +13,8 @@ import girlCoins from 'src/assets/paintings/girl-coins.jpg'
 import tangoWoman from 'src/assets/paintings/tango-woman.jpg'
 import redTango from 'src/assets/paintings/red-tango.jpg'
 import fireMare from 'src/assets/paintings/fire-mare.jpg'
+import boatAngel from 'src/assets/paintings/boat-angel.jpg'
+import blueViolin from 'src/assets/paintings/blue-violin.jpg'
 
 export const START_NODE = 'start'
 
@@ -54,7 +56,9 @@ export const PAINTINGS = [
   { id: 'tightrope', src: tightrope, tone: 'red' },
   { id: 'st-george', src: stGeorge, tone: 'blue', star: true },
   { id: 'tango-woman', src: tangoWoman, tone: 'blue' },
-  { id: 'fire-mare', src: fireMare, tone: 'red' }
+  { id: 'fire-mare', src: fireMare, tone: 'red' },
+  { id: 'boat-angel', src: boatAngel, tone: 'blue' },
+  { id: 'blue-violin', src: blueViolin, tone: 'blue' }
 ]
 export const paintingById = Object.fromEntries(PAINTINGS.map(p => [p.id, p]))
 
@@ -307,7 +311,7 @@ export const NODES = {
     ]
   },
   alone: {
-    pov: 'v', ch: 5, loc: 'ridge', fx: { bond: 4, xp: { courage: 3, light: 2 } },
+    pov: 'v', ch: 5, loc: 'ridge', art: 'blue-violin', fx: { bond: 4, xp: { courage: 3, light: 2 } },
     choices: [{ id: 'a', to: 'ink' }]
   },
   ink: {
@@ -359,7 +363,7 @@ export const NODES = {
     ]
   },
   return: {
-    pov: 'j', ch: 6, loc: 'rocks', fx: { bond: 5 },
+    pov: 'j', ch: 6, loc: 'rocks', art: 'boat-angel', fx: { bond: 5 },
     choices: [{ id: 'a', to: 'prep' }]
   },
 
@@ -408,7 +412,7 @@ export const NODES = {
   },
   opening: {
     pov: 'j', ch: 7, loc: 'chitalishte', art: 'tango-woman',
-    fx: { reveal: ['horse-dove', 'night-bathing', 'girl-coins', 'red-tango', 'town-song', 'lute-girl', 'guarded-child', 'tightrope', 'st-george', 'tango-woman'] },
+    fx: { reveal: ['horse-dove', 'night-bathing', 'girl-coins', 'red-tango', 'town-song', 'lute-girl', 'guarded-child', 'tightrope', 'st-george', 'tango-woman', 'fire-mare', 'boat-angel', 'blue-violin'] },
     choices: [{ id: 'a', to: 'offer' }]
   },
   offer: {

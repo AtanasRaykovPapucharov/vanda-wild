@@ -89,6 +89,18 @@ export default {
       vanda: 'The woman and the mare are one. Hair turns into mane, mane turns into fire, and fire turns into summer.',
       look: 'The whole painting is red, orange and yellow, and yet it is not flat: the dark strokes below give it weight, the light ones above give it air. The eye enters at the face under the wreath and flows down the hair like down a waterfall.'
     },
+    'boat-angel': {
+      title: 'Song in the Boat',
+      medium: 'painting',
+      vanda: 'The angel doesn’t row. He doesn’t help and doesn’t get in the way. He just listens. Sometimes that is enough.',
+      look: 'Everything swirls: the sea, the sky, the hair. Only the two figures are still: the woman with the guitar and the angel. The warm red of the boat floats in the cold blue, and so it looks even closer.'
+    },
+    'blue-violin': {
+      title: 'Blue Violin',
+      medium: 'painting and collage',
+      vanda: 'I painted her on old newspapers, in my blackest winter. Music doesn’t save you. It just sits beside you until you save yourself.',
+      look: 'The blue is cold, but it is wherever there is movement: the hair, the violin, the hand. The warmth is only in the face. Under the paint, cuttings of newspaper show through - the collage is a memory glued straight into the painting.'
+    },
     'tango-woman': {
       title: 'Blue Tango',
       medium: 'painting',
@@ -700,6 +712,7 @@ export default {
       title: 'The Drawing on the Doorstep',
       text: [
         'The girl left without a word. Vanda sat on the porch until the sun set, until the brandy ran out, until the dogs gave up nudging her with their noses. She sang the song for her son twice, then once more, quieter.',
+        'Opposite her, on the wall, hung “Blue Violin”: a woman with closed eyes playing, her hair spilling like water. Vanda had painted it in her blackest winter, straight onto newspaper cuttings. On one of them you could still read the word DEPRESSION. Back then she had thought music would save her. Tonight she thought so again.',
         'When it got dark, she saw a sheet of paper on the doorstep, held down by a stone. A pencil drawing. Herself - Vanda - on the porch, with a cigarette and a guitar, her mouth open in a loud laugh. The lines were still shy. But the light was exact - falling on her face from the sunset, and the shadow lying behind her like a dog.',
         'Underneath, in a child’s handwriting: “You’re not alone. J.”',
         'Vanda burst into tears. Then she laughed so loudly that Mecho barked. Then she did both at once - the hardest thing in the world, which only people with big hearts can do.',
@@ -841,6 +854,7 @@ export default {
         'Vanda walked with her grandmother’s sketchbook under her jacket, exactly the way Jasmine had carried hers in the ravine - like a little bird. At some point she began to hum, then to sing, with words she made up as she went, in Spanish:',
         '♪ Jazmín, florecita del monte,\nno tengas miedo al color;\nel rojo es la sangre que canta,\nel azul, la noche de Dios.',
         '“Jasmine, little mountain flower, don’t be afraid of colour; red is the blood that sings, blue is God’s night,” she translated. Then she stopped. “Hm. Not bad. I’ll finish it.”',
+        'Jasmine remembered a painting from the little house: a red boat on a sea of swirls, a woman with a guitar standing in the bow, and a blue angel sitting on the edge. “The angel doesn’t row,” Vanda had said then. “He just listens.” Now Jasmine knew who the angel was. The grandmother from the sketchbook.',
         'At the old fountain, before they parted, Vanda said, gazing at the bowl of hills where the first windows of Samodivets were lighting up:',
         '“I’ll do the exhibition.” Then she looked at Jasmine. “And you’ll show one of your own paintings in it. Don’t argue. I’m the wild one, remember?”'
       ],
@@ -965,9 +979,10 @@ export default {
       title: 'Red on Blue',
       text: [
         'On Saturday at six in the evening the “Probuda” Community Hall was as full as for a wedding. All of Samodivets came: old Stoyan with his pipe, the café owner, the kids from camp led by Boby, Mrs Todorova with a new hairdo. Mother Magdalina sent a basket of figs with one of the monks.',
-        'Above the door hung a poster lettered by hand by Jasmine: “RED ON BLUE. Paintings by Vanda.” And inside, on the walls - Vanda’s whole life: the horse and the dove, the night bathing, the girl with the gold coins, the guarded child, the rope, the girl with the lute, the red tango, orange Samodivets, and in the middle, in the place of honour - St George, smelling faintly of sausage. Next to it, brand new, still wet - “Blue Tango”: a woman in a red dress wrapped in the wind. Vanda had painted it in one night after the milonga.',
+        'Above the door hung a poster lettered by hand by Jasmine: “RED ON BLUE. Paintings by Vanda.” And inside, on the walls - Vanda’s whole life: the horse and the dove, the night bathing, the girl with the gold coins, the guarded child, the rope, the girl with the lute, the red tango, orange Samodivets, the boat with the angel, the blue violin, the mane of fire, and in the middle, in the place of honour - St George, smelling faintly of sausage. Next to it, brand new, still wet - “Blue Tango”: a woman in a red dress wrapped in the wind. Vanda had painted it in one night after the milonga.',
         'And in the corner, small, with a label in old Petko’s calligraphy - Jasmine’s painting. People stopped in front of it. People! Stopped!',
-        'Mrs Todorova stood in front of “Night Bathing” and didn’t move for a long time. Then she said quietly to Vanda, “I didn’t know. Forgive me.” Vanda hugged her, and Todorova turned as red as a painting.'
+        'Mrs Todorova stood in front of “Night Bathing” and didn’t move for a long time. Then she said quietly to Vanda, “I didn’t know. Forgive me.” Vanda hugged her, and Todorova turned as red as a painting.',
+        'On the little table by the door old Petko had laid out postcards of the paintings. Vanda signed each one in red pencil, “Vanda Wild”, with a big W like a mountain, and on some she added a single word just for the person taking it. The queue reached the street.'
       ],
       ifFlag: {
         sisters_msg: 'And then the door opened and two women came in - one tall and stern, the other small, with Vanda’s eyes. The sisters. They had seen the photos from grandmother’s sketchbook and caught the bus that same night. The middle one, the one who always gave orders, stood in front of “Night Bathing” and said in a trembling voice, “That’s us. You always sang.” And the three of them hugged in the middle of the hall, and old Petko had to wipe his glasses.'

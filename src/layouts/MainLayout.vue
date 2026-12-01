@@ -2,7 +2,7 @@
   <q-layout view="hHh Lpr fFf">
     <AuroraBg />
     <q-header class="app-header">
-      <div class="hdr" :class="{ phone: isPhone }">
+      <div class="hdr" :class="{ phone: isPhone, compact: navInFooter }">
         <!-- left: HUD + brand -->
         <div class="hdr-left">
           <q-btn flat round dense icon="menu" :aria-label="$t('hud.open')" @click="drawer = !drawer">
@@ -15,7 +15,7 @@
         </div>
 
         <!-- center: the links -->
-        <nav v-if="!isPhone" class="hdr-center" :aria-label="$t('nav.story')">
+        <nav v-if="!navInFooter" class="hdr-center" :aria-label="$t('nav.story')">
           <q-tabs dense no-caps inline-label shrink class="hdr-tabs" indicator-color="transparent" outside-arrows mobile-arrows>
             <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="wide ? $t('nav.' + tab.label) : undefined" exact>
               <q-tooltip v-if="!wide">{{ $t('nav.' + tab.label) }}</q-tooltip>
@@ -24,10 +24,18 @@
           </q-tabs>
         </nav>
 
-        <!-- right: theme, languages, settings -->
+        <!-- right: theme, languages, postcard bag, profile, settings -->
         <div class="hdr-right">
-          <ThemeToggle />
+          <ThemeToggle v-if="!isPhone" />
           <LangToggle dark :compact="isPhone" />
+          <q-btn v-if="POSTCARDS.enabled && profile.cartCount" flat round dense icon="local_post_office" class="hdr-bag" :aria-label="$t('postcard.bag')" @click="bagOpen = true">
+            <q-badge floating rounded color="accent" text-color="dark">{{ profile.cartCount }}</q-badge>
+            <q-tooltip>{{ $t('postcard.bag') }}</q-tooltip>
+          </q-btn>
+          <button type="button" class="hdr-avatar" :aria-label="$t('profile.title')" @click="profileOpen = true">
+            <UserAvatar :size="30" />
+            <q-tooltip>{{ $t('profile.title') }}</q-tooltip>
+          </button>
           <SettingsMenu home @howto="howTo = true" @reset="confirmNew" />
         </div>
       </div>
@@ -38,7 +46,7 @@
     </q-drawer>
 
     <!-- phones: navigation lives in the footer -->
-    <q-footer v-if="isPhone" class="app-footer">
+    <q-footer v-if="navInFooter" class="app-footer">
       <q-tabs dense no-caps align="justify" active-color="primary" indicator-color="transparent" class="phone-tabs">
         <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="$t('nav.' + tab.label)" exact>
           <q-badge v-if="tab.badge" floating color="accent" text-color="dark" rounded>{{ tab.badge }}</q-badge>
@@ -56,6 +64,11 @@
         <q-btn fab-mini icon="keyboard_arrow_up" color="primary" :aria-label="$t('settings.top')" />
       </q-page-scroller>
       <HowToDialog v-model="howTo" />
+      <ProfileDialog />
+      <template v-if="POSTCARDS.enabled">
+        <PostcardDialog />
+        <PostcardBag />
+      </template>
     </q-page-container>
   </q-layout>
 </template>
@@ -71,16 +84,26 @@ import LangToggle from 'components/LangToggle.vue'
 import ThemeToggle from 'components/ThemeToggle.vue'
 import VawLogo from 'components/VawLogo.vue'
 import SettingsMenu from 'components/SettingsMenu.vue'
+import PostcardDialog from 'components/PostcardDialog.vue'
+import PostcardBag from 'components/PostcardBag.vue'
+import { POSTCARDS } from 'src/config'
+import ProfileDialog from 'components/ProfileDialog.vue'
+import UserAvatar from 'components/avatar/UserAvatar.vue'
+import { useProfileStore } from 'stores/profile'
+import { bagOpen, profileOpen } from 'src/composables/ui'
 import AuroraBg from 'components/AuroraBg.vue'
 import HowToDialog from 'components/HowToDialog.vue'
 import { drawerOpen } from 'src/composables/ui'
 
+const profile = useProfileStore()
 const $q = useQuasar()
 const { t } = useI18n()
 const router = useRouter()
 const game = useGameStore()
 const drawer = drawerOpen
 const isPhone = computed(() => $q.screen.lt.sm)
+// phones and tablets: the links live in a tab bar at the bottom, in reach of the thumb
+const navInFooter = computed(() => $q.screen.lt.md)
 const wide = computed(() => $q.screen.width >= 1440)
 const howTo = ref(false)
 
@@ -117,17 +140,29 @@ function confirmNew () {
   min-height: 60px;
   padding: 0 10px;
   color: var(--header-text);
-  &.phone { grid-template-columns: 1fr auto; min-height: 56px; padding: 0 6px; }
+  &.compact { grid-template-columns: minmax(0, 1fr) auto; }
+  &.phone { min-height: 56px; padding: 0 6px; }
 }
 .hdr-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .hdr-center { display: flex; justify-content: center; min-width: 0; }
 .hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.hdr-avatar {
+  display: grid; place-items: center; width: 38px; height: 38px; margin: 0 2px; padding: 0;
+  border: 0; border-radius: 50%; background: none; cursor: pointer;
+  :deep(.user-avatar) { box-shadow: 0 0 0 2px rgba(255, 236, 205, .55); transition: box-shadow .2s; }
+  &:hover :deep(.user-avatar), &:focus-visible :deep(.user-avatar) { box-shadow: 0 0 0 2px var(--accent-bright); }
+}
+.hdr-bag { color: #ffd27a; }
 .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; margin: 0 18px 0 4px; min-width: 0; }
 .brand {
   font-family: var(--script); font-size: 1.8rem; line-height: 1; white-space: nowrap; color: var(--red-hi);
   text-shadow: 0 0 18px hsla(var(--ah), 68%, 55%, .35);
   transform: rotate(-3deg) translateY(1px);
 }
+.hdr.phone .brand { font-size: 1.5rem; }
+.hdr.phone .brand-link { margin-right: 6px; }
+@media (max-width: 379px) { .hdr.phone .brand { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { .hdr { min-height: 48px; } }
 .hdr-tabs {
   color: var(--header-text);
   :deep(.q-tab) { min-height: 42px; padding: 0 12px; border-radius: 20px; margin: 0 1px; opacity: .8; transition: background .2s, opacity .2s, color .2s; }

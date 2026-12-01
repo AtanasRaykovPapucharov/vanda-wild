@@ -264,7 +264,8 @@ export default {
     hiddenHint: 'This painting is still waiting for you to find it in the story.',
     vandaSays: 'Vanda says',
     look: 'What to look at',
-    star: 'The painting Mateo wants'
+    star: 'The painting Mateo wants',
+    wall: 'Exhibition'
   },
   progress: {
     course: 'Drawing course',
@@ -330,5 +331,178 @@ export default {
     ok: 'OK',
     yes: 'Yes',
     no: 'No'
+  },
+  postcard: {
+    cta: 'Signed postcard',
+    short: 'Postcard',
+    lead: 'Vanda signs every postcard by hand. With a dedication too, if you like.',
+    front: 'Front',
+    back: 'Back',
+    flip: 'Flip',
+    to: 'Dedication for (optional)',
+    toPh: 'e.g. Maria',
+    qty: 'Quantity',
+    add: 'Put in the bag',
+    added: 'In the bag',
+    bag: 'Postcard bag',
+    bagN: 'Bag ({n})',
+    empty: 'The bag is empty. Open a painting and choose “Signed postcard”.',
+    order: 'Order from Vanda',
+    orderMail: 'An e-mail with your order will open. Vanda will reply with the price and delivery.',
+    orderShop: 'Vanda’s shop will open.',
+    remove: 'Remove',
+    love: 'With love,',
+    forName: 'For {name}',
+    mailSubject: 'Signed postcards',
+    mailIntro: 'Hello Vanda! I would like postcards with your autograph:',
+    mailLine: '{qty} × “{title}”',
+    mailTo: 'dedication: {to}',
+    mailOutro: 'Name and delivery address:',
+    price: 'Price: {price}',
+    teaser: 'The paintings from the story are postcards too. Vanda signs them by hand.',
+    teaserBtn: 'See the postcards',
+    stamp: 'Samodivets',
+    keep: 'Back to the story',
+    cards: 'Postcards',
+    toGallery: 'See the postcards',
+    total: 'Postcards: {n}',
+    next: 'Next: delivery',
+    back: 'Back',
+    deliveryLead: 'Where should Vanda send them? These details are kept in your profile.',
+    sentQ: 'Did the e-mail go out?',
+    sentHint: 'Your mail app should have opened with the order ready. Once you send it, Vanda will reply with the price and delivery.',
+    sendAgain: 'Open again',
+    sentYes: 'Yes, I sent it',
+    thanks: 'Thank you! Vanda will sign your postcards.'
+  },
+  profile: {
+    title: 'Profile',
+    avatar: 'Avatar',
+    editAvatar: 'Change avatar',
+    hello: 'Hello, {name}!',
+    helloNone: 'Hello!',
+    delivery: 'Postcard delivery',
+    deliveryHint: 'Fill it in once and it goes straight into your order.',
+    name: 'Full name',
+    email: 'E-mail',
+    phone: 'Phone',
+    address: 'Delivery address',
+    privacy: 'Kept only on this device and sent only in the order e-mail.',
+    orders: 'Orders sent',
+    reorder: 'Same again',
+    forget: 'Delete profile',
+    forgetConfirm: 'Delete the name, address, avatar, postcard bag and orders from this device? The game stays.'
+  },
+  avatar: {
+    title: 'Your avatar',
+    preview: 'Avatar',
+    sizes: 'How it looks when small',
+    surprise: 'Surprise me',
+    undo: 'Undo',
+    download: 'Download as a picture',
+    upload: 'Upload a photo',
+    removePhoto: 'Remove the photo',
+    reset: 'Start again',
+    photoNote: 'The photo is cropped to a square and stays on this device only.',
+    builtNote: 'Pick the parts one by one. The die changes just one part.',
+    save: 'Save',
+    saved: 'Avatar saved',
+    badImage: 'That picture won’t work. Try a PNG, JPG or WebP.',
+    downloadFailed: 'Couldn’t download the picture.',
+    colorN: 'Colour {n}',
+    rollPart: 'Something else for: {part}',
+    groups: {
+      skin: 'Skin',
+      hair: 'Hair',
+      eyes: 'Eyes',
+      face: 'Face',
+      accessory: 'Accessories',
+      clothes: 'Clothes and background'
+    },
+    parts: {
+      skin: 'Skin',
+      hair: 'Hairstyle',
+      hairColor: 'Colour',
+      eyes: 'Eyes',
+      eyeColor: 'Colour',
+      brows: 'Eyebrows',
+      browColor: 'Colour',
+      nose: 'Nose',
+      mouth: 'Mouth',
+      headwear: 'Headwear',
+      eyewear: 'Glasses',
+      ears: 'Ears',
+      extras: 'Extras',
+      shirt: 'Top',
+      background: 'Background'
+    },
+    options: {
+      hair: {
+        short: 'short',
+        wave: 'wave',
+        long: 'long',
+        curly: 'curly',
+        bun: 'bun',
+        bald: 'none'
+      },
+      eyes: {
+        calm: 'calm',
+        bright: 'bright',
+        focus: 'focused',
+        wink: 'wink'
+      },
+      nose: {
+        soft: 'soft',
+        round: 'round',
+        sharp: 'sharp'
+      },
+      mouth: {
+        smile: 'smile',
+        grin: 'grin',
+        line: 'line',
+        open: 'open'
+      },
+      brows: {
+        soft: 'soft',
+        straight: 'straight',
+        thick: 'thick',
+        raised: 'raised',
+        worried: 'worried',
+        none: 'none'
+      },
+      headwear: {
+        none: 'nothing',
+        cap: 'cap',
+        capBack: 'cap backwards',
+        beanie: 'beanie',
+        bandana: 'bandana',
+        headband: 'headband',
+        hat: 'hat',
+        beret: 'beret',
+        flower: 'flower'
+      },
+      eyewear: {
+        none: 'none',
+        glasses: 'glasses',
+        round: 'round',
+        shades: 'sunglasses'
+      },
+      ears: {
+        none: 'nothing',
+        headphones: 'headphones',
+        studs: 'studs',
+        hoops: 'hoops',
+        oneHoop: 'one hoop'
+      },
+      extras: {
+        none: 'nothing',
+        stars: 'stars',
+        freckles: 'freckles',
+        paint: 'paint on the cheek',
+        brush: 'brush behind the ear',
+        plectrum: 'plectrum',
+        scarf: 'red scarf'
+      }
+    }
   }
 }

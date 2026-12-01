@@ -84,7 +84,7 @@ function toast (e) {
   if (e.type === 'perk' || e.type === 'level') actions = go({ name: 'progress' })
   if (message) {
     if ($q.dark.isActive && color === 'white') { color = 'dark'; textColor = 'orange-2' }
-    $q.notify({ message, icon, color, textColor, actions, timeout: actions ? 4200 : ($q.screen.lt.sm ? 2000 : 2800), classes: $q.screen.lt.sm ? 'vw-toast vw-toast-phone' : 'vw-toast', position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
+    $q.notify({ message, icon, color, textColor, actions, timeout: actions ? 4200 : ($q.screen.lt.sm ? 2000 : 2800), classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
   }
 }
 
@@ -120,6 +120,6 @@ function flush () {
 
 function toastXp (xp) {
   const message = Object.entries(xp).map(([k, v]) => t('toast.xp', { n: v, skill: t('skills.' + k) })).join('  ·  ')
-  $q.notify({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.sm ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
+  $q.notify({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
 }
 </script>

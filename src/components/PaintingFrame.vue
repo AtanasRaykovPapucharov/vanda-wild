@@ -8,6 +8,10 @@
     <figcaption v-if="caption" class="caption">
       <span class="display">{{ quote(info.title) }}</span>
       <span class="by"> · Vanda Wild</span>
+      <button v-if="postcard && POSTCARDS.enabled" type="button" class="pc-link" :aria-label="$t('postcard.cta')" @click="postcardFor = id">
+        <q-icon name="local_post_office" size="16px" />
+        <q-tooltip>{{ $t('postcard.cta') }}</q-tooltip>
+      </button>
     </figcaption>
 
     <q-dialog v-model="open" maximized transition-show="fade" transition-hide="fade">
@@ -20,6 +24,7 @@
             <div class="sub">Vanda Wild · {{ info.medium }}</div>
             <p v-if="info.vanda" class="quote">{{ quote(info.vanda) }}</p>
             <p v-if="info.look" class="look"><q-icon name="visibility" class="q-mr-xs" />{{ info.look }}</p>
+            <q-btn v-if="postcard && POSTCARDS.enabled" outline rounded no-caps color="amber-3" icon="local_post_office" class="q-mt-md" :label="$t('postcard.cta')" @click="open = false; postcardFor = id" />
           </div>
         </div>
       </div>
@@ -31,8 +36,10 @@
 import { ref, computed } from 'vue'
 import { paintingById } from 'src/content/structure'
 import { useContent, useQuote } from 'src/content'
+import { postcardFor } from 'src/composables/ui'
+import { POSTCARDS } from 'src/config'
 
-const props = defineProps({ id: String, caption: { type: Boolean, default: true }, tilt: Boolean })
+const props = defineProps({ id: String, caption: { type: Boolean, default: true }, tilt: Boolean, postcard: Boolean })
 const content = useContent()
 const quote = useQuote()
 const p = computed(() => paintingById[props.id])
@@ -48,6 +55,13 @@ const open = ref(false)
 .caption { margin-top: 12px; font-size: 1.05rem; color: var(--text-soft); }
 .caption .display { font-size: 1.25rem; font-weight: 700; color: var(--text); }
 .caption .by { font-style: italic; font-size: .9rem; }
+/* a quiet envelope: postcard with Vanda's autograph */
+.pc-link {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 8px; vertical-align: middle;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text-soft); cursor: pointer;
+  transition: color .2s, border-color .2s, transform .2s;
+  &:hover, &:focus-visible { color: var(--accent-text); border-color: var(--accent-text); transform: rotate(-8deg) scale(1.08); }
+}
 .viewer {
   background: rgba(18, 10, 10, .94);
   display: flex; align-items: center; justify-content: center;

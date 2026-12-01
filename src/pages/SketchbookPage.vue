@@ -110,7 +110,7 @@
           <div class="col-12 col-sm-7">
             <div class="paper-card q-pa-md">
               <div class="tool-label"><q-icon name="image" class="q-mr-xs" />{{ $t('sketch.reference') }}</div>
-              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="deep-purple-1" text-color="deep-purple-4" class="q-mb-sm"
+              <q-btn-toggle v-model="refKind" no-caps dense unelevated rounded toggle-color="primary" color="deep-purple-1" text-color="deep-purple-4" class="q-mb-sm ref-toggle"
                 :options="[{ value: 'none', label: $t('sketch.refNone') }, { value: 'painting', label: $t('sketch.refPainting') }, { value: 'upload', label: $t('sketch.refUpload') }]" @update:model-value="onRefKind" />
               <div v-if="refKind === 'painting'" class="thumbs q-mb-sm">
                 <img v-for="(p, i) in PAINTINGS" :key="p.id" :src="p.src" :class="{ on: refIndex === i }" :title="content.paintings[p.id].title" alt="" @click="refIndex = i">
@@ -693,4 +693,5 @@ function del (s) {
 @media (max-width: 599px) {
   .tool-row .q-btn { padding: 4px; }
 }
+.ref-toggle { max-width: 100%; flex-wrap: wrap; :deep(.q-btn) { white-space: nowrap; } }
 </style>

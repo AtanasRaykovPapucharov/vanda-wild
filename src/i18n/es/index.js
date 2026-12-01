@@ -264,7 +264,8 @@ export default {
     hiddenHint: 'Este cuadro aún espera que lo descubras en la historia.',
     vandaSays: 'Vanda dice',
     look: 'En qué fijarse',
-    star: 'El cuadro que Mateo quiere'
+    star: 'El cuadro que Mateo quiere',
+    wall: 'Exposición'
   },
   progress: {
     course: 'Curso de dibujo',
@@ -330,5 +331,178 @@ export default {
     ok: 'Vale',
     yes: 'Sí',
     no: 'No'
+  },
+  postcard: {
+    cta: 'Postal firmada',
+    short: 'Postal',
+    lead: 'Vanda firma a mano cada postal. Con dedicatoria, si quieres.',
+    front: 'Anverso',
+    back: 'Reverso',
+    flip: 'Dar la vuelta',
+    to: 'Dedicatoria para (opcional)',
+    toPh: 'p. ej. María',
+    qty: 'Cantidad',
+    add: 'Meter en la bolsa',
+    added: 'En la bolsa',
+    bag: 'Bolsa de postales',
+    bagN: 'Bolsa ({n})',
+    empty: 'La bolsa está vacía. Abre un cuadro y elige «Postal firmada».',
+    order: 'Pedírselas a Vanda',
+    orderMail: 'Se abrirá un correo con tu pedido. Vanda te contestará con el precio y el envío.',
+    orderShop: 'Se abrirá la tienda de Vanda.',
+    remove: 'Quitar',
+    love: 'Con cariño,',
+    forName: 'Para {name}',
+    mailSubject: 'Postales firmadas',
+    mailIntro: '¡Hola, Vanda! Quiero postales con tu autógrafo:',
+    mailLine: '{qty} × «{title}»',
+    mailTo: 'dedicatoria: {to}',
+    mailOutro: 'Nombre y dirección de envío:',
+    price: 'Precio: {price}',
+    teaser: 'Los cuadros de la historia también son postales. Vanda las firma a mano.',
+    teaserBtn: 'Ver las postales',
+    stamp: 'Samodívets',
+    keep: 'Volver a la historia',
+    cards: 'Postales',
+    toGallery: 'Ver las postales',
+    total: 'Postales: {n}',
+    next: 'Siguiente: envío',
+    back: 'Atrás',
+    deliveryLead: '¿A dónde te las envía Vanda? Los datos se guardan en tu perfil.',
+    sentQ: '¿Enviaste el correo?',
+    sentHint: 'Tu correo debería haberse abierto con el pedido listo. Cuando lo envíes, Vanda te contestará con el precio y el envío.',
+    sendAgain: 'Abrir otra vez',
+    sentYes: 'Sí, lo envié',
+    thanks: '¡Gracias! Vanda firmará tus postales.'
+  },
+  profile: {
+    title: 'Perfil',
+    avatar: 'Avatar',
+    editAvatar: 'Cambiar avatar',
+    hello: '¡Hola, {name}!',
+    helloNone: '¡Hola!',
+    delivery: 'Envío de postales',
+    deliveryHint: 'Se rellena una vez y va directo al pedido.',
+    name: 'Nombre y apellidos',
+    email: 'Correo',
+    phone: 'Teléfono',
+    address: 'Dirección de envío',
+    privacy: 'Se guarda solo en este dispositivo y se envía únicamente en el correo del pedido.',
+    orders: 'Pedidos enviados',
+    reorder: 'Lo mismo otra vez',
+    forget: 'Borrar el perfil',
+    forgetConfirm: '¿Borro el nombre, la dirección, el avatar, la bolsa y los pedidos de este dispositivo? El juego se queda.'
+  },
+  avatar: {
+    title: 'Tu avatar',
+    preview: 'Avatar',
+    sizes: 'Así se ve en pequeño',
+    surprise: 'Sorpréndeme',
+    undo: 'Deshacer',
+    download: 'Descargar como imagen',
+    upload: 'Subir una foto',
+    removePhoto: 'Quitar la foto',
+    reset: 'Empezar de nuevo',
+    photoNote: 'La foto se recorta en cuadrado y se queda solo en este dispositivo.',
+    builtNote: 'Elige las partes una a una. El dado cambia solo una parte.',
+    save: 'Guardar',
+    saved: 'Avatar guardado',
+    badImage: 'Esa imagen no sirve. Prueba con PNG, JPG o WebP.',
+    downloadFailed: 'No pude descargar la imagen.',
+    colorN: 'Color {n}',
+    rollPart: 'Otra cosa para: {part}',
+    groups: {
+      skin: 'Piel',
+      hair: 'Pelo',
+      eyes: 'Ojos',
+      face: 'Cara',
+      accessory: 'Accesorios',
+      clothes: 'Ropa y fondo'
+    },
+    parts: {
+      skin: 'Piel',
+      hair: 'Peinado',
+      hairColor: 'Color',
+      eyes: 'Ojos',
+      eyeColor: 'Color',
+      brows: 'Cejas',
+      browColor: 'Color',
+      nose: 'Nariz',
+      mouth: 'Boca',
+      headwear: 'En la cabeza',
+      eyewear: 'Gafas',
+      ears: 'Orejas',
+      extras: 'Extras',
+      shirt: 'Camiseta',
+      background: 'Fondo'
+    },
+    options: {
+      hair: {
+        short: 'corto',
+        wave: 'onda',
+        long: 'largo',
+        curly: 'rizado',
+        bun: 'moño',
+        bald: 'sin pelo'
+      },
+      eyes: {
+        calm: 'tranquilos',
+        bright: 'brillantes',
+        focus: 'atentos',
+        wink: 'guiño'
+      },
+      nose: {
+        soft: 'suave',
+        round: 'redonda',
+        sharp: 'afilada'
+      },
+      mouth: {
+        smile: 'sonrisa',
+        grin: 'sonrisa amplia',
+        line: 'línea',
+        open: 'abierta'
+      },
+      brows: {
+        soft: 'suaves',
+        straight: 'rectas',
+        thick: 'gruesas',
+        raised: 'levantada',
+        worried: 'preocupadas',
+        none: 'sin'
+      },
+      headwear: {
+        none: 'nada',
+        cap: 'gorra',
+        capBack: 'gorra al revés',
+        beanie: 'gorro',
+        bandana: 'pañuelo',
+        headband: 'cinta',
+        hat: 'sombrero',
+        beret: 'boina',
+        flower: 'flor'
+      },
+      eyewear: {
+        none: 'sin',
+        glasses: 'gafas',
+        round: 'redondas',
+        shades: 'de sol'
+      },
+      ears: {
+        none: 'nada',
+        headphones: 'auriculares',
+        studs: 'pendientes',
+        hoops: 'aros',
+        oneHoop: 'un aro'
+      },
+      extras: {
+        none: 'nada',
+        stars: 'estrellas',
+        freckles: 'pecas',
+        paint: 'pintura en la mejilla',
+        brush: 'pincel tras la oreja',
+        plectrum: 'púa',
+        scarf: 'chal rojo'
+      }
+    }
   }
 }
