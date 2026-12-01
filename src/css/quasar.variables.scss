@@ -1,14 +1,15 @@
-// Quasar SCSS variables, Vanda's palette
-$primary   : #cf5230; // cadmium red / vermilion
-$secondary : #3b2f5c; // cobalt night
-$accent    : #e3a83c; // ochre
+// Quasar SCSS variables (основните цветове; primary се сменя по тема в stores/prefs.js)
+$primary: #8c9cff;
+$secondary: #2a2f5c;
+$accent: #f5c06b;
 
-$dark      : #0d0a12;
-$dark-page : #0b0910;
+$dark: #131632;
+$dark-page: #0a0c1d;
 
-$positive  : #2e9e6a;
-$negative  : #c62828;
-$info      : #4f4270;
-$warning   : #e3a83c;
+$positive: #2fb38a;
+$negative: #f0566b;
+$info: #4fb3ff;
+$warning: #f0a83a;
 
-$typography-font-family: 'Alegreya', Georgia, 'Times New Roman', serif;
+$generic-border-radius: 12px;
+$button-border-radius: 14px;

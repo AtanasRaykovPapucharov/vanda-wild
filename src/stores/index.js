@@ -1,7 +1,6 @@
-import { defineStore } from '#q-app/wrappers'
+import { defineStore } from '#q-app'
 import { createPinia } from 'pinia'
 
-export default defineStore((/* { ssrContext } */) => {
-  const pinia = createPinia()
-  return pinia
+export default defineStore(() => {
+  return createPinia()
 })

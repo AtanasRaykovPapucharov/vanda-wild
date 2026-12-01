@@ -1,7 +1,26 @@
 .DS_Store
 .thumbs.db
 node_modules
+
+# .env files (но .env.example се пази в git)
+.env
+.env.local
+.env.*.local
+
+# Quasar core related directories
+.quasar
 /dist
-/.quasar
+/quasar.config.*.temporary.compiled*
+
+# Supabase local
+supabase/.temp
+supabase/.branches
+supabase/functions/.env
+
+# Vercel
+.vercel
+
+# Log files
 npm-debug.log*
-*.local
+yarn-debug.log*
+yarn-error.log*

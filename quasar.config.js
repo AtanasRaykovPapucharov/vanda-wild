@@ -1,59 +1,53 @@
-// Quasar App Config — https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
-import { defineConfig } from '#q-app/wrappers'
-import { fileURLToPath } from 'node:url'
+// Configuration for your app
+// https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
+
+import { defineConfig } from '#q-app'
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['i18n', 'fonts', 'theme'],
+    // i18n (+ език и тема), анимации, Supabase сесия – в този ред
+    boot: ['i18n', 'motion', 'supabase'],
 
     css: ['app.scss'],
 
-    extras: ['material-icons', 'material-icons-outlined'],
+    extras: ['material-symbols-rounded'],
 
     build: {
-      target: {
-        browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
-        node: 'node20'
-      },
-      // hash mode + relative base => dist/spa can be hosted in any sub-folder
-      vueRouterMode: 'hash',
-      publicPath: './',
+      target: {},
+
+      // history режим – чисти URL-и (/library, /account); Supabase връща токените в #hash
+      // (на Vercel всички пътища се пренасочват към index.html – виж vercel.json)
+      vueRouterMode: 'history',
 
       vitePlugins: [
-        ['@intlify/unplugin-vue-i18n/vite', {
-          ssr: ctx.modeName === 'ssr',
-          runtimeOnly: false,
-          include: [fileURLToPath(new URL('./src/i18n', import.meta.url))]
-        }]
+        [
+          '@intlify/unplugin-vue-i18n/vite',
+          {
+            // съобщенията са с параметри ({days}), затова runtimeOnly: false
+            runtimeOnly: false,
+            ssr: ctx.mode.ssr,
+            include: [ctx.appPaths.resolve.app('src/i18n')]
+          }
+        ]
       ]
     },
 
     devServer: {
+      port: 9000,
       open: true
     },
 
     framework: {
       config: {
-        brand: {
-          primary: '#cf5230',
-          secondary: '#2f2f38',
-          accent: '#e3a83c',
-          dark: '#0e0a0a',
-          'dark-page': '#0e0a0a',
-          positive: '#1f7a4f',
-          negative: '#c62828',
-          info: '#4a4a55',
-          warning: '#e3a83c'
-        },
-        notify: { position: 'top', timeout: 2200 }
+        dark: true, // тъмна по подразбиране; светлата се пази в stores/prefs.js
+        notify: { position: 'top', timeout: 3500 },
+        loadingBar: { color: 'warning', size: '3px' }
       },
       lang: 'bg',
-      plugins: ['Notify', 'Dialog', 'LocalStorage']
+      iconSet: 'material-symbols-rounded',
+      plugins: ['Notify', 'Dialog', 'Loading', 'LoadingBar', 'LocalStorage', 'SessionStorage', 'Dark']
     },
 
-    animations: ['fadeIn', 'fadeOut', 'fadeInUp', 'zoomIn', 'bounceIn', 'pulse', 'tada', 'heartBeat'],
-
-    ssr: { pwa: false, prodPort: 3000, middlewares: ['render'] },
-    pwa: { workboxMode: 'GenerateSW' }
+    animations: []
   }
 })

@@ -1,6 +1,7 @@
 /* =====================================================
-   Avatars: a small face built from parts, plus an optional
-   uploaded picture. The reader's profile keeps one.
+   Avatars: a small face built from parts (from Kitarista),
+   plus an optional uploaded picture. In the hub the avatar
+   belongs to a reader profile (reader_profiles.face).
 
    An avatar is stored on the user as either
      { kind: 'built', config: { skin, hair, … } }
@@ -20,7 +21,7 @@ export const AVATAR_OPTIONS = {
     '#f0d06a',
     '#c0c0c8',
     '#7b5cd6',
-    '#c4553a',
+    '#2fa6c1',
   ],
   eyes: ['calm', 'bright', 'focus', 'wink'],
   eyeColor: ['#1b1b1b', '#5b3a29', '#1f5f8b', '#2e7d32', '#7e57c2'],
@@ -32,9 +33,9 @@ export const AVATAR_OPTIONS = {
   headwear: ['none', 'cap', 'capBack', 'beanie', 'bandana', 'headband', 'hat', 'beret', 'flower'],
   eyewear: ['none', 'glasses', 'round', 'shades'],
   ears: ['none', 'headphones', 'studs', 'hoops', 'oneHoop'],
-  extras: ['none', 'stars', 'freckles', 'paint', 'brush', 'plectrum', 'scarf'],
-  shirt: ['#1f2347', '#cf5230', '#5b4a9e', '#b23a4e', '#2f7a52', '#e3a83c', '#e8e6f4'],
-  background: ['#141731', '#2a2458', '#3b3170', '#7a2c3a', '#c4553a', '#e3a83c', '#0a6c80', '#5b4a9e'],
+  extras: ['none', 'stars', 'freckles', 'plectrum', 'scarf'],
+  shirt: ['#1f2347', '#2fa6c1', '#5b4a9e', '#b23a4e', '#2f7a52', '#e8e6f4'],
+  background: ['#141731', '#1f2347', '#2a2458', '#3b3170', '#0a6c80', '#5b4a9e'],
 }
 
 export const AVATAR_PARTS = Object.keys(AVATAR_OPTIONS)
@@ -58,6 +59,7 @@ function hash(text) {
   return h
 }
 
+/** The same name always gives the same face – a default for everyone. */
 /* The face everyone starts with: a plain one, with nothing worn, so the
    reader builds it up themselves. Only the colours that have no "none"
    (skin, hair, eyes, eyebrows) follow the name, so faces still differ. */
@@ -72,11 +74,11 @@ const STARTING = {
   nose: 'sharp',
   mouth: 'line',
   shirt: AVATAR_OPTIONS.shirt[1],
-  background: AVATAR_OPTIONS.background[3],
+  background: AVATAR_OPTIONS.background[2],
 }
 
 export function seededConfig(seed) {
-  let h = hash(seed || 'vanda')
+  let h = hash(seed || 'gbh')
   const config = {}
   for (const part of AVATAR_PARTS) {
     const list = AVATAR_OPTIONS[part]
@@ -228,19 +230,13 @@ export function avatarSvg(cfg) {
     plectrum:
       '<g transform="translate(150 150) rotate(18)"><path d="M0 0c9 0 16 6 16 13 0 9-8 17-16 22-8-5-16-13-16-22C-16 6-9 0 0 0z" fill="#ffe082"/></g>',
     scarf:
-      '<path d="M62 158c24 10 52 10 76 0 6 8 8 14 8 22-30 10-62 10-92 0 0-8 2-14 8-22z" fill="#cf5230"/><path d="M138 162l20 30-14 4-12-26z" fill="#9c3a20"/>',
-    // a smudge of paint on the cheek, red and gold, like Vanda after a day at the easel
-    paint:
-      '<g opacity=".85"><path d="M118 118c6-4 14-3 17 2-3 5-12 6-17-2z" fill="#cf5230"/><circle cx="74" cy="122" r="3.2" fill="#e3a83c"/><circle cx="68" cy="116" r="2" fill="#cf5230"/></g>',
-    // a brush tucked behind the ear
-    brush:
-      '<g transform="translate(150 70) rotate(28)"><rect x="-3" y="-4" width="6" height="52" rx="3" fill="#b36b24"/><rect x="-4" y="-12" width="8" height="10" fill="#c0c0c8"/><path d="M-4 -12c0-10 2-16 4-18 2 2 4 8 4 18z" fill="#cf5230"/></g>',
+      '<path d="M62 158c24 10 52 10 76 0 6 8 8 14 8 22-30 10-62 10-92 0 0-8 2-14 8-22z" fill="#b23a4e"/><path d="M138 162l20 30-14 4-12-26z" fill="#8d2b3c"/>',
   }[c.extras]
 
   const accessory = headwear + eyewear + earwear + extras
 
-  // shoulders
-  const body = `<path d="M34 200c4-30 30-44 66-44s62 14 66 44z" fill="${c.shirt}"/>`
+  // shoulders, and a guitar strap across them
+  const body = `<path d="M34 200c4-30 30-44 66-44s62 14 66 44z" fill="${c.shirt}"/><path d="M64 162l60 38" stroke="#1b1b2e" stroke-width="9" stroke-linecap="round" opacity=".85"/><circle cx="66" cy="163" r="4" fill="#c0c0c8"/>`
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">` +
@@ -260,7 +256,8 @@ export function avatarSvg(cfg) {
   )
 }
 
-const toBase64 = (text) => window.btoa(text) // the SVG is plain ASCII
+const toBase64 = (text) =>
+  typeof window !== 'undefined' ? window.btoa(text) : Buffer.from(text).toString('base64') // the SVG is plain ASCII
 
 export const svgDataUrl = (cfg) => `data:image/svg+xml;base64,${toBase64(avatarSvg(cfg))}`
 
