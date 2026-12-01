@@ -1,167 +1,63 @@
-<!--
-  Редакторът на лица (от Китариста): сглобяваш лице от части или качваш снимка.
-  Промените са чернова до „Запази“ – тогава лицето отива в persist(face).
-
-  <AvatarBuilder v-model="open" :face="profile.face" :seed="profile.id" :persist="async (face) => …" />
--->
-<template>
-  <q-dialog v-model="open" class="gbh-dialog">
-    <q-card class="avatar-builder glass-strong">
-      <q-card-section class="ab-head">
-        <div class="ab-title font-display">{{ t('avatar.title') }}</div>
-        <q-btn v-close-popup flat round dense icon="sym_r_close" :aria-label="t('terms.close')" />
-      </q-card-section>
-
-      <q-card-section class="ab-body">
-        <div class="ab-preview">
-          <UserAvatar face-fallback :avatar="draft" :seed="seed" :size="148" :alt="t('avatar.preview')" />
-          <p class="ab-sizes">
-            <UserAvatar face-fallback :avatar="draft" :seed="seed" :size="34" />
-            <UserAvatar face-fallback :avatar="draft" :seed="seed" :size="22" />
-            <span>{{ t('avatar.sizes') }}</span>
-          </p>
-          <div class="ab-preview-actions">
-            <q-btn unelevated rounded no-caps class="btn-ghost" icon="sym_r_casino" :label="t('avatar.surprise')" @click="surprise" />
-            <q-btn
-              unelevated
-              rounded
-              no-caps
-              class="btn-ghost"
-              icon="sym_r_undo"
-              :label="t('avatar.undo')"
-              :disable="!history.length"
-              @click="undo"
-            />
-            <q-btn unelevated rounded no-caps class="btn-ghost" icon="sym_r_download" :label="t('avatar.download')" @click="download" />
-            <q-btn
-              unelevated
-              rounded
-              no-caps
-              class="btn-ghost"
-              icon="sym_r_photo_camera"
-              :label="t('avatar.upload')"
-              :loading="busy"
-              @click="fileInput?.click()"
-            />
-            <input ref="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden @change="upload" />
-            <button v-if="image" type="button" class="ab-link" @click="setImage(null)">
-              {{ t('avatar.removePhoto') }}
-            </button>
-            <button v-else type="button" class="ab-link" @click="reset">
-              {{ t('avatar.reset') }}
-            </button>
-          </div>
-          <p class="ab-note">{{ image ? t('avatar.photoNote') : t('avatar.builtNote') }}</p>
-        </div>
-
-        <div class="ab-controls" :class="{ 'is-muted': image }">
-          <section v-for="g in GROUPS" :key="g.key" class="ab-group">
-            <h3 class="ab-group-title">{{ t(`avatar.groups.${g.key}`) }}</h3>
-            <div v-for="part in g.parts" :key="part" class="ab-part">
-              <span v-if="g.parts.length > 1" class="ab-part-label">{{ t(`avatar.parts.${part}`) }}</span>
-              <button
-                type="button"
-                class="ab-dice"
-                :aria-label="t('avatar.rollPart', { part: t(`avatar.parts.${part}`) })"
-                :title="t('avatar.rollPart', { part: t(`avatar.parts.${part}`) })"
-                @click="rollPart(part)"
-              >
-                <q-icon name="sym_r_casino" size="16px" />
-              </button>
-              <div class="ab-options" role="radiogroup" :aria-label="t(`avatar.parts.${part}`)">
-                <button
-                  v-for="(value, i) in AVATAR_OPTIONS[part]"
-                  :key="value"
-                  type="button"
-                  role="radio"
-                  :aria-checked="!image && config[part] === value"
-                  :aria-label="optionLabel(part, value, i)"
-                  :title="optionLabel(part, value, i)"
-                  :class="[isColorPart(part) ? 'ab-swatch' : 'ab-pill', { 'is-on': !image && config[part] === value }]"
-                  :style="isColorPart(part) ? { backgroundColor: value } : undefined"
-                  @click="set(part, value)"
-                >
-                  <template v-if="!isColorPart(part)">{{ optionLabel(part, value, i) }}</template>
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-      </q-card-section>
-
-      <q-card-actions align="right" class="ab-actions">
-        <q-btn v-close-popup flat rounded no-caps :label="t('books.cancel')" />
-        <q-btn unelevated rounded no-caps class="btn-gold" :label="t('avatar.save')" :loading="saving" @click="save" />
-      </q-card-actions>
-    </q-card>
-  </q-dialog>
-</template>
-
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
+import { useProfileStore } from 'stores/profile'
 import UserAvatar from './UserAvatar.vue'
 import {
   AVATAR_OPTIONS,
   isColorPart,
   randomConfig,
   sanitizeConfig,
-  sanitizeAvatar,
   seededConfig,
   fileToAvatarImage,
-  avatarSrc
-} from './avatar.js'
+  avatarSrc,
+} from './avatar'
 
+/* Build a face from parts, or upload a picture.
+   Changes stay a draft until "Save". */
 const open = defineModel({ type: Boolean, default: false })
-const props = defineProps({
-  /** запазеното лице ({ kind, … } или null) */
-  face: { type: Object, default: null },
-  /** за лицето по подразбиране – id на профила */
-  seed: { type: String, default: 'gbh' },
-  /** името във файла при „Изтегли“ */
-  name: { type: String, default: '' },
-  /** async (face) => void – записва лицето; ако хвърли грешка, прозорецът остава отворен */
-  persist: { type: Function, required: true }
-})
 
 const { t } = useI18n()
 const $q = useQuasar()
+const profile = useProfileStore()
 
-// контролите, групирани както би мислил човек
+// the controls, grouped as a person would think of them
 const GROUPS = [
   { key: 'skin', parts: ['skin'] },
   { key: 'hair', parts: ['hair', 'hairColor'] },
   { key: 'eyes', parts: ['eyes', 'eyeColor'] },
   { key: 'face', parts: ['brows', 'browColor', 'nose', 'mouth'] },
-  // четири групи, за да могат шапка и очила заедно
+  // four groups, so a hat and glasses can be worn at once
   { key: 'accessory', parts: ['headwear', 'eyewear', 'ears', 'extras'] },
-  { key: 'clothes', parts: ['shirt', 'background'] }
+  { key: 'clothes', parts: ['shirt', 'background'] },
 ]
 
-const config = ref(seededConfig(props.seed))
-const image = ref(null) // data URL на качена снимка или null
+const config = ref(seededConfig('vanda'))
+const image = ref(null) // data URL of an uploaded picture, or null
 const fileInput = ref(null)
 const busy = ref(false)
-const saving = ref(false)
 
-const draft = computed(() => (image.value ? { kind: 'image', src: image.value } : { kind: 'built', config: config.value }))
+const seed = computed(() => profile.seed)
+const draft = computed(() =>
+  image.value ? { kind: 'image', src: image.value } : { kind: 'built', config: config.value },
+)
 
-// всеки път започваме от запазеното
-watch(open, (isOpen) => {
-  if (!isOpen) return
-  const saved = sanitizeAvatar(props.face, props.seed)
-  image.value = saved?.kind === 'image' ? saved.src : null
-  config.value = sanitizeConfig(saved?.kind === 'built' ? saved.config : null, props.seed)
-  history.value = []
-})
-
-/* Всяка промяна може да се върне – пробването не струва нищо. */
+/* Every change can be taken back, so trying things costs nothing. */
 const history = ref([])
 const remember = () => {
   history.value.push({ config: config.value, image: image.value })
   if (history.value.length > 40) history.value.shift()
 }
+// start from what is saved each time the dialog opens
+watch(open, (isOpen) => {
+  if (!isOpen) return
+  const saved = profile.avatar
+  history.value = []
+  image.value = saved?.kind === 'image' ? saved.src : null
+  config.value = sanitizeConfig(saved?.kind === 'built' ? saved.config : null, seed.value)
+})
+
 function undo() {
   const last = history.value.pop()
   if (!last) return
@@ -171,16 +67,11 @@ function undo() {
 
 function set(part, value) {
   remember()
-  image.value = null // избор на част = рисуваме, не снимка
+  image.value = null // choosing a part means building, not the photo
   config.value = { ...config.value, [part]: value }
 }
 
-function setImage(src) {
-  remember()
-  image.value = src
-}
-
-/** Друг избор само за една част – лицето се побутва, не се прави наново. */
+/** A different choice for one part only, so a face can be nudged, not redone. */
 function rollPart(part) {
   remember()
   image.value = null
@@ -199,12 +90,12 @@ function surprise() {
 function reset() {
   remember()
   image.value = null
-  config.value = seededConfig(props.seed)
+  config.value = seededConfig(seed.value)
 }
 
-/** Лицето като PNG, за да се ползва другаде. */
+/** Save the face as a picture, to use elsewhere. */
 async function download() {
-  const src = avatarSrc(draft.value, props.seed)
+  const src = avatarSrc(draft.value, seed.value)
   try {
     const img = new Image()
     img.decoding = 'sync'
@@ -218,10 +109,10 @@ async function download() {
     canvas.getContext('2d').drawImage(img, 0, 0, 512, 512)
     const a = document.createElement('a')
     a.href = canvas.toDataURL('image/png')
-    a.download = `${(props.name || 'avatar').replace(/[^\p{L}\p{N}_-]+/gu, '-')}-avatar.png`
+    a.download = 'vanda-wild-avatar.png'
     a.click()
   } catch {
-    $q.notify({ type: 'warning', message: t('avatar.downloadFailed') })
+    $q.notify({ message: t('avatar.downloadFailed'), color: 'warning', position: 'top' })
   }
 }
 
@@ -231,39 +122,136 @@ async function upload(e) {
   if (!file) return
   busy.value = true
   try {
-    setImage(await fileToAvatarImage(file))
+    image.value = await fileToAvatarImage(file)
   } catch {
-    $q.notify({ type: 'negative', message: t('avatar.badImage') })
+    $q.notify({ message: t('avatar.badImage'), color: 'negative' })
   } finally {
     busy.value = false
   }
 }
 
-async function save() {
-  const clean = sanitizeAvatar(draft.value, props.seed)
-  if (!clean) {
-    $q.notify({ type: 'negative', message: t('avatar.badImage') })
-    return
-  }
-  saving.value = true
-  try {
-    await props.persist(clean)
-    open.value = false
-  } catch (e) {
-    $q.notify({ type: 'negative', message: e?.message || t('errors.generic') })
-  } finally {
-    saving.value = false
-  }
+function save() {
+  const ok = profile.setAvatar(draft.value)
+  $q.notify({
+    message: ok ? t('avatar.saved') : t('avatar.badImage'),
+    color: ok ? 'positive' : 'negative',
+  })
+  if (ok) open.value = false
 }
 
 const optionLabel = (part, value, i) =>
   isColorPart(part) ? t('avatar.colorN', { n: i + 1 }) : t(`avatar.options.${part}.${value}`)
 </script>
 
-<style lang="scss" scoped>
+<template>
+  <q-dialog v-model="open">
+    <q-card class="avatar-builder">
+      <q-card-section class="ab-head">
+        <div class="ab-title">{{ t('avatar.title') }}</div>
+        <q-btn v-close-popup flat round dense icon="close" :aria-label="t('common.close')" />
+      </q-card-section>
+
+      <q-card-section class="ab-body">
+        <div class="ab-preview">
+          <UserAvatar :avatar="draft" :size="148" :alt="t('avatar.preview')" />
+          <p class="ab-sizes">
+            <UserAvatar :avatar="draft" :size="34" />
+            <UserAvatar :avatar="draft" :size="22" />
+            <span>{{ t('avatar.sizes') }}</span>
+          </p>
+          <div class="ab-preview-actions">
+            <button type="button" class="ab-btn" @click="surprise">
+              <q-icon name="casino" size="18px" class="q-mr-xs" />{{ t('avatar.surprise') }}
+            </button>
+            <button
+              type="button"
+              class="ab-btn"
+              :disabled="!history.length"
+              @click="undo"
+            >
+              <q-icon name="undo" size="18px" class="q-mr-xs" />{{ t('avatar.undo') }}
+            </button>
+            <button type="button" class="ab-btn" @click="download">
+              <q-icon name="download" size="18px" class="q-mr-xs" />{{ t('avatar.download') }}
+            </button>
+            <button
+              type="button"
+              class="ab-btn"
+              :disabled="busy"
+              @click="fileInput?.click()"
+            >
+              <q-icon name="photo_camera" size="18px" class="q-mr-xs" />{{ t('avatar.upload') }}
+            </button>
+            <input
+              ref="fileInput"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              @change="upload"
+            />
+            <button v-if="image" type="button" class="ab-link" @click="image = null">
+              {{ t('avatar.removePhoto') }}
+            </button>
+            <button v-else type="button" class="ab-link" @click="reset">
+              {{ t('avatar.reset') }}
+            </button>
+          </div>
+          <p class="ab-note">{{ image ? t('avatar.photoNote') : t('avatar.builtNote') }}</p>
+        </div>
+
+        <div class="ab-controls" :class="{ 'is-muted': image }">
+          <section v-for="g in GROUPS" :key="g.key" class="ab-group">
+            <h3 class="ab-group-title">{{ t(`avatar.groups.${g.key}`) }}</h3>
+            <div v-for="part in g.parts" :key="part" class="ab-part">
+              <span v-if="g.parts.length > 1" class="ab-part-label">{{
+                t(`avatar.parts.${part}`)
+              }}</span>
+              <button
+                type="button"
+                class="ab-dice"
+                :aria-label="t('avatar.rollPart', { part: t(`avatar.parts.${part}`) })"
+                :title="t('avatar.rollPart', { part: t(`avatar.parts.${part}`) })"
+                @click="rollPart(part)"
+              >
+                <q-icon name="casino" size="16px" />
+              </button>
+              <div class="ab-options" role="radiogroup" :aria-label="t(`avatar.parts.${part}`)">
+                <button
+                  v-for="(value, i) in AVATAR_OPTIONS[part]"
+                  :key="value"
+                  type="button"
+                  role="radio"
+                  :aria-checked="!image && config[part] === value"
+                  :aria-label="optionLabel(part, value, i)"
+                  :title="optionLabel(part, value, i)"
+                  :class="[
+                    isColorPart(part) ? 'ab-swatch' : 'ab-pill',
+                    { 'is-on': !image && config[part] === value },
+                  ]"
+                  :style="isColorPart(part) ? { backgroundColor: value } : undefined"
+                  @click="set(part, value)"
+                >
+                  <template v-if="!isColorPart(part)">{{ optionLabel(part, value, i) }}</template>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </q-card-section>
+
+      <q-card-actions align="right" class="ab-actions">
+        <q-btn v-close-popup flat no-caps :label="t('common.cancel')" />
+        <q-btn unelevated no-caps color="primary" :label="t('avatar.save')" @click="save" />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+</template>
+
+<style scoped>
 .avatar-builder {
   width: 860px;
   max-width: calc(100vw - 24px);
+  color: var(--text);
 }
 
 .ab-head {
@@ -274,9 +262,9 @@ const optionLabel = (part, value, i) =>
 }
 
 .ab-title {
-  font-size: 1.4rem;
+  font-family: var(--serif-display);
+  font-size: 1.6rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .ab-body {
@@ -295,19 +283,34 @@ const optionLabel = (part, value, i) =>
   position: sticky;
   top: 0;
   align-self: start;
+}
 
-  > .user-avatar {
-    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7);
-  }
+.ab-dice {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.ab-dice:hover,
+.ab-dice:focus-visible {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
 }
 
 .ab-sizes {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .ab-preview-actions {
@@ -316,32 +319,51 @@ const optionLabel = (part, value, i) =>
   align-items: stretch;
   gap: 8px;
   width: 100%;
+}
 
-  .q-btn {
-    justify-content: flex-start;
-  }
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 0.82rem var(--sans);
+  cursor: pointer;
+}
+
+.ab-btn:hover:not(:disabled),
+.ab-btn:focus-visible {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.ab-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .ab-link {
-  all: unset;
-  align-self: center;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--muted);
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: 600 0.82rem var(--sans);
   text-decoration: underline;
+  cursor: pointer;
+}
 
-  &:hover,
-  &:focus-visible {
-    color: var(--text);
-  }
+.ab-preview-actions .ab-link {
+  align-self: center;
 }
 
 .ab-note {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--text-soft);
   text-align: center;
 }
 
@@ -350,10 +372,10 @@ const optionLabel = (part, value, i) =>
   flex-direction: column;
   gap: 14px;
   transition: opacity 0.2s ease;
+}
 
-  &.is-muted {
-    opacity: 0.55;
-  }
+.ab-controls.is-muted {
+  opacity: 0.55;
 }
 
 .ab-group-title {
@@ -371,27 +393,9 @@ const optionLabel = (part, value, i) =>
 }
 
 .ab-part-label {
-  min-width: 5.5rem;
+  min-width: 4.5rem;
   font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.ab-dice {
-  all: unset;
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--muted);
-  cursor: pointer;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
+  color: var(--text-soft);
 }
 
 .ab-options {
@@ -404,41 +408,37 @@ const optionLabel = (part, value, i) =>
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--line);
   cursor: pointer;
   padding: 0;
+}
 
-  &.is-on {
-    border-color: var(--text);
-    box-shadow: 0 0 0 3px var(--gold);
-  }
+.ab-swatch.is-on {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent-text);
 }
 
 .ab-pill {
   min-height: 32px;
   padding: 4px 12px;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--line);
   border-radius: 999px;
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
+}
 
-  &:hover {
-    background: var(--surface-hover);
-  }
-
-  &.is-on {
-    border-color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 16%, transparent);
-    font-weight: 700;
-  }
+.ab-pill.is-on {
+  border-color: var(--accent-text);
+  background: hsla(var(--ah), 70%, 55%, .16);
+  font-weight: 700;
 }
 
 .ab-swatch:focus-visible,
 .ab-pill:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 

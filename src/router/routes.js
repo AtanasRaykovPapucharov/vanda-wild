@@ -1,111 +1,26 @@
-import { SHOW_PLANS } from '@/config/app.js'
+import { SHOW_DEDICATION } from 'src/config'
+
 const routes = [
+  { path: '/', name: 'title', component: () => import('pages/TitlePage.vue') },
   {
-    path: '/',
-    component: () => import('@/layouts/MainLayout.vue'),
+    path: '/game',
+    component: () => import('layouts/MainLayout.vue'),
     children: [
-      { path: '', name: 'home', component: () => import('@/pages/LandingPage.vue') },
-      {
-        path: 'auth',
-        name: 'auth',
-        component: () => import('@/pages/AuthPage.vue'),
-        meta: { guestOnly: true }
-      },
-      {
-        path: 'reset-password',
-        name: 'reset-password',
-        component: () => import('@/pages/ResetPasswordPage.vue')
-      },
-      {
-        path: 'library',
-        name: 'library',
-        component: () => import('@/pages/LibraryPage.vue'),
-        meta: { requiresAuth: true }
-      },
-      {
-        path: 'play/:slug',
-        name: 'play',
-        component: () => import('@/pages/PlayPage.vue'),
-        meta: { requiresAuth: true }
-      },
-      {
-        path: 'account',
-        name: 'account',
-        component: () => import('@/pages/AccountPage.vue'),
-        meta: { requiresAuth: true }
-      },
-      {
-        path: 'community',
-        name: 'community',
-        component: () => import('@/pages/CommunityPage.vue'),
-        meta: { requiresAuth: true }
-      },
-      {
-        path: 'pricing',
-        alias: 'perks',
-        name: 'pricing',
-        component: () => import('@/pages/PricingPage.vue'),
-        // плановете са скрити → само бонусите, на /perks
-        beforeEnter: (to) => (!SHOW_PLANS && to.path.startsWith('/pricing') ? { path: '/perks', hash: to.hash } : true)
-      },
-      { path: 'bugs', name: 'bugs', component: () => import('@/pages/BugReportPage.vue') },
-      { path: 'terms', name: 'terms', component: () => import('@/pages/TermsPage.vue') },
-      { path: 'privacy', name: 'privacy', component: () => import('@/pages/PrivacyPage.vue') },
-      // Game Book Studio – засега само за админ
-      {
-        path: 'studio',
-        name: 'studio',
-        component: () => import('@/pages/StudioPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true }
-      },
-      // реклама + планове за автори – засега преглед само за admin
-      {
-        path: 'studio/plans',
-        name: 'studio-plans',
-        component: () => import('@/pages/StudioPlansPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true }
-      },
-      // ръководството е публично – линкът може да се споделя
-      { path: 'studio/guide', name: 'studio-guide', component: () => import('@/pages/BuilderGuidePage.vue') },
-      {
-        path: 'studio/:id/print',
-        name: 'studio-print',
-        component: () => import('@/pages/StudioPrintPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true }
-      },
-      {
-        path: 'studio/:id',
-        name: 'studio-editor',
-        component: () => import('@/pages/StudioEditorPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true, fullscreen: true }
-      },
-      // книги-игри от Studio: всеки влязъл (видимостта се проверява в базата)
-      {
-        path: 'read/:id',
-        name: 'read',
-        component: () => import('@/pages/ReadPage.vue'),
-        meta: { requiresAuth: true }
-      },
-      {
-        path: 'admin',
-        name: 'admin',
-        component: () => import('@/pages/AdminPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true }
-      }
+      { path: '', name: 'story', component: () => import('pages/StoryPage.vue') },
+      { path: 'map', name: 'map', component: () => import('pages/MapPage.vue') },
+      { path: 'lessons', name: 'lessons', component: () => import('pages/LessonsPage.vue') },
+      { path: 'lessons/:id', name: 'lesson', component: () => import('pages/LessonPage.vue'), props: true },
+      { path: 'course', name: 'course', component: () => import('pages/CoursePage.vue') },
+      { path: 'course/:id', name: 'course-lesson', component: () => import('pages/CourseLessonPage.vue'), props: true },
+      { path: 'sketchbook', name: 'sketchbook', component: () => import('pages/SketchbookPage.vue') },
+      { path: 'gallery', name: 'gallery', component: () => import('pages/GalleryPage.vue') },
+      { path: 'progress', name: 'progress', component: () => import('pages/ProgressPage.vue') },
+      SHOW_DEDICATION
+        ? { path: 'dedication', name: 'dedication', component: () => import('pages/DedicationPage.vue') }
+        : { path: 'dedication', name: 'dedication', redirect: { name: 'story' } }
     ]
   },
-
-  // Сертификат по линк – самостоятелна страница за печат (без менюто на сайта)
-  {
-    path: '/certificate/:id',
-    name: 'certificate',
-    component: () => import('@/pages/CertificatePage.vue')
-  },
-
-  {
-    path: '/:catchAll(.*)*',
-    component: () => import('@/pages/ErrorNotFound.vue')
-  }
+  { path: '/:catchAll(.*)*', redirect: '/' }
 ]
 
 export default routes

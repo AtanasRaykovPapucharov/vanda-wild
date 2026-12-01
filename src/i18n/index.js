@@ -1,11 +1,11 @@
-import bg from './bg.js'
-import en from './en.js'
+import bg from './bg'
+import en from './en'
+import es from './es'
 
 export const LOCALES = [
-  { code: 'bg', short: 'БГ', label: 'Български', dateLocale: 'bg-BG', quasar: 'bg' },
-  { code: 'en', short: 'EN', label: 'English', dateLocale: 'en-GB', quasar: 'en-US' }
+  { code: 'bg', label: 'БГ', name: 'Български' },
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'es', label: 'ES', name: 'Español' }
 ]
 
-export const DEFAULT_LOCALE = 'bg'
-
-export default { bg, en }
+export default { bg, en, es }

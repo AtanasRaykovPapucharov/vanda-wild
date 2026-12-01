@@ -1,53 +1,59 @@
-// Configuration for your app
-// https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
-
-import { defineConfig } from '#q-app'
+// Quasar App Config — https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
+import { defineConfig } from '#q-app/wrappers'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig((ctx) => {
   return {
-    // i18n (+ език и тема), анимации, Supabase сесия – в този ред
-    boot: ['i18n', 'motion', 'supabase'],
+    boot: ['i18n', 'fonts', 'theme'],
 
     css: ['app.scss'],
 
-    extras: ['material-symbols-rounded'],
+    extras: ['material-icons', 'material-icons-outlined'],
 
     build: {
-      target: {},
-
-      // history режим – чисти URL-и (/library, /account); Supabase връща токените в #hash
-      // (на Vercel всички пътища се пренасочват към index.html – виж vercel.json)
-      vueRouterMode: 'history',
+      target: {
+        browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
+        node: 'node20'
+      },
+      // hash mode + relative base => dist/spa can be hosted in any sub-folder
+      vueRouterMode: 'hash',
+      publicPath: './',
 
       vitePlugins: [
-        [
-          '@intlify/unplugin-vue-i18n/vite',
-          {
-            // съобщенията са с параметри ({days}), затова runtimeOnly: false
-            runtimeOnly: false,
-            ssr: ctx.mode.ssr,
-            include: [ctx.appPaths.resolve.app('src/i18n')]
-          }
-        ]
+        ['@intlify/unplugin-vue-i18n/vite', {
+          ssr: ctx.modeName === 'ssr',
+          runtimeOnly: false,
+          include: [fileURLToPath(new URL('./src/i18n', import.meta.url))]
+        }]
       ]
     },
 
     devServer: {
-      port: 9000,
       open: true
     },
 
     framework: {
       config: {
-        dark: true, // тъмна по подразбиране; светлата се пази в stores/prefs.js
-        notify: { position: 'top', timeout: 3500 },
-        loadingBar: { color: 'warning', size: '3px' }
+        brand: {
+          primary: '#cf5230',
+          secondary: '#2f2f38',
+          accent: '#e3a83c',
+          dark: '#0e0a0a',
+          'dark-page': '#0e0a0a',
+          positive: '#1f7a4f',
+          negative: '#c62828',
+          info: '#4a4a55',
+          warning: '#e3a83c'
+        },
+        notify: { position: 'top', timeout: 2200 }
       },
       lang: 'bg',
-      iconSet: 'material-symbols-rounded',
-      plugins: ['Notify', 'Dialog', 'Loading', 'LoadingBar', 'LocalStorage', 'SessionStorage', 'Dark']
+      plugins: ['Notify', 'Dialog', 'LocalStorage']
     },
 
-    animations: []
+    animations: ['fadeIn', 'fadeOut', 'fadeInUp', 'zoomIn', 'bounceIn', 'pulse', 'tada', 'heartBeat'],
+
+    ssr: { pwa: false, prodPort: 3000, middlewares: ['render'] },
+    pwa: { workboxMode: 'GenerateSW' }
   }
 })

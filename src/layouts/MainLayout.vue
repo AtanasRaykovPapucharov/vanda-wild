@@ -1,390 +1,203 @@
 <template>
-  <q-layout view="hHh lpR fff" class="app-shell">
-    <AuroraBackground />
-
+  <q-layout view="hHh Lpr fFf">
+    <AuroraBg />
     <q-header class="app-header">
-      <div class="page-container">
-        <nav class="nav glass-strong" :class="{ 'nav--scrolled': scrolled }">
-          <AppLogo :compact="$q.screen.lt.sm" />
+      <div class="hdr" :class="{ phone: isPhone, compact: navInFooter }">
+        <!-- left: HUD + brand -->
+        <div class="hdr-left">
+          <q-btn flat round dense icon="menu" :aria-label="$t('hud.open')" @click="drawer = !drawer">
+            <q-tooltip>{{ $t('hud.open') }}</q-tooltip>
+          </q-btn>
+          <router-link to="/" class="brand-link" :aria-label="$t('nav.home')">
+            <VawLogo :size="isPhone ? 34 : 40" />
+            <span class="brand hand">Vanda Wild</span>
+          </router-link>
+        </div>
 
-          <div v-if="$q.screen.gt.sm" class="nav__links">
-            <template v-if="!auth.isLoggedIn">
-              <router-link to="/#books" class="nav__link">{{ $t('nav.books') }}</router-link>
-              <router-link to="/#how" class="nav__link">{{ $t('nav.how') }}</router-link>
-              <router-link :to="PLANS_PATH" class="nav__link" active-class="is-active">{{ $t('nav.pricing') }}</router-link>
-              <router-link to="/#faq" class="nav__link">{{ $t('nav.faq') }}</router-link>
-            </template>
-            <template v-else>
-              <router-link to="/library" class="nav__link" active-class="is-active">{{ $t('nav.library') }}</router-link>
-              <router-link to="/community" class="nav__link" active-class="is-active">{{ $t('nav.community') }}</router-link>
-              <router-link :to="PLANS_PATH" class="nav__link" active-class="is-active">{{ $t('nav.pricing') }}</router-link>
-              <router-link to="/account" class="nav__link" active-class="is-active">{{ $t('nav.account') }}</router-link>
-            </template>
-          </div>
-
-          <div class="nav__actions">
-            <AccessChip v-if="auth.isLoggedIn && $q.screen.gt.xs" />
-            <LangSwitch />
-            <ThemeSwitch />
-
-            <template v-if="!auth.isLoggedIn">
-              <q-btn
-                v-if="$q.screen.gt.xs"
-                flat
-                no-caps
-                class="nav__login"
-                :label="$t('nav.login')"
-                to="/auth"
-              />
-              <q-btn
-                unelevated
-                no-caps
-                rounded
-                class="btn-gold"
-                :label="FREE_TIER ? ($q.screen.gt.xs ? $t('free.cta') : $t('books.play')) : $q.screen.gt.xs ? $t('nav.startFree') : $t('nav.register')"
-                :to="FREE_TIER ? '/#books' : { path: '/auth', query: { mode: 'register' } }"
-              />
-            </template>
-
-            <div v-else class="user-menu">
-              <!-- телефон: аватарът води към профила, менюто е в бутона до него -->
-              <router-link v-if="$q.screen.xs" to="/account" class="user-menu__avatar" :aria-label="$t('nav.account')">
-                <UserAvatar :avatar="me.face" :seed="me.seed" :name="auth.displayName" :size="36" class="avatar-face" />
-              </router-link>
-              <!-- компютър: аватарът отваря менюто (както преди) -->
-              <q-btn
-                round
-                flat
-                dense
-                :size="$q.screen.xs ? 'sm' : 'md'"
-                :class="$q.screen.xs ? ['user-menu__toggle', { 'is-open': menuOpen }] : 'avatar-btn'"
-                :aria-label="$t('nav.menu')"
-              >
-                <q-icon v-if="$q.screen.xs" name="sym_r_expand_more" size="22px" />
-                <UserAvatar v-else :avatar="me.face" :seed="me.seed" :name="auth.displayName" :size="36" class="avatar-face" />
-              <q-menu v-model="menuOpen" anchor="bottom right" self="top right" :offset="[0, 14]">
-                <q-list style="min-width: 240px" class="q-py-xs">
-                  <q-item-label header class="ellipsis text-weight-bold row items-center no-wrap">
-                    <span class="ellipsis">{{ auth.displayName }}</span>
-                    <q-icon v-if="auth.isFounder" name="sym_r_military_tech" color="warning" size="18px" class="q-ml-xs">
-                      <q-tooltip>{{ $t('perks.items.founder.t') }}</q-tooltip>
-                    </q-icon>
-                  </q-item-label>
-                  <q-item v-close-popup clickable to="/library">
-                    <q-item-section avatar><q-icon name="sym_r_auto_stories" /></q-item-section>
-                    <q-item-section>{{ $t('nav.library') }}</q-item-section>
-                  </q-item>
-                  <q-item v-close-popup clickable to="/community">
-                    <q-item-section avatar><q-icon name="sym_r_forum" /></q-item-section>
-                    <q-item-section>{{ $t('nav.community') }}</q-item-section>
-                  </q-item>
-                  <q-item v-close-popup clickable :to="PLANS_PATH">
-                    <q-item-section avatar><q-icon :name="SHOW_PLANS ? 'sym_r_sell' : 'sym_r_redeem'" /></q-item-section>
-                    <q-item-section>{{ $t('nav.pricing') }}</q-item-section>
-                  </q-item>
-                  <q-item v-close-popup clickable to="/account">
-                    <q-item-section avatar><q-icon name="sym_r_manage_accounts" /></q-item-section>
-                    <q-item-section>{{ $t('nav.account') }}</q-item-section>
-                  </q-item>
-                  <q-item v-if="canInstall" v-close-popup clickable @click="install">
-                    <q-item-section avatar><q-icon name="sym_r_install_mobile" /></q-item-section>
-                    <q-item-section>{{ $t('install.label') }}</q-item-section>
-                  </q-item>
-                  <q-item v-if="auth.isAdmin" v-close-popup clickable to="/studio">
-                    <q-item-section avatar><q-icon name="sym_r_edit_note" /></q-item-section>
-                    <q-item-section>{{ $t('builder.menu') }}</q-item-section>
-                  </q-item>
-                  <q-item v-if="auth.isAdmin" v-close-popup clickable to="/studio/plans">
-                    <q-item-section avatar><q-icon name="sym_r_workspace_premium" /></q-item-section>
-                    <q-item-section>{{ $t('builder.plansMenu') }}</q-item-section>
-                  </q-item>
-                  <q-item v-if="auth.isAdmin" v-close-popup clickable to="/admin">
-                    <q-item-section avatar><q-icon name="sym_r_admin_panel_settings" /></q-item-section>
-                    <q-item-section>{{ $t('admin.title') }}</q-item-section>
-                  </q-item>
-                  <q-separator spaced />
-                  <q-item v-close-popup clickable @click="logout">
-                    <q-item-section avatar><q-icon name="sym_r_logout" /></q-item-section>
-                    <q-item-section>{{ $t('nav.logout') }}</q-item-section>
-                  </q-item>
-                </q-list>
-              </q-menu>
-              </q-btn>
-            </div>
-          </div>
+        <!-- center: the links -->
+        <nav v-if="!navInFooter" class="hdr-center" :aria-label="$t('nav.story')">
+          <q-tabs dense no-caps inline-label shrink class="hdr-tabs" indicator-color="transparent" outside-arrows mobile-arrows>
+            <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="wide ? $t('nav.' + tab.label) : undefined" exact>
+              <q-tooltip v-if="!wide">{{ $t('nav.' + tab.label) }}</q-tooltip>
+              <q-badge v-if="tab.badge" floating color="primary" text-color="white" rounded>{{ tab.badge }}</q-badge>
+            </q-route-tab>
+          </q-tabs>
         </nav>
+
+        <!-- right: theme, languages, postcard bag, profile, settings -->
+        <div class="hdr-right">
+          <ThemeToggle v-if="!isPhone" />
+          <LangToggle dark :compact="isPhone" />
+          <q-btn v-if="POSTCARDS.enabled && profile.cartCount" flat round dense icon="local_post_office" class="hdr-bag" :aria-label="$t('postcard.bag')" @click="bagOpen = true">
+            <q-badge floating rounded color="accent" text-color="dark">{{ profile.cartCount }}</q-badge>
+            <q-tooltip>{{ $t('postcard.bag') }}</q-tooltip>
+          </q-btn>
+          <button type="button" class="hdr-avatar" :aria-label="$t('profile.title')" @click="profileOpen = true">
+            <UserAvatar :size="30" />
+            <q-tooltip>{{ $t('profile.title') }}</q-tooltip>
+          </button>
+          <SettingsMenu home @howto="howTo = true" @reset="confirmNew" />
+        </div>
       </div>
     </q-header>
 
-    <q-page-container class="app-main">
-      <router-view v-slot="{ Component, route }">
-        <transition name="page" mode="out-in">
-          <component :is="Component" :key="route.path" />
-        </transition>
-      </router-view>
-    </q-page-container>
+    <q-drawer v-model="drawer" show-if-above :width="300" :breakpoint="1023" class="hud-drawer">
+      <HudPanel />
+    </q-drawer>
 
-    <!-- работни екрани на цял екран (редакторът на Studio) – без footer, за да няма скролер -->
-    <q-footer v-if="!route.meta.fullscreen" class="app-footer">
-      <div class="page-container footer">
-        <div>
-          <AppLogo />
-          <div class="text-muted q-mt-sm">{{ $t('footer.tagline') }}</div>
-        </div>
-        <div class="footer__links">
-          <router-link to="/#books">{{ $t('nav.books') }}</router-link>
-          <router-link :to="PLANS_PATH">{{ $t('nav.pricing') }}</router-link>
-          <router-link to="/#faq">{{ $t('footer.faq') }}</router-link>
-          <router-link to="/bugs">{{ $t('bugs.nav') }}</router-link>
-          <a href="/terms" @click.prevent="terms.open()">{{ $t('footer.terms') }}</a>
-          <router-link to="/privacy">{{ $t('footer.privacy') }}</router-link>
-          <a v-if="canInstall" href="#" class="footer__install" @click.prevent="install">
-            <q-icon name="sym_r_install_mobile" />{{ $t('install.label') }}
-          </a>
-        </div>
-        <div class="footer__copy text-muted">© {{ year }} Game Book Hub. {{ $t('footer.rights') }}</div>
-      </div>
+    <!-- phones: navigation lives in the footer -->
+    <q-footer v-if="navInFooter" class="app-footer">
+      <q-tabs dense no-caps align="justify" active-color="primary" indicator-color="transparent" class="phone-tabs">
+        <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="$t('nav.' + tab.label)" exact>
+          <q-badge v-if="tab.badge" floating color="accent" text-color="dark" rounded>{{ tab.badge }}</q-badge>
+        </q-route-tab>
+      </q-tabs>
     </q-footer>
 
-    <TermsDialog />
-    <DevNotice />
-    <MobileTabBar v-if="showTabBar" :face="me.face" :seed="me.seed" :name="auth.displayName" />
-
-    <q-scroll-observer @scroll="onScroll" />
+    <q-page-container>
+      <router-view v-slot="{ Component }">
+        <transition name="fade-slide" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
+      <q-page-scroller position="bottom-right" :scroll-offset="500" :offset="[16, 16]">
+        <q-btn fab-mini icon="keyboard_arrow_up" color="primary" :aria-label="$t('settings.top')" />
+      </q-page-scroller>
+      <HowToDialog v-model="howTo" />
+      <ProfileDialog />
+      <template v-if="POSTCARDS.enabled">
+        <PostcardDialog />
+        <PostcardBag />
+      </template>
+    </q-page-container>
   </q-layout>
 </template>
 
 <script setup>
-import { computed, ref, watch, watchEffect } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { ref, computed } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
-import { useAuthStore } from '@/stores/auth.js'
-import AuroraBackground from '@/components/AuroraBackground.vue'
-import AppLogo from '@/components/AppLogo.vue'
-import LangSwitch from '@/components/LangSwitch.vue'
-import ThemeSwitch from '@/components/ThemeSwitch.vue'
-import AccessChip from '@/components/AccessChip.vue'
-import TermsDialog from '@/components/TermsDialog.vue'
-import DevNotice from '@/components/DevNotice.vue'
-import MobileTabBar from '@/components/MobileTabBar.vue'
-import UserAvatar from '@/components/avatar/UserAvatar.vue'
-import { useFamilyStore } from '@/stores/family.js'
-import { useTermsDialog } from '@/composables/useTermsDialog.js'
-import { useInstall } from '@/composables/useInstall.js'
-import { FREE_TIER, SHOW_PLANS, PLANS_PATH } from '@/config/app.js'
+import { useRouter } from 'vue-router'
+import { useGameStore } from 'stores/game'
+import HudPanel from 'components/HudPanel.vue'
+import LangToggle from 'components/LangToggle.vue'
+import ThemeToggle from 'components/ThemeToggle.vue'
+import VawLogo from 'components/VawLogo.vue'
+import SettingsMenu from 'components/SettingsMenu.vue'
+import PostcardDialog from 'components/PostcardDialog.vue'
+import PostcardBag from 'components/PostcardBag.vue'
+import { POSTCARDS } from 'src/config'
+import ProfileDialog from 'components/ProfileDialog.vue'
+import UserAvatar from 'components/avatar/UserAvatar.vue'
+import { useProfileStore } from 'stores/profile'
+import { bagOpen, profileOpen } from 'src/composables/ui'
+import AuroraBg from 'components/AuroraBg.vue'
+import HowToDialog from 'components/HowToDialog.vue'
+import { drawerOpen } from 'src/composables/ui'
 
+const profile = useProfileStore()
 const $q = useQuasar()
 const { t } = useI18n()
-const auth = useAuthStore()
 const router = useRouter()
-const terms = useTermsDialog()
-const route = useRoute()
-const family = useFamilyStore()
-const { canInstall, install } = useInstall()
+const game = useGameStore()
+const drawer = drawerOpen
+const isPhone = computed(() => $q.screen.lt.sm)
+// phones and tablets: the links live in a tab bar at the bottom, in reach of the thumb
+const navInFooter = computed(() => $q.screen.lt.md)
+const wide = computed(() => $q.screen.width >= 1440)
+const howTo = ref(false)
 
-// аватарът горе и в долната лента = лицето на основния профил
-watch(
-  () => auth.user?.id,
-  (id) => id && family.load(),
-  { immediate: true }
-)
-const me = computed(() => ({
-  face: family.owner?.face ?? null,
-  seed: family.owner?.id ?? auth.user?.id ?? 'gbh'
-}))
+const openLessons = computed(() => Object.values(game.s.lessons).filter(l => !(l.read && l.task && l.quiz)).length)
 
-// Долна навигация на телефон/таблет (там горните връзки са скрити). Не и при отваряне на книга.
-const showTabBar = computed(() => $q.screen.lt.md && !route.path.startsWith('/play/'))
-watchEffect(() => document.body.classList.toggle('has-tabbar', showTabBar.value))
+const tabs = computed(() => [
+  { name: 'story', label: 'story', icon: 'auto_stories' },
+  { name: 'map', label: 'map', icon: 'map' },
+  { name: 'lessons', label: 'lessons', icon: 'school', badge: openLessons.value || null },
+  { name: 'course', label: 'course', icon: 'draw' },
+  { name: 'sketchbook', label: 'sketchbook', icon: 'brush' },
+  { name: 'gallery', label: 'gallery', icon: 'collections' },
+  { name: 'progress', label: 'progress', icon: 'insights' }
+])
 
-const scrolled = ref(false)
-const menuOpen = ref(false)
-const year = new Date().getFullYear()
-
-function onScroll(info) {
-  scrolled.value = info.position.top > 12
-}
-
-async function logout() {
-  await auth.signOut()
-  $q.notify({ type: 'positive', message: t('nav.loggedOut') })
-  router.push('/')
+function confirmNew () {
+  $q.dialog({
+    title: t('settings.reset'),
+    message: t('title.confirmNew'),
+    cancel: { label: t('common.cancel'), flat: true },
+    ok: { label: t('common.yes'), color: 'primary' }
+  }).onOk(() => {
+    game.newGame()
+    router.push({ name: 'story' })
+  })
 }
 </script>
 
 <style lang="scss" scoped>
-.app-shell {
-  background: transparent;
-}
-
-.app-main {
-  position: relative;
-  z-index: 1;
-}
-
-.app-header {
-  background: transparent;
-  padding-top: 12px;
-  color: var(--text);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 8px 8px 14px;
-  border-radius: 999px;
-  background: var(--nav-bg);
-  transition:
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-
-  &--scrolled {
-    box-shadow: var(--shadow-md);
-    border-color: var(--line-strong);
-  }
-
-  &__links {
-    display: flex;
-    gap: 2px;
-    margin-left: 18px;
-  }
-
-  &__link {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.93rem;
-    padding: 8px 14px;
-    border-radius: 999px;
-    transition:
-      color 0.2s ease,
-      background 0.2s ease;
-
-    &:hover,
-    &.is-active {
-      color: var(--text);
-      background: var(--surface-hover);
-    }
-  }
-
-  &__actions {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  &__login {
-    color: var(--text);
-    border-radius: 999px;
-  }
-}
-
-.avatar-face {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 70%, transparent);
-}
-
-.user-menu {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-
-  &__avatar {
-    display: block;
-    border-radius: 50%;
-    line-height: 0;
-    transition: transform 0.2s var(--ease-out);
-
-    &:hover {
-      transform: scale(1.06);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-    }
-  }
-
-  &__toggle {
-    color: var(--muted);
-
-    :deep(.q-icon) {
-      transition: transform 0.2s ease;
-    }
-
-    &:hover,
-    &.is-open {
-      color: var(--text);
-    }
-
-    &.is-open :deep(.q-icon) {
-      transform: rotate(180deg);
-    }
-  }
-}
-
-.app-footer {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-  color: var(--text);
-  border-top: 1px solid var(--line);
-  margin-top: 40px;
-}
-
-.footer {
+.hdr {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  padding-top: 40px;
-  padding-bottom: 32px;
-
-  &__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-    align-self: center;
-
-    a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-
-      &:hover {
-        color: var(--text);
-      }
-    }
-  }
-
-  &__copy {
-    grid-column: 1 / -1;
-    font-size: 0.85rem;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-  }
-
-  @media (max-width: 599px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 60px;
+  padding: 0 10px;
+  color: var(--header-text);
+  &.compact { grid-template-columns: minmax(0, 1fr) auto; }
+  &.phone { min-height: 56px; padding: 0 6px; }
 }
-
-// плавна смяна на страниците
-.page-enter-active,
-.page-leave-active {
-  transition:
-    opacity 0.28s ease,
-    transform 0.28s var(--ease-out);
+.hdr-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.hdr-center { display: flex; justify-content: center; min-width: 0; }
+.hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }
+.hdr-avatar {
+  display: grid; place-items: center; width: 38px; height: 38px; margin: 0 2px; padding: 0;
+  border: 0; border-radius: 50%; background: none; cursor: pointer;
+  :deep(.user-avatar) { box-shadow: 0 0 0 2px rgba(255, 236, 205, .55); transition: box-shadow .2s; }
+  &:hover :deep(.user-avatar), &:focus-visible :deep(.user-avatar) { box-shadow: 0 0 0 2px var(--accent-bright); }
 }
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(10px);
+.hdr-bag { color: #ffd27a; }
+.brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; margin: 0 18px 0 4px; min-width: 0; }
+.brand {
+  font-family: var(--script); font-size: 1.8rem; line-height: 1; white-space: nowrap; color: var(--red-hi);
+  text-shadow: 0 0 18px hsla(var(--ah), 68%, 55%, .35);
+  transform: rotate(-3deg) translateY(1px);
 }
-.page-leave-to {
-  opacity: 0;
+.hdr.phone .brand { font-size: 1.5rem; }
+.hdr.phone .brand-link { margin-right: 6px; }
+@media (max-width: 379px) { .hdr.phone .brand { display: none; } }
+@media (max-height: 500px) and (orientation: landscape) { .hdr { min-height: 48px; } }
+.hdr-tabs {
+  color: var(--header-text);
+  :deep(.q-tab) { min-height: 42px; padding: 0 12px; border-radius: 20px; margin: 0 1px; opacity: .8; transition: background .2s, opacity .2s, color .2s; }
+  :deep(.q-tab__label) { font-family: var(--script); font-weight: 400; font-size: 1.32rem; letter-spacing: .01em; }
+  :deep(.q-tab__icon) { font-size: 20px; }
+  :deep(.q-tab--active) { opacity: 1; color: hsl(calc(var(--ah) + 6), 88%, 70%); background: hsla(var(--ah), 70%, 52%, .2); box-shadow: inset 0 0 0 1px hsla(var(--ah), 80%, 65%, .25); }
+  :deep(.q-tab:hover) { opacity: 1; background: hsla(var(--ah), 60%, 60%, .1); }
+}
+@media (max-width: 599px) {
+  .brand { font-size: 1.55rem; }
+}
+:deep(.q-drawer) {
+  /* the coloured column with black ink strokes, like on Vanda's own site; follows the accent hue */
+  background:
+    url('../assets/textures/ink-scribbles.svg') center top / 640px auto repeat-y,
+    radial-gradient(ellipse at 20% 0%, hsla(calc(var(--ah) + 4), 70%, 52%, .35), transparent 60%),
+    linear-gradient(180deg, var(--drawer-top, hsl(var(--ah), 52%, 40%)) 0%, var(--drawer-bot, hsl(var(--ah), 54%, 26%)) 100%) !important;
+  --text: #fff6ea; --text-soft: #f6dcc8; --heading: #fff6ea; --blue-text: #fff6ea; --ink-soft: #f1d6c2;
+  --red: #ffd27a; --red-deep: rgba(255, 236, 205, .6); --orange: #ffd27a;
+  --track: rgba(0, 0, 0, .32); --line: rgba(255, 236, 214, .18);
+  --surface-2: rgba(0, 0, 0, .22); --glass-border: rgba(255, 230, 210, .22);
+  color: var(--text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  .text-ink-soft { color: var(--ink-soft) !important; }
+  .text-primary { color: #ffd27a !important; }
+  .q-linear-progress { color: #ffd27a !important; }
+  .q-linear-progress__track { background: rgba(0, 0, 0, .38) !important; opacity: 1 !important; }
+  .q-separator { background: rgba(255, 236, 214, .2); }
+  .pip { border-color: rgba(255, 236, 205, .7) !important; }
+  .pip.on { background: #ffd27a !important; border-color: #ffd27a !important; box-shadow: 0 0 6px rgba(255, 210, 122, .6); }
+  .bond-fill { background: linear-gradient(90deg, #f6dcc8, #ffd27a) !important; }
+  .item-chip { background: rgba(0, 0, 0, .25) !important; border-color: rgba(255, 236, 214, .25) !important; color: #fff6ea !important; }
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-right: 1px solid var(--glass-border);
 }
 </style>
+
