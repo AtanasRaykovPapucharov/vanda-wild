@@ -561,6 +561,9 @@ export default {
         bobi_ally: 'Cuando Jazmín le contó el trato con Bobi, Vanda se rio hasta llorar. - ¿Has sobornado al guardia con un dragón? Bravo. El arte es una moneda.',
         permission: 'Cuando supo lo de la carta a la madre, Vanda asintió muy seria, como ante una igual. - Bien hecho. El valor no siempre es escaparse. A veces es decir la verdad en voz alta.'
       },
+      ifNotFlag: {
+        permission: 'Esa tarde Vanda acompañó a Jazmín hasta la puerta del campamento con una nota para la señora Todorova, escrita con lápiz rojo. Qué decía, Jazmín nunca lo supo. Pero a la mañana siguiente Todorova le dijo, sin mirarla: «De dos a seis. Con el teléfono en el bolsillo. Y nada de trepar a oscuras.»'
+      },
       choices: { a: 'Empieza el verano.' }
     },
 

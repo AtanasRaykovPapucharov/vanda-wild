@@ -561,6 +561,9 @@ export default {
         bobi_ally: 'When Jasmine told her about the deal with Boby, Vanda laughed till she cried. “You bribed the guard with a dragon? Bravo. Art is currency.”',
         permission: 'When she heard about the letter to Jasmine’s mother, Vanda nodded seriously, as to an equal. “Right. Courage isn’t always running away. Sometimes it’s saying the truth out loud.”'
       },
+      ifNotFlag: {
+        permission: 'That evening Vanda walked Jasmine to the camp gate with a note for Mrs Todorova, written in red pencil. What it said, Jasmine never found out. But the next morning Todorova said, without looking at her: “From two to six. Phone in your pocket. And no climbing in the dark.”'
+      },
       choices: { a: 'Summer begins.' }
     },
 
