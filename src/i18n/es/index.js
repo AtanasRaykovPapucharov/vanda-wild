@@ -18,7 +18,8 @@ export default {
     progress: 'Progreso',
     course: 'Curso',
     dedication: 'Dedicatoria',
-    home: 'Portada'
+    home: 'Portada',
+    studio: 'Taller'
   },
   title: {
     newGame: 'Empezar el juego',
@@ -504,5 +505,211 @@ export default {
         scarf: 'chal rojo'
       }
     }
+  },
+  backup: {
+    save: 'Guardar una copia',
+    saveHint: 'Todo el progreso, el perfil y el cuaderno en un archivo',
+    restore: 'Restaurar desde un archivo',
+    restoreHint: 'En otro dispositivo o tras borrar los datos',
+    saved: 'Archivo descargado. Guárdalo en un lugar seguro.',
+    confirm: 'La copia es del {date}. Todo lo de este dispositivo se sustituirá por ella. ¿Seguimos?',
+    restoreOk: 'Restaurar',
+    bad: 'Este archivo no es una copia del libro.'
+  },
+  install: {
+    title: 'Instalar como aplicación',
+    hint: 'Con icono en el móvil y sin internet',
+    ios: 'En Safari pulsa el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio». El libro se abrirá como una aplicación y funcionará sin internet.'
+  },
+  sound: {
+    title: 'Sonido de fondo',
+    hint: 'Un sonido suave, hecho en el navegador',
+    off: 'No',
+    auto: 'Por escena',
+    rain: 'Lluvia',
+    night: 'Noche',
+    fire: 'Fuego',
+    volume: 'Volumen',
+    rate: 'Velocidad de lectura en voz alta',
+    read: 'Leer en voz alta',
+    stop: 'Parar',
+    choice: 'Opción {n}:',
+    noVoice: 'Este navegador no tiene voz propia para este idioma, así que el acento puede sonar raro. Chrome en Android y Edge suelen tenerla.'
+  },
+  viewer: {
+    zoomIn: 'Acercar',
+    zoomOut: 'Alejar',
+    reset: 'Cuadro entero',
+    eye: 'Camino del ojo',
+    eyeHint: 'Acerca con dos dedos o con la rueda del ratón. «Camino del ojo» muestra en qué orden suele recorrer la mirada el cuadro.'
+  },
+  studio: {
+    kicker: 'El taller de Vanda',
+    title: 'Taller',
+    lead: 'Herramientas que los pintores usan de verdad: mezclar pintura, paleta y valores de una foto, cuadrícula, perspectiva, proporciones. Y una pequeña tarea cada día.',
+    back: 'Volver al taller',
+    privacy: 'Las fotos se quedan solo en tu dispositivo. No se sube nada a ninguna parte.',
+    photo: 'Foto',
+    painting: 'Un cuadro de Vanda',
+    fromSketch: 'Del cuaderno',
+    yourPhoto: 'Tu foto',
+    yourSketch: 'Tu dibujo',
+    needImage: 'Elige una foto, un cuadro de Vanda o un dibujo de tu cuaderno.',
+    print: 'Imprimir / PDF',
+    tools: {
+      mixer: 'Mezclar pintura',
+      palette: 'Paleta de una foto',
+      values: 'Valores',
+      grid: 'Cuadrícula y regla',
+      perspective: 'Perspectiva',
+      proportions: 'Proporciones',
+      portfolio: 'Portafolio'
+    },
+    desc: {
+      mixer: 'Cómo conseguir un color con los tubos que tienes',
+      palette: 'Los colores principales de una foto, cálidos y fríos',
+      values: 'La foto en 2, 3 o 5 tonos, sin color',
+      grid: 'Pasar una foto al papel y medir ángulos',
+      perspective: 'Horizonte y puntos de fuga que mueves',
+      proportions: 'Dónde van los ojos, cuántas cabezas mide',
+      portfolio: 'Tus dibujos por fecha, antes y después'
+    },
+    about: {
+      mixer: 'Elige un color y la herramienta busca la combinación de tus tubos, y cuántas partes de cada uno, que más se acerca. La pintura se mezcla como pigmento real: azul y amarillo dan verde, no gris.',
+      palette: 'La foto se divide en sus colores principales. Junto a cada uno está su complementario (en el circulito) y un botón que lo envía al mezclador.',
+      values: 'Los pintores entrecierran los ojos para ver la luz y la sombra sin el color. Aquí la foto se vuelve 2, 3 o 5 tonos. Si una composición funciona en valores, funcionará en color.',
+      grid: 'La cuadrícula divide la foto en cuadrados. Dibuja la misma cuadrícula en el papel y copia cuadrado a cuadrado. Con la regla mides ángulos y cuántas veces cabe una longitud en otra, como con el lápiz a brazo extendido.',
+      perspective: 'El horizonte está a la altura de tus ojos. Arrastra los puntos de fuga y sigue las líneas: todo lo paralelo al suelo va hacia ellos.',
+      proportions: 'Arrastra los puntos de arriba y abajo hasta la coronilla y la barbilla (o los pies). Las líneas muestran dónde suelen ir los ojos, la nariz y la boca, o cuántas cabezas mide un cuerpo. Cada persona es distinta: es una ayuda, no una ley.',
+      portfolio: 'Aquí están los dibujos y fotos de tu cuaderno, por fecha. Elige dos para compararlos con un deslizador, imprímelos o guárdalos como PDF.'
+    },
+    daily: {
+      kicker: 'La tarea de hoy',
+      done: 'Hecho',
+      doneMsg: '¡Listo por hoy!',
+      undo: 'Deshacer',
+      photo: 'Fotografía tu dibujo',
+      streak: 'Racha: {n} días',
+      days: 'día | días',
+      calendar: 'Las últimas cuatro semanas',
+      total: '{n} en total · racha más larga {best}',
+      newBadge: 'Nueva insignia: {name}'
+    },
+    badge: {
+      streak3: 'Tres días seguidos',
+      streak7: 'Una semana entera',
+      streak14: 'Dos semanas',
+      streak30: 'Un mes entero',
+      total10: '10 tareas',
+      total25: '25 tareas',
+      total50: '50 tareas'
+    },
+    values: {
+      levels: 'Tonos',
+      shift: 'Más claro / más oscuro',
+      squint: 'Entrecerrar los ojos',
+      compare: 'Comparar con el original',
+      hint: 'Cuánto de la foto es claro, medio y oscuro. Las buenas composiciones suelen dejar que mande un tono.'
+    },
+    palette: {
+      count: 'Colores: {n}',
+      again: 'Otra vez',
+      save: 'Guardar la paleta',
+      warm: 'cálido',
+      cool: 'frío',
+      complement: 'Color complementario',
+      mix: 'Cómo lo mezclo',
+      hint: 'Las paletas de Vanda: elige uno de sus cuadros para ver con qué colores trabaja.',
+      saved: 'Paletas guardadas'
+    },
+    mixer: {
+      target: 'Color',
+      pickHint: 'Toca la foto para tomar un color, o toca el cuadrado.',
+      colorHint: 'Toca el cuadrado para elegir un color, o elige una foto arriba y tócala.',
+      find: 'Buscar receta',
+      tubes: 'Los tubos que tienes',
+      parts: 'parte | partes',
+      match: 'Coincidencia {n}%',
+      result: 'Resultado',
+      tryIt: 'Pruébalo tú con estas partes',
+      manual: 'Mezcla tú',
+      manualHint: 'A la izquierda tu mezcla, a la derecha el color que buscas.'
+    },
+    tube: {
+      white: 'blanco de titanio',
+      lemon: 'amarillo limón',
+      cadYellow: 'amarillo cadmio',
+      ochre: 'ocre amarillo',
+      cadRed: 'rojo cadmio',
+      magenta: 'magenta',
+      ultramarine: 'azul ultramar',
+      phthalo: 'azul ftalo',
+      sap: 'verde vejiga',
+      umber: 'sombra tostada',
+      black: 'negro'
+    },
+    grid: {
+      cells: 'Cuadrados a lo ancho: {n}',
+      diagonals: 'Diagonales',
+      light: 'Líneas claras',
+      dark: 'Líneas oscuras',
+      paper: 'Ancho del papel',
+      cellSize: 'Cada cuadrado en el papel: {n} cm',
+      ruler: 'Regla',
+      rulerHint: 'Arrastra entre dos puntos.',
+      clear: 'Borrar',
+      angle: 'ángulo {a}°',
+      length: '{n}% del ancho',
+      times: '{n} × la unidad',
+      setUnit: 'Hacerla unidad',
+      unitHint: 'Haz de una longitud la unidad (la cabeza, por ejemplo) y mira cuántas veces caben las demás.'
+    },
+    persp: {
+      points: '{n} punto | {n} puntos',
+      density: 'Densidad de líneas',
+      onPhoto: 'Sobre la foto',
+      horizon: 'horizonte',
+      hint: 'Arrastra los puntos. El horizonte se mueve con ellos. El tercer punto es para vistas muy altas o muy bajas.'
+    },
+    prop: {
+      face: 'Cara',
+      figure: 'Figura',
+      hairline: 'nacimiento del pelo',
+      brows: 'cejas',
+      eyes: 'ojos (a mitad de la cabeza)',
+      nose: 'nariz',
+      mouth: 'boca',
+      chin: 'barbilla',
+      chest: 'pecho',
+      navel: 'ombligo',
+      hips: 'caderas (la mitad)',
+      thigh: 'muslo',
+      knees: 'rodillas',
+      calf: 'pantorrilla',
+      feet: 'pies',
+      faceHint: 'Los ojos están a mitad de la cabeza, no más arriba. Entre los ojos cabe otro ojo, y las orejas van entre las cejas y la nariz.',
+      figureHint: 'Un adulto mide unas siete u ocho cabezas, un niño unas cinco o seis. La mitad del cuerpo está en las caderas.'
+    },
+    portfolio: {
+      empty: 'Todavía no hay dibujos. Fotografía un dibujo en papel o dibuja algo en el cuaderno y aparecerá aquí.',
+      pick: 'Elige dos dibujos para compararlos.',
+      print: 'Imprimir / PDF',
+      title: 'Mi portafolio',
+      compareHint: '{d} días entre los dos dibujos. Desliza para ver la diferencia.'
+    }
+  },
+  tree: {
+    title: 'Árbol de decisiones',
+    pages: 'páginas',
+    paths: 'caminos',
+    endings: 'finales',
+    endingsShort: 'Finales',
+    hint: 'Cada punto es una página del libro. Las claras ya las has leído, en cualquier partida. Las oscuras esperan otra decisión. Toca un punto para ver su nombre.',
+    unknown: 'Una página aún no descubierta',
+    ending: 'final',
+    tap: 'Toca un punto del árbol.',
+    seen: 'leída',
+    notYet: 'aún no',
+    here: 'estás aquí'
   }
 }

@@ -31,8 +31,15 @@
                 <h1 class="node-title">{{ text.title }}</h1>
               </div>
             </div>
-            <div v-if="locName" class="loc-chip chip-soft q-mt-sm">
-              <q-icon name="place" size="14px" />{{ locName }}
+            <div class="row items-center q-mt-sm q-gutter-x-sm">
+              <div v-if="locName" class="loc-chip chip-soft">
+                <q-icon name="place" size="14px" />{{ locName }}
+              </div>
+              <!-- read the page aloud with the browser's own voice -->
+              <button v-if="speechOk" type="button" class="read-btn" :class="{ on: speaking }" :aria-pressed="speaking" @click="toggleRead">
+                <q-icon :name="speaking ? 'stop_circle' : 'volume_up'" size="17px" />
+                <span>{{ speaking ? $t('sound.stop') : $t('sound.read') }}</span>
+              </button>
             </div>
           </header>
 
@@ -50,7 +57,7 @@
           </transition>
 
           <!-- what happened after the last choice, before the new scene begins -->
-          <p v-if="bridgeText" class="bridge">{{ bridgeText }}</p>
+          <p v-if="bridgeText" class="bridge" :class="{ reading: readingIndex === 'b' }">{{ bridgeText }}</p>
 
           <!-- illustration -->
           <div v-if="node.art" class="art q-my-lg">
@@ -60,12 +67,12 @@
           <!-- prose -->
           <section class="prose">
             <template v-for="(p, i) in paragraphs" :key="i">
-              <blockquote v-if="p.kind === 'song'" class="song">
+              <blockquote v-if="p.kind === 'song'" class="song" :class="{ reading: readingIndex === i }">
                 <q-icon name="music_note" class="song-icon" />
                 <div v-for="(line, j) in p.lines" :key="j">{{ line }}</div>
               </blockquote>
-              <div v-else-if="p.kind === 'note'" class="note hand">{{ p.text }}</div>
-              <p v-else :class="{ first: p.first }">{{ p.text }}</p>
+              <div v-else-if="p.kind === 'note'" class="note hand" :class="{ reading: readingIndex === i }">{{ p.text }}</div>
+              <p v-else :class="{ first: p.first, reading: readingIndex === i }">{{ p.text }}</p>
             </template>
           </section>
 
@@ -154,7 +161,8 @@ import { LOCATIONS, ENDINGS, SKILLS, SKILL_ICONS } from 'src/content/structure'
 import { drawerOpen } from 'src/composables/ui'
 import { SHOW_DEDICATION } from 'src/config'
 const openHud = () => { drawerOpen.value = true }
-import { onMounted, onBeforeUnmount } from 'vue'
+import { onMounted, onBeforeUnmount, watch } from 'vue'
+import { speak, stop as stopSpeech, speaking, readingIndex, supported as speechOk, hasVoice } from 'src/composables/speech'
 import Medallion from 'components/Medallion.vue'
 import PaintingFrame from 'components/PaintingFrame.vue'
 import MapView from 'components/MapView.vue'
@@ -246,7 +254,20 @@ function onKey (e) {
   if (c && state(c).ok) pick(c)
 }
 onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); stopSpeech() })
+
+// ── reading aloud ──
+function toggleRead () {
+  if (speaking.value) { stopSpeech(); return }
+  if (!hasVoice(locale.value)) $q.notify({ message: t('sound.noVoice'), icon: 'record_voice_over', color: 'grey-9', timeout: 4000 })
+  const items = [{ text: text.value.title, index: 't' }]
+  if (bridgeText.value) items.push({ text: bridgeText.value, index: 'b' })
+  paragraphs.value.forEach((p, i) => items.push({ text: p.kind === 'song' ? p.lines.join('. ') : p.text, index: i }))
+  const ch = (node.value.choices || []).map((c, i) => t('sound.choice', { n: i + 1 }) + ' ' + (text.value.choices?.[c.id] || '')).join(' ')
+  if (ch) items.push({ text: ch, index: 'c' })
+  speak(items, locale.value, meta.speechRate)
+}
+watch(() => game.nodeId, () => stopSpeech())
 
 function hubSelect (loc) {
   const o = node.value.hub.options.find(x => x.loc === loc)
@@ -469,4 +490,13 @@ function restart () {
   .loc-chip { margin-left: 0; }
   .prose { font-size: calc(1.04rem * var(--fs, 1)); }
 }
+.read-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--text-soft); cursor: pointer;
+  font: 600 .74rem var(--sans); transition: color .2s, border-color .2s, background .2s;
+  &:hover, &:focus-visible { color: var(--accent-text); border-color: var(--accent-text); }
+  &.on { color: var(--accent-text); border-color: var(--accent-text); background: hsla(var(--ah), 70%, 55%, .12); }
+}
+/* the paragraph being read aloud */
+.reading { background: hsla(var(--ah), 80%, 60%, .12); box-shadow: -10px 0 0 hsla(var(--ah), 80%, 60%, .12), 10px 0 0 hsla(var(--ah), 80%, 60%, .12); border-radius: 4px; transition: background .3s; }
 </style>

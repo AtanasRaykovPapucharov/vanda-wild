@@ -74,7 +74,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -87,6 +87,8 @@ import SettingsMenu from 'components/SettingsMenu.vue'
 import PostcardDialog from 'components/PostcardDialog.vue'
 import PostcardBag from 'components/PostcardBag.vue'
 import { POSTCARDS } from 'src/config'
+import { play, autoFor, setVolume } from 'src/composables/ambience'
+import { useMetaStore } from 'stores/meta'
 import ProfileDialog from 'components/ProfileDialog.vue'
 import UserAvatar from 'components/avatar/UserAvatar.vue'
 import { useProfileStore } from 'stores/profile'
@@ -96,6 +98,14 @@ import HowToDialog from 'components/HowToDialog.vue'
 import { drawerOpen } from 'src/composables/ui'
 
 const profile = useProfileStore()
+// background sound: a fixed one, or 'auto' that follows the scene
+const metaS = useMetaStore()
+const gameS = useGameStore()
+watch(() => [metaS.ambience, metaS.ambience === 'auto' ? gameS.nodeId : ''], ([a]) => {
+  play(a === 'auto' ? autoFor(gameS.nodeId) : a, metaS.volume)
+}, { immediate: true })
+watch(() => metaS.volume, v => setVolume(v))
+onBeforeUnmount(() => play('off'))
 const $q = useQuasar()
 const { t } = useI18n()
 const router = useRouter()
@@ -115,6 +125,7 @@ const tabs = computed(() => [
   { name: 'lessons', label: 'lessons', icon: 'school', badge: openLessons.value || null },
   { name: 'course', label: 'course', icon: 'draw' },
   { name: 'sketchbook', label: 'sketchbook', icon: 'brush' },
+  { name: 'studio', label: 'studio', icon: 'palette' },
   { name: 'gallery', label: 'gallery', icon: 'collections' },
   { name: 'progress', label: 'progress', icon: 'insights' }
 ])

@@ -18,7 +18,8 @@ export default {
     progress: 'Progress',
     course: 'Course',
     dedication: 'Dedication',
-    home: 'Cover'
+    home: 'Cover',
+    studio: 'Studio'
   },
   title: {
     newGame: 'Start the game',
@@ -504,5 +505,211 @@ export default {
         scarf: 'red scarf'
       }
     }
+  },
+  backup: {
+    save: 'Save a backup',
+    saveHint: 'All progress, profile and sketchbook in one file',
+    restore: 'Restore from a file',
+    restoreHint: 'On another device, or after a clean-up',
+    saved: 'The file is downloaded. Keep it somewhere safe.',
+    confirm: 'This backup is from {date}. Everything on this device will be replaced by it. Go ahead?',
+    restoreOk: 'Restore',
+    bad: 'This file is not a backup of the book.'
+  },
+  install: {
+    title: 'Install as an app',
+    hint: 'An icon on your phone, works without internet',
+    ios: 'In Safari tap the Share button (the square with the arrow) and choose “Add to Home Screen”. The book will open like an app and work without internet.'
+  },
+  sound: {
+    title: 'Background sound',
+    hint: 'Quiet sound, made in the browser',
+    off: 'Off',
+    auto: 'By scene',
+    rain: 'Rain',
+    night: 'Night',
+    fire: 'Fire',
+    volume: 'Volume',
+    rate: 'Reading-aloud speed',
+    read: 'Read aloud',
+    stop: 'Stop',
+    choice: 'Choice {n}:',
+    noVoice: 'This browser has no voice of its own for this language, so the accent may sound odd. Chrome on Android and Edge usually have one.'
+  },
+  viewer: {
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    reset: 'Whole painting',
+    eye: 'Path of the eye',
+    eyeHint: 'Zoom in with two fingers or the mouse wheel. “Path of the eye” shows the order in which the gaze usually travels round the painting.'
+  },
+  studio: {
+    kicker: 'Vanda’s studio',
+    title: 'Studio',
+    lead: 'Tools that painters really use: mixing paint, palette and values from a photo, a grid, perspective, proportions. And one small task every day.',
+    back: 'Back to the studio',
+    privacy: 'Photos stay on your device only. Nothing is uploaded anywhere.',
+    photo: 'Photo',
+    painting: 'A painting by Vanda',
+    fromSketch: 'From the sketchbook',
+    yourPhoto: 'Your photo',
+    yourSketch: 'Your drawing',
+    needImage: 'Choose a photo, a painting by Vanda or a drawing from your sketchbook.',
+    print: 'Print / PDF',
+    tools: {
+      mixer: 'Paint mixer',
+      palette: 'Palette from a photo',
+      values: 'Values',
+      grid: 'Grid and ruler',
+      perspective: 'Perspective',
+      proportions: 'Proportions',
+      portfolio: 'Portfolio'
+    },
+    desc: {
+      mixer: 'How to get a colour from the tubes you have',
+      palette: 'The main colours of a photo, warm and cool',
+      values: 'The photo in 2, 3 or 5 tones, without colour',
+      grid: 'Copy a photo onto paper, measure angles',
+      perspective: 'A horizon and vanishing points you move',
+      proportions: 'Where the eyes sit, how many heads tall',
+      portfolio: 'Your drawings by date, before and after'
+    },
+    about: {
+      mixer: 'Choose a colour and the tool looks for the combination of your tubes, and how many parts of each, that comes closest. Paint mixes like real pigment here: blue and yellow give green, not grey.',
+      palette: 'The photo is split into its main colours. Next to each is its complement (in the little circle) and a button that sends it to the paint mixer.',
+      values: 'Painters squint to see light and dark without the colour. Here the photo becomes 2, 3 or 5 tones. If a composition works in values, it will work in colour.',
+      grid: 'The grid splits the photo into squares. Draw the same grid on your paper and copy square by square. With the ruler you measure angles and how many times one length fits into another, like with a pencil at arm’s length.',
+      perspective: 'The horizon is at your eye level. Drag the vanishing points and follow the lines: everything parallel to the ground runs towards them.',
+      proportions: 'Drag the top and bottom points to the crown and the chin (or the feet). The lines show where the eyes, nose and mouth usually are, or how many heads tall a body is. People differ, so this is a help, not a law.',
+      portfolio: 'Here are the drawings and photos from your sketchbook, by date. Pick two to compare them with a slider, or print them or save them as a PDF.'
+    },
+    daily: {
+      kicker: 'Today’s task',
+      done: 'I did it',
+      doneMsg: 'Done for today!',
+      undo: 'Undo',
+      photo: 'Photograph your drawing',
+      streak: 'Streak: {n} days',
+      days: 'day | days',
+      calendar: 'The last four weeks',
+      total: '{n} in all · longest streak {best}',
+      newBadge: 'New badge: {name}'
+    },
+    badge: {
+      streak3: 'Three days in a row',
+      streak7: 'A whole week',
+      streak14: 'Two weeks',
+      streak30: 'A whole month',
+      total10: '10 tasks',
+      total25: '25 tasks',
+      total50: '50 tasks'
+    },
+    values: {
+      levels: 'Tones',
+      shift: 'Lighter / darker',
+      squint: 'Squint',
+      compare: 'Compare with the original',
+      hint: 'How much of the photo is light, middle and dark. Good compositions usually let one tone lead.'
+    },
+    palette: {
+      count: 'Colours: {n}',
+      again: 'Again',
+      save: 'Save the palette',
+      warm: 'warm',
+      cool: 'cool',
+      complement: 'Complementary colour',
+      mix: 'How do I mix it',
+      hint: 'Vanda’s palettes: choose one of her paintings to see which colours she works with.',
+      saved: 'Saved palettes'
+    },
+    mixer: {
+      target: 'Colour',
+      pickHint: 'Tap the photo to take a colour from it, or tap the square.',
+      colorHint: 'Tap the square to choose a colour, or choose a photo above and tap it.',
+      find: 'Find a recipe',
+      tubes: 'The tubes you have',
+      parts: 'part | parts',
+      match: '{n}% match',
+      result: 'Result',
+      tryIt: 'Try it yourself with these parts',
+      manual: 'Mix it yourself',
+      manualHint: 'Left is your mix, right is the colour you are after.'
+    },
+    tube: {
+      white: 'titanium white',
+      lemon: 'lemon yellow',
+      cadYellow: 'cadmium yellow',
+      ochre: 'yellow ochre',
+      cadRed: 'cadmium red',
+      magenta: 'magenta',
+      ultramarine: 'ultramarine',
+      phthalo: 'phthalo blue',
+      sap: 'sap green',
+      umber: 'burnt umber',
+      black: 'black'
+    },
+    grid: {
+      cells: 'Squares across: {n}',
+      diagonals: 'Diagonals',
+      light: 'Light lines',
+      dark: 'Dark lines',
+      paper: 'Paper width',
+      cellSize: 'Each square on the paper: {n} cm',
+      ruler: 'Ruler',
+      rulerHint: 'Drag between two points.',
+      clear: 'Clear',
+      angle: 'angle {a}°',
+      length: '{n}% of the width',
+      times: '{n} × the unit',
+      setUnit: 'Make it the unit',
+      unitHint: 'Make one length the unit (the head, say) and see how many times the others fit into it.'
+    },
+    persp: {
+      points: '{n} point | {n} points',
+      density: 'Line density',
+      onPhoto: 'On the photo',
+      horizon: 'horizon',
+      hint: 'Drag the points. The horizon moves with them. The third point is for very high or very low viewpoints.'
+    },
+    prop: {
+      face: 'Face',
+      figure: 'Figure',
+      hairline: 'hairline',
+      brows: 'eyebrows',
+      eyes: 'eyes (halfway down the head)',
+      nose: 'nose',
+      mouth: 'mouth',
+      chin: 'chin',
+      chest: 'chest',
+      navel: 'navel',
+      hips: 'hips (the middle)',
+      thigh: 'thigh',
+      knees: 'knees',
+      calf: 'calf',
+      feet: 'feet',
+      faceHint: 'The eyes are halfway down the head, not higher. One more eye fits between the eyes, and the ears sit between the brows and the nose.',
+      figureHint: 'An adult is about seven to eight heads tall, a child about five to six. The middle of the body is at the hips.'
+    },
+    portfolio: {
+      empty: 'No drawings yet. Photograph a drawing on paper or draw something in the sketchbook and it will appear here.',
+      pick: 'Pick two drawings to compare them.',
+      print: 'Print / PDF',
+      title: 'My portfolio',
+      compareHint: '{d} days between the two drawings. Slide to see the difference.'
+    }
+  },
+  tree: {
+    title: 'Tree of choices',
+    pages: 'pages',
+    paths: 'paths',
+    endings: 'endings',
+    endingsShort: 'Endings',
+    hint: 'Each dot is a page of the book. The bright ones you have read, in any playthrough. The dark ones wait for another choice. Tap a dot to see its name.',
+    unknown: 'A page not found yet',
+    ending: 'ending',
+    tap: 'Tap a dot in the tree.',
+    seen: 'read',
+    notYet: 'not yet',
+    here: 'you are here'
   }
 }

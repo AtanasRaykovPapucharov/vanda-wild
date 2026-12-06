@@ -15,6 +15,13 @@ const routes = [
       { path: 'sketchbook', name: 'sketchbook', component: () => import('pages/SketchbookPage.vue') },
       { path: 'gallery', name: 'gallery', component: () => import('pages/GalleryPage.vue') },
       { path: 'progress', name: 'progress', component: () => import('pages/ProgressPage.vue') },
+      { path: 'studio', name: 'studio', component: () => import('pages/StudioPage.vue') },
+      {
+        path: 'studio/:tool(mixer|palette|values|grid|perspective|proportions|portfolio)',
+        name: 'studio-tool',
+        component: () => import('pages/StudioToolPage.vue'),
+        props: true
+      },
       SHOW_DEDICATION
         ? { path: 'dedication', name: 'dedication', component: () => import('pages/DedicationPage.vue') }
         : { path: 'dedication', name: 'dedication', redirect: { name: 'story' } }

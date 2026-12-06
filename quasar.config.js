@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 export default defineConfig((ctx) => {
   return {
-    boot: ['i18n', 'fonts', 'theme'],
+    boot: ['i18n', 'fonts', 'theme', 'pwa'],
 
     css: ['app.scss'],
 
@@ -18,6 +18,9 @@ export default defineConfig((ctx) => {
       // hash mode + relative base => dist/spa can be hosted in any sub-folder
       vueRouterMode: 'hash',
       publicPath: './',
+
+      // relative asset paths in the built files, so dist/spa works from any folder (and offline)
+      extendViteConf (viteConf) { viteConf.base = './' },
 
       vitePlugins: [
         ['@intlify/unplugin-vue-i18n/vite', {

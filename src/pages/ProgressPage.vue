@@ -105,6 +105,9 @@
           <q-btn flat color="negative" icon="delete_forever" no-caps :label="$t('progress.reset')" @click="reset" />
         </div>
       </div>
+      <div class="col-12">
+        <ChoiceTree />
+      </div>
     </div>
   </q-page>
 </template>
@@ -119,6 +122,7 @@ import { useMetaStore } from 'stores/meta'
 import { useContent } from 'src/content'
 import { SKILLS, SKILL_ICONS, PERKS, LESSONS, PAINTINGS, LOCATIONS, ENDINGS } from 'src/content/structure'
 import SkillBar from 'components/SkillBar.vue'
+import ChoiceTree from 'components/ChoiceTree.vue'
 import { useCourseStore } from 'stores/course'
 import { useCourseContent } from 'src/content/course'
 import { COURSE_MODULES, COURSE_LESSONS } from 'src/content/courseStructure'

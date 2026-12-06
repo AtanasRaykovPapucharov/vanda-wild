@@ -48,6 +48,8 @@ export const useGameStore = defineStore('game', () => {
   const s = ref(load(KEY, freshState()))
   // migrate/repair saves made by older versions
   if (!NODES[s.value.node]) s.value.node = START_NODE
+  // pages of the current game count as seen (saves from before the tree of choices)
+  useMetaStore().markSeen((s.value.path || []).filter(id => NODES[id]))
 
   // ── one-step-back history (snapshots of the save) ──
   const undo = ref((() => { try { return JSON.parse(window.localStorage.getItem(UNDO_KEY) || '[]') } catch (e) { return [] } })())
@@ -180,6 +182,7 @@ export const useGameStore = defineStore('game', () => {
   function goto (id) {
     const n = NODES[id]
     if (!n) { console.warn('Missing node', id); return }
+    useMetaStore().markSeen(id)
     s.value.bridge = null
     // a hub is shown once: after the first place, the summer walks on
     // through the places not yet seen, in order, and then leaves the hub
