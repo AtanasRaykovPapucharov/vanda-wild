@@ -16,7 +16,8 @@ export function downloadBackup () {
   const blob = new Blob([JSON.stringify(makeBackup())], { type: 'application/json' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `vanda-wild-${new Date().toISOString().slice(0, 10)}.json`
+  const d = new Date()
+  a.download = `vanda-wild-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`
   document.body.appendChild(a)
   a.click()
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1000)

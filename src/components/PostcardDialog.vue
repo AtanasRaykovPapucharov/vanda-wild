@@ -25,7 +25,7 @@
               <div class="printed">{{ quote(info.title) }} · Vanda Wild</div>
             </div>
           </div>
-          <div class="pc-flip"><q-icon name="flip" size="16px" /> {{ flipped ? $t('postcard.front') : $t('postcard.back') }}</div>
+          <div class="pc-flip"><q-icon name="flip" size="16px" /> {{ flipped ? $t('postcard.front') : $t('postcard.backSide') }}</div>
         </div>
 
         <!-- the details -->

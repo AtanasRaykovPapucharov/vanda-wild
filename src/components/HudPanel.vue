@@ -59,6 +59,18 @@
         </q-chip>
       </div>
     </div>
+
+    <!-- the whole journal (skills, endings, choice tree) sits at the foot of the column -->
+    <div class="hud-foot">
+      <router-link :to="{ name: 'progress' }" class="hud-progress" active-class="on" @click="closeOnSmall">
+        <q-icon name="insights" size="22px" />
+        <span class="col">
+          <span class="display p-title">{{ $t('nav.progress') }}</span>
+          <span class="p-sub">{{ $t('hud.progressHint') }}</span>
+        </span>
+        <q-icon name="chevron_right" size="20px" />
+      </router-link>
+    </div>
   </div>
 </template>
 
@@ -68,6 +80,12 @@ import { useGameStore } from 'stores/game'
 import { SKILLS, ITEMS, PERKS, NODES } from 'src/content/structure'
 import SkillBar from './SkillBar.vue'
 import Medallion from './Medallion.vue'
+import { useQuasar } from 'quasar'
+import { drawerOpen } from 'src/composables/ui'
+
+const $q = useQuasar()
+// on phones and tablets the column slides over the page: close it after the jump
+function closeOnSmall () { if ($q.screen.width <= 1023) drawerOpen.value = false }
 
 const game = useGameStore()
 const node = computed(() => game.node || NODES.start)
@@ -87,6 +105,20 @@ watch(() => game.s.bond, () => {
 </script>
 
 <style scoped lang="scss">
+.hud { min-height: 100%; display: flex; flex-direction: column; }
+.hud-foot { margin-top: auto; padding-top: 18px; }
+.hud-progress {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+  color: var(--text); text-decoration: none;
+  background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 236, 214, .22);
+  transition: background .2s, border-color .2s;
+  &:hover, &:focus-visible { background: rgba(0, 0, 0, .32); border-color: rgba(255, 236, 214, .45); }
+  &.on { border-color: #ffd27a; box-shadow: inset 0 0 0 1px #ffd27a; }
+  .q-icon { color: #ffd27a; }
+  .col { display: flex; flex-direction: column; min-width: 0; }
+  .p-title { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+  .p-sub { font: 500 .74rem var(--sans); color: var(--text-soft); }
+}
 .hud-name { font-size: 1.5rem; color: var(--blue-text); }
 .hud-label { font-size: 1.1rem; font-weight: 700; }
 .bond-track {

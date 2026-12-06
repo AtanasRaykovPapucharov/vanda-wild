@@ -433,7 +433,10 @@ export default {
       title: 'La casa de la cresta',
       text: [
         'Por dentro, la casita era más grande de lo que parecía por fuera, o eso parecía, porque en todas las paredes colgaban cuadros. Caballos rojos. Mujeres que bailan. Niños que caminan por una cuerda entre los tejados. Y sobre la estufa, el más grande de todos: un santo en un caballo rojo, contra un cielo azul como la noche, atravesando a un dragón negro.',
-        '- «San Jorge atraviesa al dragón» - dijo Vanda sin volverse, mientras ponía una olla al fuego. No lo toques con los ojos, que aún está fresco. Es broma. Tócalo todo lo que quieras.',
+        '- «San Jorge atraviesa al dragón» - dijo Vanda sin volverse, mientras ponía una olla al fuego. - No lo toques con los ojos, que aún está fresco. Es broma. Tócalo todo lo que quieras.',
+        '- Si es un santo, ¿por qué no tiene aureola? - preguntó Jazmín, aguantándose la risa.',
+        '- Ahí todavía no es santo, entonces solo es un muchacho. Santos se hacen bastante más tarde, creo - respondió Vanda muy seria, pero con un ojo risueño y cara de no haber roto nunca un plato.',
+        '- El dragón es el miedo que llevamos dentro - siguió la mujer. - Lo tiene todo el mundo, pero hay quien lo deja vivir dentro, y hay quien lucha contra él. Y esta es una escena de vencer al miedo. - Se volvió hacia Jazmín y añadió: - Hay otra manera de vencer al miedo. Domesticarlo. Hacerlo tu amigo.',
         'De la radio del alféizar salía una canción triste: fado, le explicó Vanda, la tristeza portuguesa, que en realidad no es triste, sino nostálgica. Removía la sopa y balanceaba los hombros, y por un momento Jazmín no vio en ella a una mujer salvaje de la montaña, sino a una mujer en las escaleras de una ciudad lejana con tranvías amarillos.',
         'Una gata color ocre se acomodó en el regazo de Jazmín. Otra, gris azulada, le olisqueó el cuaderno. En una de las paredes Jazmín vio un cuadro que la dejó sin aliento: un caballo oscuro con una paloma blanca en el lomo. El mismo.'
       ],

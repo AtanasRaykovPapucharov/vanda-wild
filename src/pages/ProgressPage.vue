@@ -14,7 +14,7 @@
 
           <q-separator class="q-my-md" />
           <div class="stat-grid">
-            <div><q-icon name="school" /> {{ $t('progress.lessons') }}<b>{{ game.progress.lessonsDone }}/{{ game.progress.lessonTotal }}</b></div>
+            <div><q-icon name="school" /> {{ $t('progress.lessons') }}<b>{{ game.progress.lessonsFull }}/{{ game.progress.lessonCount }}</b></div>
             <div><q-icon name="collections" /> {{ $t('progress.paintings') }}<b>{{ game.s.paintings.length }}/{{ PAINTINGS.length }}</b></div>
             <div><q-icon name="place" /> {{ $t('progress.places') }}<b>{{ game.s.locations.length }}/{{ LOCATIONS.length }}</b></div>
             <div><q-icon name="casino" /> {{ $t('progress.dice') }}<b>{{ game.s.rolls.ok }}/{{ game.s.rolls.total }}</b></div>

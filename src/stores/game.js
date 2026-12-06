@@ -130,7 +130,10 @@ export const useGameStore = defineStore('game', () => {
     ]
     return {
       percent: Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100),
-      lessonsDone, lessonTotal, skillSum, skillTotal
+      lessonsDone, lessonTotal, skillSum, skillTotal,
+      // whole lessons: read, drawn and passed
+      lessonsFull: LESSONS.filter(l => { const st = s.value.lessons[l.id] || {}; return st.read && st.task && st.quiz }).length,
+      lessonCount: LESSONS.length
     }
   })
 

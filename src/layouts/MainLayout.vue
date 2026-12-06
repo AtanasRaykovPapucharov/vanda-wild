@@ -126,8 +126,7 @@ const tabs = computed(() => [
   { name: 'course', label: 'course', icon: 'draw' },
   { name: 'sketchbook', label: 'sketchbook', icon: 'brush' },
   { name: 'studio', label: 'studio', icon: 'palette' },
-  { name: 'gallery', label: 'gallery', icon: 'collections' },
-  { name: 'progress', label: 'progress', icon: 'insights' }
+  { name: 'gallery', label: 'gallery', icon: 'collections' }
 ])
 
 function confirmNew () {

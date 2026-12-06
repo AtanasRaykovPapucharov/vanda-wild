@@ -434,6 +434,9 @@ export default {
       text: [
         'Inside, the house was bigger than it looked from outside - or it seemed so, because paintings hung on every wall. Red horses. Dancing women. Children walking a rope between rooftops. And above the stove, the biggest of all - a saint on a red horse against a sky as blue as night, slaying a black dragon.',
         '“‘St George Slaying the Dragon’,” said Vanda without turning round, putting a pot on the stove. “Don’t touch it with your eyes, it’s still wet. I’m joking. Touch it as much as you like.”',
+        '“If he’s a saint, why hasn’t he got a halo?” asked Jasmine, smiling into her sleeve.',
+        '“He isn’t a saint yet, not there. Back then he’s just a young man. They become saints rather later, I think,” Vanda replied seriously, but with a laughing eye and a face that said butter wouldn’t melt in her mouth.',
+        '“The dragon is the fear inside us,” the woman went on. “Everyone has one, but some people let it live inside them, and others fight it. And this is a scene of beating your fear.” She turned to Jasmine and added: “There’s another way to beat fear, too. Tame it. Make it your friend.”',
         'A sad song poured from the radio on the windowsill - fado, Vanda explained, Portuguese sorrow, which isn’t really sad but full of longing. She stirred the soup and swayed her shoulders, and for a moment Jasmine saw in her not a wild woman from the mountains but a woman on the steps of a faraway city with yellow trams.',
         'An ochre-coloured cat settled into Jasmine’s lap. Another, bluish-grey, sniffed her sketchbook. On one of the walls Jasmine saw a painting that took her breath away: a dark horse with a white dove on its back. The same one.'
       ],

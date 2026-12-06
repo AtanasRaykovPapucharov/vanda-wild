@@ -81,7 +81,8 @@ export default {
     items: 'Backpack',
     level: 'level {n}',
     xp: '{xp} / {next} pts',
-    max: 'max'
+    max: 'max',
+    progressHint: 'Skills, endings and the tree of choices'
   },
   items: {
     sketchbook: 'Sketchbook',
@@ -202,7 +203,7 @@ export default {
     exercise: 'Exercise',
     moduleDone: 'Module “{title}” complete! +1 gold coin',
     tools: {
-      grades: { hard: 'hard (H)', soft: 'soft (B)', hint: 'The stars: the three pencils you start with.' },
+      grades: { hard: 'hard (H)', soft: 'soft (B)', hint: 'The stars: the three pencils you start with.', pick: 'Pencils from hard to soft', pad: 'Scribble here with {g}. Try pressure and tilt.', clear: 'Clear', open: 'Try the pencils in the sketchbook', openHint: 'There you pick any pencil from 6H to 9B, and the drawing is saved with the lesson.' },
       squint: { amount: 'How much you squint', bw: 'Black and white only', hint: 'Squint and the details disappear. What is left are the big patches of light and dark the drawing stands on.' },
       relative: { reveal: 'Show the truth', hint: 'Both squares are the same grey. The background fools the eye.', scale: 'Value scale: from 1 (white) to 9 (black).' },
       hatching: { parallel: 'parallel', cross: 'cross-hatch', zigzag: 'back and forth', stipple: 'dots', loops: 'little circles', scribble: 'scribble', follow: 'Strokes follow the form', density: 'Density', pressure: 'Pressure' },
@@ -255,7 +256,9 @@ export default {
     confirmDelete: 'Delete this drawing?',
     confirmClear: 'Clear the page?',
     forLesson: 'for lesson',
-    paper: 'Paper colour'
+    paper: 'Paper colour',
+    grade: 'Pencil',
+    gradeHint: 'H is hard: a light, thin line. B is soft: dark, wide and grainy.'
   },
   gallery: {
     title: 'Red on Blue',
@@ -338,7 +341,7 @@ export default {
     short: 'Postcard',
     lead: 'Vanda signs every postcard by hand. With a dedication too, if you like.',
     front: 'Front',
-    back: 'Back',
+    backSide: 'Back',
     flip: 'Flip',
     to: 'Dedication for (optional)',
     toPh: 'e.g. Maria',

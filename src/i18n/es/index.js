@@ -81,7 +81,8 @@ export default {
     items: 'Mochila',
     level: 'nivel {n}',
     xp: '{xp} / {next} pts',
-    max: 'máx.'
+    max: 'máx.',
+    progressHint: 'Habilidades, finales y el árbol de decisiones'
   },
   items: {
     sketchbook: 'Cuaderno de bocetos',
@@ -202,7 +203,7 @@ export default {
     exercise: 'Ejercicio',
     moduleDone: '¡Módulo «{title}» completado! +1 moneda de oro',
     tools: {
-      grades: { hard: 'duros (H)', soft: 'blandos (B)', hint: 'Las estrellas: los tres lápices con los que empiezas.' },
+      grades: { hard: 'duros (H)', soft: 'blandos (B)', hint: 'Las estrellas: los tres lápices con los que empiezas.', pick: 'Lápices de duros a blandos', pad: 'Garabatea aquí con el {g}. Prueba la presión y la inclinación.', clear: 'Borrar', open: 'Prueba los lápices en el cuaderno', openHint: 'Allí eliges cualquier lápiz del 6H al 9B, y el dibujo se guarda con la lección.' },
       squint: { amount: 'Cuánto entornas los ojos', bw: 'Solo blanco y negro', hint: 'Entorna los ojos y los detalles desaparecen. Quedan las grandes manchas de luz y sombra sobre las que se apoya el dibujo.' },
       relative: { reveal: 'Mostrar la verdad', hint: 'Los dos cuadrados son el mismo gris. El fondo engaña al ojo.', scale: 'Escala de valores: del 1 (blanco) al 9 (negro).' },
       hatching: { parallel: 'paralelas', cross: 'cruzadas', zigzag: 'ida y vuelta', stipple: 'puntos', loops: 'circulitos', scribble: 'garabatos', follow: 'Las líneas siguen la forma', density: 'Densidad', pressure: 'Presión' },
@@ -255,7 +256,9 @@ export default {
     confirmDelete: '¿Borrar este dibujo?',
     confirmClear: '¿Borrar la hoja?',
     forLesson: 'para la lección',
-    paper: 'Color del papel'
+    paper: 'Color del papel',
+    grade: 'Lápiz',
+    gradeHint: 'H es duro: línea clara y fina. B es blando: oscura, ancha y granulada.'
   },
   gallery: {
     title: 'Rojo sobre azul',
@@ -338,7 +341,7 @@ export default {
     short: 'Postal',
     lead: 'Vanda firma a mano cada postal. Con dedicatoria, si quieres.',
     front: 'Anverso',
-    back: 'Reverso',
+    backSide: 'Reverso',
     flip: 'Dar la vuelta',
     to: 'Dedicatoria para (opcional)',
     toPh: 'p. ej. María',

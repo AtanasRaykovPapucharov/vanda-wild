@@ -11,8 +11,9 @@
     "build": "quasar build && node scripts/make-sw.mjs",
     "check:story": "node scripts/check-story.mjs",
     "test:story": "node scripts/test-story.mjs",
-    "test": "node scripts/check-story.mjs && node scripts/test-story.mjs",
-    "postinstall": "quasar prepare"
+    "test": "node scripts/check-story.mjs && node scripts/check-i18n.mjs && node scripts/test-story.mjs",
+    "postinstall": "quasar prepare",
+    "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.0",
@@ -23,8 +24,6 @@
     "@quasar/extras": "^1.17.0",
     "pinia": "^3.0.0",
     "quasar": "^2.18.0",
-    "register-service-worker": "^1.7.2",
-    "spectral.js": "^3.0.0",
     "vue": "^3.5.0",
     "vue-i18n": "^11.1.0",
     "vue-router": "^4.5.0"
@@ -32,6 +31,7 @@
   "devDependencies": {
     "@intlify/unplugin-vue-i18n": "^6.0.0",
     "@quasar/app-vite": "^2.3.0",
+    "acorn": "^8.19.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "sass-embedded": "^1.83.0",

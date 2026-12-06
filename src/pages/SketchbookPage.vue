@@ -33,6 +33,15 @@
       <!-- left panel -->
       <div class="col-12 col-md-3 sk-panel">
         <div class="paper-card q-pa-md panel">
+          <template v-if="tool === 'pencil'">
+            <div class="tool-label">{{ $t('sketch.grade') }}<span v-if="grade"> · {{ grade }}</span></div>
+            <div class="grades">
+              <button v-for="g in GRADE_NAMES" :key="g" type="button" class="grade" :class="{ on: grade === g }" :aria-pressed="grade === g" @click="applyGrade(g)">
+                <span class="lead" :style="{ background: gradeInfo(g).color }" />{{ g }}
+              </button>
+            </div>
+            <div class="text-caption text-ink-soft q-mb-sm">{{ $t('sketch.gradeHint') }}</div>
+          </template>
           <div class="tool-label">{{ $t('sketch.color') }}</div>
           <div class="swatches">
             <button v-for="c in COLORS" :key="c" class="swatch" :class="{ on: color === c }" :style="{ background: c }" :aria-label="c" @click="pickColor(c)" />
@@ -182,6 +191,7 @@ import { useContent } from 'src/content'
 import { useCourseContent } from 'src/content/course'
 import { PAINTINGS } from 'src/content/structure'
 import { sketchDraft } from 'src/composables/ui'
+import { GRADE_NAMES, gradeInfo, pencilStroke } from 'src/utils/pencils'
 
 const $q = useQuasar()
 const { t, locale } = useI18n()
@@ -222,6 +232,17 @@ const mirror = ref(null)
 const fileInput = ref(null)
 const refInput = ref(null)
 const tool = ref('pencil')
+// pencil grade (6H … 9B): sets the graphite tone, the width and how grainy the line is
+const grade = ref(null)
+function applyGrade (g) {
+  const info = gradeInfo(g)
+  if (!info) return
+  grade.value = g
+  tool.value = 'pencil'
+  color.value = info.color
+  size.value = info.size
+  opacity.value = 1
+}
 const prevTool = ref('pencil')
 const color = ref('#231c1a')
 const recent = ref([])
@@ -276,6 +297,8 @@ onMounted(() => {
   }
   window.addEventListener('keydown', onKey)
 })
+// opened from the "Pencils" lesson: start with the pencil it had chosen
+watch(() => route.query.grade, (g) => { if (g) applyGrade(String(g)) }, { immediate: true })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
   clearInterval(timer)
@@ -293,6 +316,7 @@ function setTool (id) {
 }
 function pickColor (c) {
   color.value = c
+  grade.value = null
   if (tool.value === 'eraser' || tool.value === 'picker') tool.value = prevTool.value === 'picker' ? 'pencil' : prevTool.value
 }
 function rememberColor () {
@@ -417,16 +441,8 @@ function stamp (a, b) {
   ctxL.globalCompositeOperation = 'source-over'
   switch (tool.value) {
     case 'pencil': {
-      ctxL.fillStyle = col
-      along(a, b, Math.max(0.8, s * 0.25), (x, y) => {
-        const n = Math.ceil(s * 1.2)
-        for (let i = 0; i < n; i++) {
-          const r = Math.random() * s * 0.5; const an = Math.random() * Math.PI * 2
-          ctxL.globalAlpha = 0.25 + Math.random() * 0.35
-          ctxL.fillRect(x + Math.cos(an) * r, y + Math.sin(an) * r, 1.2, 1.2)
-        }
-      })
-      ctxL.globalAlpha = 1
+      const soft = grade.value ? gradeInfo(grade.value).soft : 0.45
+      pencilStroke(ctxL, a, b, s, soft, col)
       break
     }
     case 'pen': {
@@ -630,6 +646,14 @@ function del (s) {
 </script>
 
 <style scoped lang="scss">
+.grades { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.grade {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 .74rem var(--sans);
+  .lead { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+  &:hover { border-color: var(--accent-text); }
+  &.on { border-color: var(--accent-text); background: hsla(var(--ah), 70%, 55%, .16); box-shadow: inset 0 0 0 1px var(--accent-text); }
+}
 .sketch-page:focus { outline: none; }
 .strip { position: sticky; top: 4px; z-index: 5; }
 .tool-row { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }

@@ -1,7 +1,7 @@
 // Paint mixer: which of your tubes, and how many parts of each, give a colour.
-// Pigments are mixed like real paint (Kubelka-Munk, via spectral.js), not like light on a screen:
+// Pigments are mixed like real paint (Kubelka-Munk, via spectral.js in src/vendor), not like light on a screen:
 // blue + yellow gives green here, not grey.
-import * as spectral from 'spectral.js'
+import * as spectral from 'src/vendor/spectral'
 
 export const TUBES = [
   { id: 'white', hex: '#f4f3ee' },
