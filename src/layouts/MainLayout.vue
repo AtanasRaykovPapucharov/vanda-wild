@@ -45,14 +45,32 @@
       <HudPanel />
     </q-drawer>
 
-    <!-- phones: navigation lives in the footer -->
+    <!-- phones and tablets: navigation lives in the footer; on phones five items, the rest under "More" -->
     <q-footer v-if="navInFooter" class="app-footer">
-      <q-tabs dense no-caps align="justify" active-color="primary" indicator-color="transparent" class="phone-tabs">
-        <q-route-tab v-for="tab in tabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="$t('nav.' + tab.label)" exact>
-          <q-badge v-if="tab.badge" floating color="accent" text-color="dark" rounded>{{ tab.badge }}</q-badge>
-        </q-route-tab>
-      </q-tabs>
+      <div class="foot-row">
+        <q-tabs dense no-caps align="justify" active-color="primary" indicator-color="transparent" class="phone-tabs">
+          <q-route-tab v-for="tab in footTabs" :key="tab.name" :to="{ name: tab.name }" :icon="tab.icon" :label="$t('nav.' + tab.label)" exact>
+            <q-badge v-if="tab.badge" floating color="accent" text-color="dark" rounded>{{ tab.badge }}</q-badge>
+          </q-route-tab>
+        </q-tabs>
+        <button v-if="isNarrow" type="button" class="more-tab" :class="{ on: moreActive }" :aria-expanded="moreOpen" @click="moreOpen = true">
+          <q-icon :name="moreActive ? moreCurrent.icon : 'apps'" size="22px" />
+          <span>{{ moreActive ? $t('nav.' + moreCurrent.label) : $t('nav.more') }}</span>
+        </button>
+      </div>
     </q-footer>
+    <q-dialog v-model="moreOpen" position="bottom">
+      <q-card class="more-sheet">
+        <div class="more-grip" aria-hidden="true" />
+        <nav class="more-grid" :aria-label="$t('nav.more')">
+          <router-link v-for="tab in moreTabs" :key="tab.name" :to="{ name: tab.name }" class="more-item" :class="{ on: $route.name === tab.name }" @click="moreOpen = false">
+            <q-icon :name="tab.icon" size="28px" />
+            <span class="more-label">{{ $t('nav.' + tab.label) }}</span>
+            <span class="more-hint">{{ $t('nav.hint_' + tab.name) }}</span>
+          </router-link>
+        </nav>
+      </q-card>
+    </q-dialog>
 
     <q-page-container>
       <router-view v-slot="{ Component }">
@@ -60,7 +78,7 @@
           <component :is="Component" />
         </transition>
       </router-view>
-      <q-page-scroller position="bottom-right" :scroll-offset="500" :offset="[16, 16]">
+      <q-page-scroller class="gt-xs" position="bottom-right" :scroll-offset="500" :offset="[16, 16]">
         <q-btn fab-mini icon="keyboard_arrow_up" color="primary" :aria-label="$t('settings.top')" />
       </q-page-scroller>
       <HowToDialog v-model="howTo" />
@@ -77,7 +95,7 @@
 import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useGameStore } from 'stores/game'
 import HudPanel from 'components/HudPanel.vue'
 import LangToggle from 'components/LangToggle.vue'
@@ -116,6 +134,15 @@ const isPhone = computed(() => $q.screen.lt.sm)
 const navInFooter = computed(() => $q.screen.lt.md)
 const wide = computed(() => $q.screen.width >= 1440)
 const howTo = ref(false)
+const route = useRoute()
+// phones: at most five items in the bottom bar, each with its label
+const isNarrow = computed(() => $q.screen.width < 600)
+const PRIMARY = ['story', 'lessons', 'sketchbook', 'studio']
+const footTabs = computed(() => isNarrow.value ? tabs.value.filter(t => PRIMARY.includes(t.name)) : tabs.value)
+const moreTabs = computed(() => [...tabs.value.filter(t => !PRIMARY.includes(t.name)), { name: 'progress', label: 'progress', icon: 'insights' }])
+const moreActive = computed(() => isNarrow.value && moreTabs.value.some(t => t.name === route.name))
+const moreCurrent = computed(() => moreTabs.value.find(t => t.name === route.name) || moreTabs.value[0])
+const moreOpen = ref(false)
 
 const openLessons = computed(() => Object.values(game.s.lessons).filter(l => !(l.read && l.task && l.quiz)).length)
 
@@ -153,6 +180,34 @@ function confirmNew () {
   &.compact { grid-template-columns: minmax(0, 1fr) auto; }
   &.phone { min-height: 56px; padding: 0 6px; }
 }
+.hdr.phone {
+  /* finger-sized buttons on phones */
+  :deep(.q-btn--round) { min-width: 42px; min-height: 42px; }
+  :deep(.lang-compact) { min-height: 42px; }
+}
+.foot-row { display: flex; align-items: stretch; }
+.foot-row > .phone-tabs { flex: 4 1 0; min-width: 0; }
+.brand-link { min-height: 42px; }
+.more-tab {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 58px; padding: 0 2px; border: 0; background: none; cursor: pointer; position: relative;
+  color: rgba(244, 232, 207, .72); font: 600 .72rem var(--sans);
+  span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  &.on { color: hsl(calc(var(--ah) + 6), 88%, 70%); }
+  &.on::before { content: ''; position: absolute; top: 6px; left: 50%; width: 46px; height: 30px; margin-left: -23px; border-radius: 16px; background: hsla(var(--ah), 70%, 55%, .2); }
+  &:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: -4px; border-radius: 12px; }
+}
+.more-sheet { width: 100%; max-width: 560px; border-radius: 22px 22px 0 0 !important; padding: 8px 14px calc(18px + env(safe-area-inset-bottom)); }
+.more-grip { width: 42px; height: 5px; border-radius: 3px; background: var(--line); margin: 2px auto 12px; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.more-item {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 16px; min-height: 96px;
+  text-decoration: none; color: var(--text); background: var(--surface-2, rgba(127, 127, 127, .08)); border: 1px solid var(--line);
+  .q-icon { color: var(--accent-text); }
+  &.on { border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); }
+}
+.more-label { font-family: var(--serif-display); font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.more-hint { font: 500 .78rem/1.3 var(--sans); color: var(--text-soft); }
 .hdr-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .hdr-center { display: flex; justify-content: center; min-width: 0; }
 .hdr-right { display: flex; align-items: center; justify-content: flex-end; gap: 2px; }

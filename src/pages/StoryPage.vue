@@ -493,7 +493,7 @@ function restart () {
 .read-btn {
   display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
   border: 1px solid var(--line); background: transparent; color: var(--text-soft); cursor: pointer;
-  font: 600 .74rem var(--sans); transition: color .2s, border-color .2s, background .2s;
+  font: 600 .82rem var(--sans); min-height: 34px; transition: color .2s, border-color .2s, background .2s;
   &:hover, &:focus-visible { color: var(--accent-text); border-color: var(--accent-text); }
   &.on { color: var(--accent-text); border-color: var(--accent-text); background: hsla(var(--ah), 70%, 55%, .12); }
 }

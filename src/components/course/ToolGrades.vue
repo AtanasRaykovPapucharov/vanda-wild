@@ -1,5 +1,6 @@
 <template>
   <div class="tool">
+    <div class="grades-scroll">
     <svg viewBox="0 0 640 150" class="svg" role="group" :aria-label="t('course.tools.grades.pick')">
       <text x="10" y="18" class="lbl">{{ t('course.tools.grades.hard') }}</text>
       <text x="630" y="18" text-anchor="end" class="lbl">{{ t('course.tools.grades.soft') }}</text>
@@ -10,6 +11,7 @@
         <text x="20" y="114" text-anchor="middle" class="gn">{{ g.name }}</text>
       </g>
     </svg>
+    </div>
     <div class="row items-center q-gutter-sm q-mt-xs">
       <q-chip v-for="p in picks" :key="p" dense color="primary" text-color="white" icon="star" clickable @click="sel = p">{{ p }}</q-chip>
       <span class="text-caption text-ink-soft">{{ t('course.tools.grades.hint') }}</span>
@@ -82,7 +84,8 @@ function draw (a, b, e) {
 </script>
 
 <style scoped>
-.svg { width: 100%; height: auto; display: block; }
+.grades-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.svg { width: 100%; min-width: 600px; height: auto; display: block; }
 .lbl { font: 600 13px var(--serif-body); fill: var(--text-soft); }
 .gn { font: 700 13px var(--serif-display); fill: var(--text); }
 .g { cursor: pointer; outline: none; }

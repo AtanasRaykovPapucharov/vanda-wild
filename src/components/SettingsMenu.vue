@@ -134,7 +134,7 @@ function pickHue (h) { meta.hue = h.nh; meta.accentHue = h.ah }
 .amb-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .amb {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px;
-  border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font: 600 .62rem var(--sans);
+  border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font: 600 .7rem var(--sans);
   &.on { border-color: var(--accent-text); background: hsla(var(--ah), 70%, 55%, .16); color: var(--accent-text); }
 }
 </style>

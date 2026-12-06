@@ -225,4 +225,11 @@ function startNew () {
   .actions-row { flex-wrap: nowrap; }
   .continue-row { margin-top: 14px; }
 }
+
+/* finger-sized buttons in the cover's top bar on phones */
+@media (max-width: 599px) {
+  .top-bar :deep(.q-btn--round) { min-width: 42px; min-height: 42px; }
+  .top-bar :deep(.lang-compact) { min-height: 42px; }
+  .howto-btn { min-height: 42px; }
+}
 </style>

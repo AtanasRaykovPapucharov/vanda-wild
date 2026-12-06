@@ -136,7 +136,7 @@ function onUp (e) { pts.delete(e.pointerId); if (pts.size < 2) pinch = null }
 .caption .by { font-style: italic; font-size: .9rem; }
 /* a quiet envelope: postcard with Vanda's autograph */
 .pc-link {
-  display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 8px; vertical-align: middle;
+  display: inline-grid; place-items: center; width: 36px; height: 36px; margin-left: 8px; vertical-align: middle;
   border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text-soft); cursor: pointer;
   transition: color .2s, border-color .2s, transform .2s;
   &:hover, &:focus-visible { color: var(--accent-text); border-color: var(--accent-text); transform: rotate(-8deg) scale(1.08); }

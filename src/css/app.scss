@@ -315,15 +315,10 @@ h1, h2, h3, h4 { margin: 0; }
   .q-tab { min-width: 0; padding: 0 1px; flex: 1 1 0; min-height: 58px; }
   .q-tab__content { min-width: 0; }
   .q-tab__icon { font-size: 22px; transition: transform .2s; }
-  .q-tab__label { font-family: var(--sans); font-weight: 600; font-size: .58rem; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .q-tab__label { font-family: var(--sans); font-weight: 600; font-size: .72rem; letter-spacing: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .q-tab--active .q-tab__icon { transform: translateY(-1px) scale(1.12); }
-  // on narrow phones only the active tab keeps its label, so nothing is cut off
-  @media (max-width: 420px) {
-    .q-tab:not(.q-tab--active) .q-tab__label { display: none; }
-    .q-tab--active .q-tab__label { overflow: visible; }
-  }
   @media (min-width: 600px) {
-    .q-tab__label { font-size: .7rem; }
+    .q-tab__label { font-size: .74rem; }
     .q-tab__icon { font-size: 24px; }
   }
   // phone on its side: little height, so a slimmer bar with icon and label side by side

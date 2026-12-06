@@ -71,7 +71,7 @@ for (const lang of ['bg', 'en', 'es']) {
 const textFiles = ['src/content/bg.js', 'src/content/en.js', 'src/content/es.js', 'src/content/course/bg.js', 'src/content/course/en.js', 'src/content/course/es.js', 'src/i18n/bg/index.js', 'src/i18n/en/index.js', 'src/i18n/es/index.js']
 for (const f of textFiles) if (/[—–]/.test(readFileSync(new URL('../' + f, import.meta.url), 'utf8'))) err(`long dash found in ${f}`)
 
-// 3) exhaustive walk (all choices, both dice outcomes, all hub orders) — bond range per ending
+// 3) exhaustive walk (all choices, both dice outcomes, all hub orders) - bond range per ending
 const endings = {}
 let paths = 0
 const memo = new Set()

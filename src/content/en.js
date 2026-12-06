@@ -7,9 +7,9 @@ export default {
     kicker: 'Happy birthday!',
     title: 'For Valentina Grigorova - Vanda Wild',
     text: [
-      'This gamebook is a birthday gift for Valentina Grigorova, known to the art world as Vanda Wild, and to her friends, with much love, as Vanda the Wild One.',
-      'Every painting in this book is hers. She paints red horses so as not to cry and blue nights so as to remember. She paints a St George who does not kill the dragon but tames it, and dancers who never stop turning.',
-      'The town of Samodivets, the camp, the monastery and the people in them are invented. But the courage, the laugh that carries all the way down the valley, the songs in Spanish, the fado over the cooking pot, the love for a son far away and for sisters close by: those are taken from life.',
+      'This gamebook is a birthday gift for Valentina Grigorova, known to the art world as Vanda Wild, and to her friends, with much love, simply as Vanda.',
+      'Every painting in this book is hers. She paints red horses so as not to cry and blue nights so as to remember. She paints St George and the dragon, because fear can be beaten, and it can also be tamed, and dancers who never stop turning.',
+      'The town of Samodivets, the camp, the monastery and the people in them are invented. But the courage, the laugh that carries all the way down the valley, the Spanish songs, the fado over the cooking pot, the love for a son far away and for sisters close by: those are taken from life.',
       'May your new year be red on blue: fire and peace, together. May there be many canvases, many songs and many little sparrows climbing the path, because your door is never locked.',
       'Happy birthday, Valentina! Happy birthday, Vanda!'
     ],
@@ -69,7 +69,7 @@ export default {
       title: 'Guarded Child',
       medium: 'painting',
       vanda: 'My son at five. The hands are mine. However wide you open them, they stay around the child.',
-      look: 'Warm golden light falls from above and the left. The eyes sit exactly halfway down the head - the rule every portraitist must know.'
+      look: 'Warm golden light falls from above and the left. The eyes sit a little below the middle of the head and the forehead is large: that is how you paint a child. A rule every portraitist must know.'
     },
     tightrope: {
       title: 'On the Rope',
@@ -80,7 +80,7 @@ export default {
     'st-george': {
       title: 'St George Slaying the Dragon',
       medium: 'painting',
-      vanda: 'I stole him from grandmother’s icon. The dragon is not defeated - it is tamed. Like everything wild.',
+      vanda: 'I stole him from grandmother’s icon. In mine, George is still fighting the dragon. In the icon the dragon is already tamed, like everything wild.',
       look: 'Pure red on pure blue - the strongest contrast of warm and cool. The diagonal of the spear cuts the canvas and sets everything in motion.'
     },
     'fire-mare': {
@@ -232,7 +232,7 @@ export default {
         'Divide the lower half in two - that is where the bottom of the nose is. Divide the space from the nose to the chin into three - the mouth is on the first third. Between the eyes there is room for one more eye. The ears sit between the eyebrows and the tip of the nose.',
         'In children the eyes are even a little below the middle and the forehead is large. That is why “Guarded Child” looks so childlike.'
       ],
-      ref: 'In “Guarded Child” the light comes from above and the left: the fringe casts a shadow on the forehead and the cheekbones glow. The eyes lie exactly on the middle line of the head.',
+      ref: 'In “Guarded Child” the light comes from above and the left: the fringe casts a shadow on the forehead and the cheekbones glow. The eyes lie a little below the middle line of the head, as with every child.',
       task: [
         'Draw an oval (an egg) and run a horizontal line right through its middle.',
         'Put the eyes on the line, then the nose and mouth - following the rules of the lesson.',
@@ -321,7 +321,7 @@ export default {
       title: 'Lines That Apologise',
       text: [
         'Jasmine sat on the grass and opened her sketchbook at a clean page. Its whiteness scared her at once. She drew a line and erased it. She drew another - thinner, shyer, as if afraid of waking the paper. After half an hour there were more eraser crumbs on the page than drawing.',
-        'Then she saw her. Along the path to the ridge walked a woman with a red scarf on her head, and around her three dogs: one as big as a bear, one ginger, and one black-and-white that ran back and forth. The woman was smoking. She stopped, looked at the cloud over the peak and laughed so loudly that the laugh reached all the way down to the camp. Alone. At nothing.',
+        'Then she saw her. Along the path to the ridge walked a woman with a red scarf on her head, and around her three dogs: one as big as a bear, one ginger, and one black-and-white that ran back and forth. The woman stopped, looked up at the cloud over the peak and laughed. The laugh rolled down the slope all the way to the camp. She was alone. She was laughing at nothing at all.',
         'Without thinking, Jasmine drew her silhouette in three quick lines. They were crooked. But they were the only lines on the page that didn’t apologise.'
       ],
       choices: { a: 'Tomorrow is the forest hike. Close the sketchbook.' }
@@ -387,7 +387,7 @@ export default {
         'Vanda was on the porch with a brush in one hand and a cigarette in the other when the storm came. She didn’t take the canvas in - let it rain, let the red mix with the blue; sometimes the sky paints better than she does. She was humming something without words and laughing at the thunder as if at old friends.',
         'Then Chavela - her ginger dog, named after the greatest singer in the world - lifted her muzzle and howled. Not as if for a fox. As if for a person. Mecho, the huge one, barked once - deep and serious. Burya, the black-and-white one, was already racing towards the ravine.',
         '“Oh, devil take it,” Vanda said to Ochre the cat, who was watching her from the window with contempt. “Another silly tourist.”',
-        'She flicked her cigarette butt into a puddle, pulled on her rubber boots, grabbed the lantern, the rope and the little flask of brandy - “for courage, mine, not anyone else’s” - and walked out into the rain.'
+        'She put out her cigarette in a puddle, pulled on her rubber boots, grabbed the lantern and the rope and walked out into the rain.'
       ],
       ifFlag: {
         shouted: 'From below, from the ravine, came a thin girl’s voice: “Help!” Vanda stopped. That was no tourist. That was a child. And something in her that had been asleep for a long time opened its eyes.',
@@ -476,7 +476,7 @@ export default {
       title: 'The Door Is Never Locked',
       text: [
         'A car horn woke her. In front of the house stood the camp jeep, and in front of the jeep - Mrs Todorova, as red as Vanda’s paintings, but in a different way.',
-        '“We’ve been searching all night! The mountain rescue! The police! And you’re - here! With… with…” Todorova looked at Vanda, who stood in the doorway in her nightgown with a cup of coffee and a cigarette, and didn’t finish.',
+        '“We’ve been searching all night! The mountain rescue! The police! And you’re - here! With… with…” Todorova looked at Vanda, who stood in the doorway in her nightgown with a cup of coffee in her hand, and didn’t finish.',
         '“With the wild one,” Vanda finished for her. “Say it, I won’t bite. Not today.”',
         '“Jasmine, in the car. And you are never coming here again. Ever. This is no place for children.”',
         'Vanda slammed the door so hard that the horse painting went crooked on the wall. Jasmine climbed into the jeep with tears in her eyes. But as they drove off, she saw the door open again. Vanda stepped out onto the porch, raised her hand and shouted something the wind carried down in pieces:',
@@ -525,7 +525,7 @@ export default {
     sneak_ok: {
       title: 'The Path at Dawn',
       text: [
-        'Her phone - the secret one, hidden under the mattress - buzzed at 5:12. Jasmine slipped out in her socks, shoes in hand, past Boby’s bed, where he snored like a tractor, past Todorova’s office, where a night lamp was on.',
+        'Her phone - the secret one, hidden under the mattress - buzzed at 5:12. Jasmine slipped out in her socks, shoes in hand, past the boys’ dormitory, where Boby’s snoring rumbled like a tractor, past Todorova’s office, where a night lamp was on.',
         'Outside the air was cold and blue. Mist was rising over the bowl of hills and the town below looked like a watercolour that hadn’t dried yet. Jasmine limped up the path. Her ankle hurt. She didn’t care.',
         'Halfway up she turned and looked down. All of Samodivets was asleep. And for the first time in her life she was doing something only because she wanted to.'
       ],
@@ -629,13 +629,13 @@ export default {
         'The “Probuda” Community Hall smelled of old books and of dust with sunlight dancing in it. Old Petko, the hall secretary, was eighty-two and wore a bow tie even on Mondays.',
         'He took Vanda and Jasmine into the library. Above the shelves hung a big orange painting - all of Samodivets, with houses made of sheet music, a crow, people playing trumpets and words written straight onto the paint. Vanda had given it to the hall long ago, back when she still thought she had come back here for just one summer.',
         '“Vanda,” said old Petko, straightening his bow tie. “At the end of August the hall turns a hundred. I want us to hold an exhibition. Yours. Everything you have painted here. People need to see it.”',
-        'Vanda went pale. Then red. Then she took out a cigarette in the hall, where smoking is not allowed, and old Petko pretended not to see.',
+        'Vanda went pale. Then red. Then she began winding the end of her scarf around her finger, tighter and tighter, and old Petko pretended not to see.',
         '“No,” she said. “People will talk. My sisters will say: there she goes again, the wild one, showing off.”',
         'Jasmine was looking at the orange painting. A collage. Vanda had glued real sheet music onto the canvas, real letters, little pieces of her life. She had been brave. Why was she afraid now?'
       ],
       choices: {
-        a: '(Vanda) “I said no.” And she slams the library door.',
-        b: '(Vanda) She feels Jasmine’s small hand in hers and says, “I’ll think about it.”'
+        a: '(Vanda) Say “No!” and slam the library door.',
+        b: '(Vanda) Feel Jasmine’s small hand in hers and say, “I’ll think about it.”'
       },
       after: {
         a: 'The library door slammed so hard that dust rained from the shelves. Old Petko only straightened his bow tie. “She’ll come round,” he told Jasmine. “Vanda says no first and thinks afterwards.” For a whole week nobody mentioned the exhibition.',
@@ -650,7 +650,7 @@ export default {
         'She wiped her hands on her apron and took a drawing out of a drawer: a girl with long hair and a lute against the sea, drawn with thousands of thin black lines. “Song by the Sea”. “I drew it without ever seeing that sea. Only in black. Look: the light is where I drew nothing.”',
         'Then she took the guitar down from the wall. She played crookedly, with three and a half chords, but in a way Jasmine had never heard - as if the guitar were an old friend arguing with her. And she sang in Spanish, in a low, husky voice:',
         '♪ Me llaman la salvaje,\nla loca del pincel;\npinto caballos rojos\npa’ no llorar por él.',
-        '“They call me the wild one, the crazy one with the brush. I paint red horses so I won’t cry for him,” Vanda translated. “It’s for my son. He’s in Japan. I write them in the style of Chavela Vargas - a great Mexican, she sang as if she were drinking with the devil and winning.”'
+        '“They call me the wild one, the crazy one with the brush. I paint red horses so I won’t cry for him,” Vanda translated. “It’s for my son. He’s in Japan. I write my songs in the style of Chavela Vargas - a great Mexican, she sang as if she were playing cards with the devil and beating him.”'
       ],
       choices: {
         a: 'Sing along with her - even without knowing the words.',
@@ -692,11 +692,11 @@ export default {
       ],
       choices: {
         a: 'Vanda pulls Jasmine up behind her for one slow lap.',
-        b: 'Jasmine tries to paint the merging with only reds and yellows.'
+        b: 'Jasmine tries to paint the merging in only red and yellow.'
       },
       after: {
         a: 'Vanda held out a hand and pulled Jasmine up behind her. One slow lap, at a walk, around the beech. Jasmine rested her cheek against Vanda’s back, the mane tickled her face, and for a moment she too could not tell where she ended.',
-        b: 'Jasmine painted the merging in only reds and yellows, without a single black line. From far away it looked like fire; up close, like a woman and a mare. “Exactly,” said Vanda. “From far away, a feeling. Up close, a story.”'
+        b: 'Jasmine painted the merging in only red and yellow, without a single black line. From far away it looked like fire; up close, like a woman and a mare. “Exactly,” said Vanda. “From far away, a feeling. Up close, a story.”'
       }
     },
     letter: {
@@ -705,23 +705,23 @@ export default {
         'The postman brought the parcel on Wednesday. Vanda opened it on the porch with trembling hands, and for the first time Jasmine saw her not knowing what to say.',
         'Inside was a calligraphy brush with a bamboo handle, a black ink stick and a small grinding stone. And a letter, on beautiful paper. Vanda read it silently. Then again. Then she folded it very carefully, as if it were made of glass.',
         '“He won’t come this summer,” she said. “Work. He writes that he loves me. He writes that in Kyoto there’s an old master who paints with one single line. He writes…” her voice cracked, “…that he has missed me.”',
-        'She poured herself a glass of brandy - not a big one - lit a cigarette and gazed at a painting propped against the wall: a portrait of a little boy with a fringe, and around him two yellow hands, enormous, as if guarding him from the whole world. “Guarded Child”.',
-        '“That’s him, when he was little. The hands are mine.” Vanda blew the smoke aside, away from Jasmine. “However wide you open them, a mother’s hands always stay around the child. Even when the child is in Japan.”',
+        'She gazed for a long time at a painting propped against the wall: a portrait of a little boy with a fringe, and around him two yellow hands, enormous, as if guarding him from the whole world. “Guarded Child”.',
+        '“That’s him, when he was little. The hands are mine.” Vanda ran a finger along the edge of the frame. “However wide you open them, a mother’s hands always stay around the child. Even when the child is in Japan.”',
         'She was silent for a long time. Jasmine didn’t know whether to stay or go.'
       ],
       choices: {
         a: '(Vanda) Wipe her eyes and say, “Come. I’ll teach you to paint with my son’s brush.”',
-        b: '(Vanda) “Go home today, sparrow. I want to be alone.”'
+        b: '(Vanda) Say, “Go home today, sparrow. I want to be alone.”'
       }
     },
     alone: {
       title: 'The Drawing on the Doorstep',
       text: [
-        'The girl left without a word. Vanda sat on the porch until the sun set, until the brandy ran out, until the dogs gave up nudging her with their noses. She sang the song for her son twice, then once more, quieter.',
+        'The girl left without a word. Vanda sat on the porch until the sun set, until the tea in her cup went cold, until the dogs gave up nudging her with their noses. She sang the song for her son twice, then once more, quieter.',
         'Opposite her, on the wall, hung “Blue Violin”: a woman with closed eyes playing, her hair spilling like water. Vanda had painted it in her blackest winter, straight onto newspaper cuttings. On one of them you could still read the word DEPRESSION. Back then she had thought music would save her. Tonight she thought so again.',
-        'When it got dark, she saw a sheet of paper on the doorstep, held down by a stone. A pencil drawing. Herself - Vanda - on the porch, with a cigarette and a guitar, her mouth open in a loud laugh. The lines were still shy. But the light was exact - falling on her face from the sunset, and the shadow lying behind her like a dog.',
+        'When it got dark, she saw a sheet of paper on the doorstep, held down by a stone. A pencil drawing. Herself - Vanda - on the porch, a guitar in her hands, her mouth open in a laugh. The lines were still shy. But the light was exact - falling on her face from the sunset, and the shadow lying behind her like a dog.',
         'Underneath, in a child’s handwriting: “You’re not alone. J.”',
-        'Vanda burst into tears. Then she laughed so loudly that Mecho barked. Then she did both at once - the hardest thing in the world, which only people with big hearts can do.',
+        'Vanda burst into tears. Then she laughed until Mecho barked. Then she did both at once - the hardest thing in the world, which only people with big hearts can do.',
         'The next day, when Jasmine came, the Japanese brush was waiting for her on the table.'
       ],
       choices: { a: 'The brush lesson.' }
@@ -745,7 +745,7 @@ export default {
       text: [
         'Strangely enough, Mrs Todorova said yes. Maybe because Vanda came down to the camp in person - hair combed, wearing a skirt, carrying a tray of banitsa. Maybe because Boby announced he wanted to come too (he wasn’t allowed). Or maybe because there was something new in Jasmine’s eyes that grown-ups find hard to say no to.',
         'They set off on Saturday at daybreak - with a backpack, a thermos of thyme tea, two apples, Chavela and Mecho. Burya stayed behind to guard the cats.',
-        'Vanda unfolded the old map on the table. “There are two ways to the monastery. Over Eagle Rocks is shorter, but steep, and the rocks like to crumble. Through the forest and the meadow is longer but gentle - and it passes old Stoyan’s pasture.”'
+        'Vanda unfolded the old map on a tree stump. “There are two ways to the monastery. Over Eagle Rocks is shorter, but steep, and the rocks like to crumble. Through the forest and the meadow is longer but gentle - and it passes old Stoyan’s pasture.”'
       ],
       choices: {
         a: 'Over Eagle Rocks - faster and higher.',
@@ -828,7 +828,8 @@ export default {
         'Mother Magdalina leaned over her shoulder and looked for a long time. Then she said something Jasmine remembered all her life:',
         '“Icon painters who paint too correctly paint wood. You have drawn a prayer. The nose is crooked because you were looking at the eyes, weren’t you? So you were looking where you should.”',
         'She gave her a small paper icon of St George.',
-        '“My dragon is fear,” Jasmine whispered. “The fear that I’ll get it wrong.” “I know, dear,” said the nun. “That’s why your spear is a pencil.”'
+        '“My dragon is fear,” Jasmine whispered. “The fear that I’ll get it wrong.”',
+        '“I know, dear,” said the nun. “That’s why your spear is a pencil.”'
       ],
       choices: { a: 'Show the drawing to Vanda.' }
     },
@@ -893,7 +894,7 @@ export default {
       ],
       ifFlag: {
         jp_horse: 'A dark horse drawn with one long, unbroken, brave line, and above its back - a white spot that trembled. The horse didn’t look sad. It looked like someone who is waiting and knows the wait will be worth it.',
-        jp_portrait: 'Vanda on the porch, lit by the sunset: half her face gold, half blue shadow, her mouth open in a laugh, the cigarette forgotten between her fingers. Vanda looked at it for a long time and said only, “Well, I’m prettier than I thought.”',
+        jp_portrait: 'Vanda on the porch, lit by the sunset: half her face gold, half blue shadow, her mouth open in a laugh, the brush forgotten between her fingers. Vanda looked at it for a long time and said only, “Well, I’m prettier than I thought.”',
         jp_town: 'Samodivets seen from above: a bowl of hills, paths like threads, roofs like seeds, and in the middle - the clock that runs slow. The eye came in at the top left along the path, went down to the square and spun around it like in a tango.'
       },
       outro: 'Vanda signed it together with her - her hand over Jasmine’s: “J.” Confidently. Like a final line.',
@@ -903,7 +904,7 @@ export default {
       title: 'Mistakes Are Doors',
       text: [
         'For three days Jasmine painted, and for three days something wouldn’t work. The colours turned muddy. The proportions ran away. On the second evening she cried over the canvas and said she wouldn’t show anything.',
-        'Vanda sat down next to her, lit a cigarette, put it out, poured herself a brandy and didn’t drink it. “Listen. Do you know how many paintings I’ve thrown away? Two hundred. Do you know how many I regret? Not one. Because every mistake is a door. You’ve already gone through five. You have one more to go.”',
+        'Vanda sat down next to her and said nothing until the tears stopped. “Listen. Do you know how many paintings I’ve thrown away? Two hundred. Do you know how many I regret? Not one. Because every mistake is a door. You’ve already gone through five. You have one more to go.”',
         'She took the brush and with a single sweep of white paint covered the worst spot. “There. Now there’s air there. Keep going.”'
       ],
       ifFlag: {
@@ -952,14 +953,14 @@ export default {
       title: 'Mecho and St George',
       text: [
         'Mecho lay under the porch, huge and happy, his head resting on the burlap-wrapped canvas as on a pillow. The painting was intact. The burlap - greasy. Vanda remembered: she had wrapped the painting in the same burlap she had used the day before to bring home a sausage from the market.',
-        '“Mecho!” said Vanda. “You… you…” And she burst out laughing. She laughed so loudly and so long that she sat down in the grass, and Mecho came and licked her - proudly, like a hero.',
+        '“Mecho!” said Vanda. “You… you…” And she burst out laughing. She laughed so long that she sat down in the grass, and Mecho came and licked her - proudly, like a hero.',
         '“He didn’t want to steal it,” said Jasmine. “He wanted to guard it. Like St George.”'
       ],
       ifFlag: {
         confronted: 'But Vanda’s laughter faded when she remembered the square. The faces. Her own voice. Mateo, pale. She sat in silence for a long time. Then she got up, combed her hair, put on a clean shirt and went down into town. She found Mateo packing up the speakers. “I was wrong,” she said. Just that. For Vanda it was harder than the whole climb over Eagle Rocks. “I know,” said Mateo, and the lines around his eyes smiled. “Now you owe me a dance.”'
       },
       ifNotFlag: {
-        confronted: 'In the evening Mateo came up to the ridge - once again, with flowers. This time, instead of grabbing the broom, Vanda poured him a little glass of rakia and told him about Mecho. Mateo laughed until he choked. “Come to the milonga tomorrow,” he said. “Just one dance. After that you can chase me with the broom again.”'
+        confronted: 'Late in the afternoon Mateo came up to the ridge - once again, with flowers. This time, instead of grabbing the broom, Vanda poured him a glass of cold thyme tea and told him about Mecho. Mateo laughed until he choked. “Come to the milonga tonight,” he said. “Just one dance. After that you can chase me with the broom again.”'
       },
       choices: { a: 'The milonga.' }
     },
@@ -977,7 +978,7 @@ export default {
         b: '(Vanda) After one dance, sit down with Jasmine and both draw the dancers in quick thirty-second lines.'
       },
       after: {
-        a: 'Vanda danced until the last song. When the music stopped, Mateo handed her a red rose and she, who knows why, took it and tucked it behind her ear. All week until the exhibition the rose stood in a jar on the windowsill.',
+        a: 'Vanda danced until the last song. When the music stopped, Mateo handed her a red rose and she, who knows why, took it and tucked it behind her ear. The rose spent the night in a jar on the windowsill while Vanda painted until dawn.',
         b: 'After one dance Vanda sat down beside Jasmine and the two of them drew the dancers in thirty seconds each: only movement, no faces. By midnight the sketchbook was full of turning couples.'
       }
     },
@@ -993,7 +994,7 @@ export default {
       ifFlag: {
         sisters_msg: 'And then the door opened and two women came in - one tall and stern, the other small, with Vanda’s eyes. The sisters. They had seen the photos from grandmother’s sketchbook and caught the bus that same night. The middle one, the one who always gave orders, stood in front of “Night Bathing” and said in a trembling voice, “That’s us. You always sang.” And the three of them hugged in the middle of the hall, and old Petko had to wipe his glasses.'
       },
-      outro: 'At nine o’clock, when it was already morning in Japan, Vanda’s phone rang with a video call. She carried the screen around the hall, painting by painting, and on the other side of the world her son watched and kept saying “Mum… Mum…” and nothing else - and that was enough.',
+      outro: 'At nine o’clock, when it was past three in the morning in Japan, Vanda’s phone rang with a video call. Her son had stayed up on purpose. She carried the screen around the hall, painting by painting, and on the other side of the world her son watched and kept saying “Mum… Mum…” and nothing else - and that was enough.',
       choices: { a: 'Mateo approaches with a very serious face.' }
     },
     offer: {
@@ -1015,10 +1016,10 @@ export default {
     end_tokyo: {
       title: 'A Ticket to Tokyo',
       text: [
-        'Vanda sold the painting. Mateo cried when he took it down from the wall, and then Vanda knew she had done the right thing.',
+        'Vanda sold the painting. Mateo’s eyes filled with tears when he took it down from the wall, and then Vanda knew she had done the right thing.',
         'Camp ended. At the bus station Vanda hugged Jasmine so hard that the sketchbook crackled. “Write to me,” she said. “And draw every day. One line, one breath. If you don’t draw, I’ll know. I’m the wild one, remember?”',
         'In October an envelope with Japanese stamps arrived in the big city. Inside - a photo: Vanda and a tall man with her eyes under a red gate, in a cloud of maple leaves. And a small ink drawing made with one single line: a girl with a sketchbook.',
-        'On the back it said: “My son says your line is better than mine. Don’t get a big head. I drew you from memory - which means I carry you inside me. Next summer the door is not locked. V.”',
+        'On the back it said: “My son says your line is better than mine. Don’t get a big head. I drew you from memory - which means I carry you inside me. I’ll be waiting for you next summer. V.”',
         'Jasmine pinned the drawing above her desk. Then she opened her sketchbook at a clean page - and the whiteness no longer scared her.'
       ]
     },
@@ -1026,7 +1027,7 @@ export default {
       title: 'Tango on the Ridge',
       text: [
         '“St George” stayed above the stove in the wooden house, where it belonged. And Mateo - Mateo stayed in Samodivets.',
-        'Every Friday he climbed up to the ridge with a bandoneon under his arm, and Vanda waited for him on the porch with rakia and a cigarette, which she put out as soon as he arrived. They danced on the boards while the three dogs watched like a jury and the cats with contempt, as befits cats.',
+        'Every Friday he climbed up to the ridge with a bandoneon under his arm, and Vanda waited for him on the porch with a jug of lemonade and her guitar. They danced on the boards while the three dogs watched like a jury and the cats with contempt, as befits cats.',
         'On the last evening of camp Jasmine drew them: two figures on the porch, red on blue, and behind them the bowl of hills with its first little lights. She drew them without a single apologising line.',
         'Vanda hung the drawing next to St George. “Two saints,” she said. “One slays the dragon, the other invites it to dance.”',
         'All winter in the city Jasmine received letters in Bulgarian, Spanish and a little Portuguese, with coffee stains and drawings in the margins. The last one said: “My son is coming for Christmas. Mateo will make asado, I’ll make sarmi. It will be war. Come in the summer. The door is not locked. V.”'
@@ -1041,7 +1042,7 @@ export default {
         '“You found me in the ravine,” said Jasmine.',
         '“No, sparrow,” said Vanda, and kissed her on the forehead. “You found me.”',
         'Years later, at a big exhibition in the capital, two paintings hung side by side. One - a red saint on a red horse against blue, signed Vanda Wild. The other - a girl with a sketchbook under her arm on a path that leads upwards, signed with one confident “J.” The label below read: “Teacher and student. Red on Blue.”',
-        'And at the opening, in the front row, the one laughing loudest of all was a woman with wild hair and a red scarf.'
+        'And at the opening, in the front row, the one whose laugh rang out over everyone’s was a woman with wild hair and a red scarf.'
       ]
     }
   }

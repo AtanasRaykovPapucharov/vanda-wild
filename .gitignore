@@ -5,3 +5,6 @@ node_modules
 /.quasar
 npm-debug.log*
 *.local
+
+# local settings (see .env.example)
+.env

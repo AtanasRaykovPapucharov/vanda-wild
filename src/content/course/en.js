@@ -19,7 +19,7 @@ export default {
       points: [
         'H means hard: a light, thin line that keeps its point for a long time. B means soft: a dark, rich line that smudges easily. HB and F sit in the middle.',
         'You don’t need twenty pencils. Three are enough: 4H for light guidelines, HB for the main drawing and 4B for the darkest areas.',
-        'Graphite erases easily and hardly smears. Charcoal and carbon give a rich black, but they smudge and are hard to erase.',
+        'Graphite erases easily, but the soft grades smudge too. Charcoal and carbon give a richer black, smudge even more and are hard to erase.',
         'A sharp point gives a thin line. A sharpener is quickest; a craft knife and sandpaper expose more graphite for broad strokes.'
       ],
       steps: [
@@ -27,7 +27,7 @@ export default {
         'Arrange the squares from lightest to darkest and write the grade under each.',
         'Mark the ends of the three pencils you will use most with coloured tape, so you don’t have to hunt for the label.'
       ],
-      tip: 'A soft pencil is like my voice after two rakias: deep, dark and it gets everywhere. Save it for the end.',
+      tip: 'A soft pencil is like my voice when I sing fado: deep, dark, and it leaves a mark on everything. Save it for the end.',
       quiz: [{ q: 'Which pencil gives the darkest, softest line?', options: ['4H', 'HB', '4B'] }]
     },
     paper: {
@@ -146,7 +146,7 @@ export default {
         'Draw the cup, first marking those ratios with short ticks.',
         'Measure the angle of a roof across the street and carry it over.'
       ],
-      tip: 'Your arm must be fully straight. Bend it and the proportions run away, like my eyes did for grandmother.',
+      tip: 'Your arm must be fully straight. Bend it and the proportions run away, like my eyes did when grandmother drew me.',
       quiz: [{ q: 'Why keep your arm fully straight when measuring with a pencil?', options: ['So it doesn’t get tired', 'So the distance to your eye is always the same', 'It looks nicer'] }]
     },
     persp1: {
@@ -325,7 +325,7 @@ export default {
       points: [
         'An adult is about seven and a half heads tall. The legs make up almost half the height.',
         'Arms hanging down reach the middle of the thigh, and the elbows are around the waist.',
-        'A child is about four to five heads tall: the head is large compared with the body.',
+        'A small child is about four to five heads tall: the head is large compared with the body. The body catches up over the years.',
         'Start with the line of action and simple shapes for the head, ribcage and pelvis, then add arms and legs.'
       ],
       steps: [
@@ -411,7 +411,7 @@ export default {
         'Choose a main subject and give it a place on the thirds.',
         'Use atmospheric perspective: dark and crisp in front, light and soft behind.',
         'Add a small story: footprints in the snow, an abandoned bicycle, a lit window.',
-        'In a seascape, place the horizon low or high, let the water reflect the sky, and give the sky its space.'
+        'In a seascape, place the horizon low or high, but not in the middle. The water repeats the colour of the sky, only a little darker.'
       ],
       steps: [
         'Make three thumbnails of the same place, each with a different story.',

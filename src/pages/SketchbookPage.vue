@@ -648,7 +648,7 @@ function del (s) {
 <style scoped lang="scss">
 .grades { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 .grade {
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 3px 9px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 .74rem var(--sans);
   .lead { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
   &:hover { border-color: var(--accent-text); }
@@ -715,7 +715,10 @@ function del (s) {
   .easel { padding: 6px; }
 }
 @media (max-width: 599px) {
-  .tool-row .q-btn { padding: 4px; }
+  .tool-row { flex-wrap: wrap; overflow: visible; justify-content: center; gap: 4px; }
+  .tool-row .q-btn { width: 42px; height: 42px; padding: 0; }
+  .tool-row > .q-separator, .tool-row > .q-space { display: none; }
+  .strip { position: static; }
 }
 .ref-toggle { max-width: 100%; flex-wrap: wrap; :deep(.q-btn) { white-space: nowrap; } }
 </style>

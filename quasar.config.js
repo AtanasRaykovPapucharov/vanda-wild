@@ -1,6 +1,10 @@
-// Quasar App Config — https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
+// Quasar App Config - https://v2.quasar.dev/quasar-cli-vite/quasar-config-file
 import { defineConfig } from '#q-app/wrappers'
 import { fileURLToPath } from 'node:url'
+
+// settings from the system environment (Vercel → Environment Variables); a local `.env` file is read by Quasar itself
+const ENV_KEYS = ['ORDER_EMAIL', 'SHOP_URL', 'POSTCARD_PRICE', 'DEDICATION_FROM', 'SHOW_DEDICATION']
+const systemEnv = Object.fromEntries(ENV_KEYS.filter(k => process.env[k] !== undefined && process.env[k] !== '').map(k => [k, process.env[k]]))
 
 export default defineConfig((ctx) => {
   return {
@@ -11,6 +15,7 @@ export default defineConfig((ctx) => {
     extras: ['material-icons', 'material-icons-outlined'],
 
     build: {
+      env: systemEnv,
       target: {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
         node: 'node20'

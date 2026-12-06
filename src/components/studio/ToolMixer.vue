@@ -138,7 +138,7 @@ onMounted(() => { nextTick(drawPick); run() })
 .lbl { font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 6px; }
 .picker canvas { display: block; max-width: 100%; border-radius: 10px; cursor: crosshair; }
 .tube-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.tube { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 6px; border-radius: 999px; cursor: pointer;
+.tube { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 12px 5px 6px; border-radius: 999px; cursor: pointer;
   border: 1px solid var(--line); background: transparent; color: var(--text-soft); font: 500 .82rem var(--sans); border-style: dashed;
   &.on { opacity: 1; color: var(--text); border-color: var(--accent-text); background: hsla(var(--ah), 70%, 55%, .1); } }
 .blob { display: inline-block; width: 18px; height: 18px; border-radius: 50% 40% 55% 45%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); flex: none; }

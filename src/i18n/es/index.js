@@ -19,7 +19,12 @@ export default {
     course: 'Curso',
     dedication: 'Dedicatoria',
     home: 'Portada',
-    studio: 'Taller'
+    studio: 'Taller',
+    more: 'Más',
+    hint_map: 'Samodívets y los lugares de la historia',
+    hint_course: '24 lecciones, del lápiz a un cuadro entero',
+    hint_gallery: 'Los cuadros de Vanda y postales firmadas',
+    hint_progress: 'Habilidades, finales y el árbol de decisiones'
   },
   title: {
     newGame: 'Empezar el juego',
@@ -690,8 +695,8 @@ export default {
       knees: 'rodillas',
       calf: 'pantorrilla',
       feet: 'pies',
-      faceHint: 'Los ojos están a mitad de la cabeza, no más arriba. Entre los ojos cabe otro ojo, y las orejas van entre las cejas y la nariz.',
-      figureHint: 'Un adulto mide unas siete u ocho cabezas, un niño unas cinco o seis. La mitad del cuerpo está en las caderas.'
+      faceHint: 'Los ojos están a mitad de la cabeza, no más arriba. Entre los ojos cabe otro ojo, y las orejas van entre las cejas y la punta de la nariz.',
+      figureHint: 'Un adulto mide unas siete cabezas y media, un niño pequeño unas cuatro o cinco. La mitad del cuerpo está en las caderas.'
     },
     portfolio: {
       empty: 'Todavía no hay dibujos. Fotografía un dibujo en papel o dibuja algo en el cuaderno y aparecerá aquí.',

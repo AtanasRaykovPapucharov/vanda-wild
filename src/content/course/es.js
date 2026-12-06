@@ -19,7 +19,7 @@ export default {
       points: [
         'H significa duro: una línea clara y fina que conserva la punta mucho tiempo. B significa blando: una línea oscura y densa que se emborrona con facilidad. HB y F están en medio.',
         'No necesitas veinte lápices. Con tres basta: 4H para las líneas guía suaves, HB para el dibujo principal y 4B para las zonas más oscuras.',
-        'El grafito se borra con facilidad y apenas mancha. El carbón y el carbono dan un negro intenso, pero manchan y cuestan de borrar.',
+        'El grafito se borra con facilidad, pero el blando también mancha. El carbón y el carbono dan un negro más intenso, manchan todavía más y cuestan de borrar.',
         'Una punta afilada da una línea fina. El sacapuntas es lo más rápido; con un cúter y papel de lija descubres más grafito para trazos anchos.'
       ],
       steps: [
@@ -27,7 +27,7 @@ export default {
         'Ordena los cuadraditos del más claro al más oscuro y escribe la dureza debajo.',
         'Marca con cinta de color el extremo de los tres lápices que más usarás, para no tener que buscar la etiqueta.'
       ],
-      tip: 'Un lápiz blando es como mi voz después de dos rakías: grave, oscura y lo mancha todo. Guárdalo para el final.',
+      tip: 'Un lápiz blando es como mi voz cuando canto fado: grave, oscura, y deja huella en todo. Guárdalo para el final.',
       quiz: [{ q: '¿Qué lápiz da la línea más oscura y blanda?', options: ['4H', 'HB', '4B'] }]
     },
     paper: {
@@ -325,7 +325,7 @@ export default {
       points: [
         'Un adulto mide unas siete cabezas y media. Las piernas son casi la mitad de la altura.',
         'Los brazos, caídos, llegan a la mitad del muslo, y los codos quedan a la altura de la cintura.',
-        'Un niño mide unas cuatro o cinco cabezas: la cabeza es grande en relación con el cuerpo.',
+        'Un niño pequeño mide unas cuatro o cinco cabezas: la cabeza es grande en relación con el cuerpo. Con los años el cuerpo la alcanza.',
         'Empieza por la línea de acción y formas sencillas para la cabeza, el tórax y la pelvis; después añade brazos y piernas.'
       ],
       steps: [
@@ -411,7 +411,7 @@ export default {
         'Elige un motivo principal y dale su sitio en los tercios.',
         'Usa la perspectiva atmosférica: oscuro y nítido delante, claro y suave detrás.',
         'Añade una pequeña historia: huellas en la nieve, una bicicleta olvidada, una ventana encendida.',
-        'En una marina, pon el horizonte bajo o alto, deja que el agua refleje el cielo y dale al cielo su espacio.'
+        'En una marina, pon el horizonte bajo o alto, pero no en el medio. El agua repite el color del cielo, solo un poco más oscuro.'
       ],
       steps: [
         'Haz tres miniaturas del mismo lugar, cada una con una historia distinta.',

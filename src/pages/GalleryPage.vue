@@ -194,4 +194,7 @@ const setView = (v) => router.replace({ query: v === 'cards' ? { view: 'cards' }
 .statement { color: var(--text); max-width: 760px; margin-left: auto; margin-right: auto; transform: rotate(-.5deg); }
 .st-h { font-size: 1.6rem; color: var(--accent-text); }
 .st-text { font-size: 1.6rem; line-height: 1.3; margin: 8px 0 0; }
+
+/* a finger-sized postcard button */
+.pc-btn { min-height: 38px; padding-left: 14px; padding-right: 14px; }
 </style>

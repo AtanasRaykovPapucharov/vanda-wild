@@ -19,7 +19,12 @@ export default {
     course: 'Course',
     dedication: 'Dedication',
     home: 'Cover',
-    studio: 'Studio'
+    studio: 'Studio',
+    more: 'More',
+    hint_map: 'Samodivets and the places in the story',
+    hint_course: '24 lessons, from the pencil to a whole picture',
+    hint_gallery: 'Vanda’s paintings and signed postcards',
+    hint_progress: 'Skills, endings and the tree of choices'
   },
   title: {
     newGame: 'Start the game',
@@ -690,8 +695,8 @@ export default {
       knees: 'knees',
       calf: 'calf',
       feet: 'feet',
-      faceHint: 'The eyes are halfway down the head, not higher. One more eye fits between the eyes, and the ears sit between the brows and the nose.',
-      figureHint: 'An adult is about seven to eight heads tall, a child about five to six. The middle of the body is at the hips.'
+      faceHint: 'The eyes are halfway down the head, not higher. One more eye fits between the eyes, and the ears sit between the brows and the tip of the nose.',
+      figureHint: 'An adult is about seven and a half heads tall, a small child about four to five. The middle of the body is at the hips.'
     },
     portfolio: {
       empty: 'No drawings yet. Photograph a drawing on paper or draw something in the sketchbook and it will appear here.',
