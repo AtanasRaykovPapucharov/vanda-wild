@@ -21,7 +21,8 @@ export default defineBoot(({ app, store }) => {
   const qLangs = {
     bg: () => import('quasar/lang/bg'),
     en: () => import('quasar/lang/en-US'),
-    es: () => import('quasar/lang/es')
+    es: () => import('quasar/lang/es'),
+    ja: () => import('quasar/lang/ja')
   }
   const syncQuasar = (code) => qLangs[code]?.().then(l => Quasar.lang.set(l.default)).catch(() => {})
   syncQuasar(meta.locale)

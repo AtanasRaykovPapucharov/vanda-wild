@@ -1,5 +1,5 @@
 // Interface texts: no duplicate keys (a second key silently replaces the first),
-// every literal $t('key') used in the code exists in bg / en / es, and the three languages have the same keys.
+// every literal $t('key') used in the code exists in bg / en / es / ja, and the four languages have the same keys.
 import { readFileSync, readdirSync, statSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath, pathToFileURL } from 'url'
@@ -32,25 +32,25 @@ for (const f of files.filter(f => f.endsWith('.js') && (f.includes('/i18n/') || 
 
 // 2. literal keys used in the code
 const L = {}
-for (const l of ['bg', 'en', 'es']) L[l] = (await import(pathToFileURL(join(root, 'i18n', l, 'index.js')).href)).default
+for (const l of ['bg', 'en', 'es', 'ja']) L[l] = (await import(pathToFileURL(join(root, 'i18n', l, 'index.js')).href)).default
 const get = (o, k) => k.split('.').reduce((a, x) => a?.[x], o)
 for (const f of files.filter(f => !f.includes('/i18n/'))) {
   const s = readFileSync(f, 'utf8')
   for (const m of s.matchAll(/(?:\$t|\bt|\$te|\bte)\(\s*'([a-zA-Z0-9_.]+)'/g)) {
     const k = m[1]
     if (k.endsWith('.') || k.endsWith('_')) continue // a prefix, the rest is added in code
-    for (const l of ['bg', 'en', 'es']) if (get(L[l], k) === undefined) problems.push(`${f.replace(root, 'src')}: missing "${k}" in ${l}`)
+    for (const l of ['bg', 'en', 'es', 'ja']) if (get(L[l], k) === undefined) problems.push(`${f.replace(root, 'src')}: missing "${k}" in ${l}`)
   }
 }
 
 // 3. the same keys in every language
 const flat = (o, p = '') => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? flat(v, p + k + '.') : [p + k])
 const B = new Set(flat(L.bg))
-for (const l of ['en', 'es']) {
+for (const l of ['en', 'es', 'ja']) {
   const S = new Set(flat(L[l]))
   for (const k of B) if (!S.has(k)) problems.push(`${l}: missing "${k}"`)
   for (const k of S) if (!B.has(k)) problems.push(`${l}: extra "${k}" (not in bg)`)
 }
 
 if (problems.length) { console.error(problems.join('\n')); console.error(`\n✗ ${problems.length} problem(s) in the interface texts`); process.exit(1) }
-console.log('✓ Interface texts OK: no duplicate keys, every key exists in bg / en / es')
+console.log('✓ Interface texts OK: no duplicate keys, every key exists in bg / en / es / ja')

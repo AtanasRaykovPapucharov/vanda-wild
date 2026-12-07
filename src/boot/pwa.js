@@ -6,7 +6,8 @@ import { Notify } from 'quasar'
 const TEXT = {
   bg: { offline: 'Няма интернет. Книгата работи и без него.', update: 'Има нова версия на книгата.', reload: 'Обнови', ready: 'Книгата вече работи и без интернет.' },
   en: { offline: 'No internet. The book works without it.', update: 'A new version of the book is ready.', reload: 'Refresh', ready: 'The book now works without internet.' },
-  es: { offline: 'Sin internet. El libro funciona sin él.', update: 'Hay una nueva versión del libro.', reload: 'Actualizar', ready: 'El libro ya funciona sin internet.' }
+  es: { offline: 'Sin internet. El libro funciona sin él.', update: 'Hay una nueva versión del libro.', reload: 'Actualizar', ready: 'El libro ya funciona sin internet.' },
+  ja: { offline: 'インターネットにつながっていません。この本はそのままで読めます。', update: '本の新しいバージョンがあります。', reload: '更新', ready: 'この本はインターネットなしでも読めるようになりました。' }
 }
 function tr () {
   try {

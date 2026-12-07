@@ -8,7 +8,7 @@ const KEY = 'vanda-wild:meta:v1'
 function detectLocale () {
   try {
     const l = (navigator.language || 'bg').slice(0, 2).toLowerCase()
-    return ['bg', 'en', 'es'].includes(l) ? l : 'bg'
+    return ['bg', 'en', 'es', 'ja'].includes(l) ? l : 'bg'
   } catch (e) { return 'bg' }
 }
 

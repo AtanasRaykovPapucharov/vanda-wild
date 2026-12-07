@@ -439,3 +439,31 @@ body.body--dark { --drawer-top: var(--col-top-d, hsl(var(--ah), 60%, 30%)); --dr
   color: #fff6ea;
   --accent-text: #ffd27a; --sec-text: #fbe6d4; --muted-text: #f1d6c2; --text: #fff6ea; --text-soft: #f6dcc8;
 }
+
+/* ── Japanese ───────────────────────────────────────────────────────────────
+   The Latin display fonts have no Japanese glyphs: the browser takes them from the
+   system's Mincho / Gothic fonts listed here (present on every phone and computer),
+   so the book needs no extra font download and still works offline. */
+html:lang(ja) {
+  --serif-display: 'Cormorant Garamond', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+  --serif-body: 'Alegreya', 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+  --sans: 'Montserrat', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'YuGothic', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif;
+  --hand: 'Caveat', 'Hiragino Maru Gothic ProN', 'Yu Gothic', 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+  --script: 'Marck Script', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+
+  /* Japanese has no italics: a slanted Mincho only looks broken */
+  body * { font-style: normal !important; }
+  /* spaced-out capitals are a Latin habit */
+  body * { text-transform: none !important; }
+
+  body .prose {
+    line-height: 1.95;
+    letter-spacing: .02em;
+    p { hyphens: manual; text-align: justify; text-justify: inter-character; }
+    /* no drop cap: one big kanji or kana reads as a misprint */
+    p.first::first-letter { float: none; font-size: inherit; line-height: inherit; padding: 0; color: inherit; font-weight: inherit; font-family: inherit; }
+  }
+}

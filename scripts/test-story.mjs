@@ -16,7 +16,7 @@ setActivePinia(createPinia())
 const { useGameStore } = await import('../src/stores/game.js')
 const S = await import('../src/content/structure.js')
 const { NODES, START_NODE, LESSONS, PAINTINGS, LOCATIONS } = S
-const langs = { bg: (await import('../src/content/bg.js')).default, en: (await import('../src/content/en.js')).default, es: (await import('../src/content/es.js')).default }
+const langs = { bg: (await import('../src/content/bg.js')).default, en: (await import('../src/content/en.js')).default, es: (await import('../src/content/es.js')).default, ja: (await import('../src/content/ja.js')).default }
 
 const game = useGameStore()
 let problems = 0
@@ -149,9 +149,9 @@ while (grew) {
 const stuck = [...graph.keys()].filter(k => !canEnd.has(k))
 if (stuck.length) fail(`${stuck.length} situation(s) can never reach an ending, e.g. ${stuck[0].split('|')[0]}`)
 
-// the three languages tell the same story: same paragraphs, songs, optional texts and choices
+// the four languages tell the same story: same paragraphs, songs, optional texts and choices
 for (const id of Object.keys(NODES)) {
-  const [bg, en, es] = ['bg', 'en', 'es'].map(l => langs[l].nodes[id] || {})
+  const [bg, en, es, ja] = ['bg', 'en', 'es', 'ja'].map(l => langs[l].nodes[id] || {})
   const shape = (t) => JSON.stringify({
     p: (t.text || []).map(x => x.startsWith('♪') ? 'song' : x.startsWith('✎') ? 'note' : 'p'),
     i: Object.keys(t.ifFlag || {}).sort(), n: Object.keys(t.ifNotFlag || {}).sort(),
@@ -159,6 +159,7 @@ for (const id of Object.keys(NODES)) {
   })
   if (shape(en) !== shape(bg)) fail(`page "${id}": English text has a different shape than Bulgarian`)
   if (shape(es) !== shape(bg)) fail(`page "${id}": Spanish text has a different shape than Bulgarian`)
+  if (shape(ja) !== shape(bg)) fail(`page "${id}": Japanese text has a different shape than Bulgarian`)
 }
 
 // one step back always returns exactly to where you were, bridge text included

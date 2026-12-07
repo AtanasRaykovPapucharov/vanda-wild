@@ -5,7 +5,7 @@ import { register } from 'node:module'
 register('./loader-hooks.mjs', import.meta.url)
 
 const S = await import('../src/content/structure.js')
-const langs = { bg: (await import('../src/content/bg.js')).default, en: (await import('../src/content/en.js')).default, es: (await import('../src/content/es.js')).default }
+const langs = { bg: (await import('../src/content/bg.js')).default, en: (await import('../src/content/en.js')).default, es: (await import('../src/content/es.js')).default, ja: (await import('../src/content/ja.js')).default }
 const { NODES, START_NODE, LESSONS, PAINTINGS, LOCATIONS, ITEMS } = S
 let errors = 0
 const err = (m) => { errors++; console.error('✗', m) }
@@ -55,7 +55,7 @@ for (const [lang, c] of Object.entries(langs)) {
 
 // 2b) drawing course
 const C = await import('../src/content/courseStructure.js')
-for (const lang of ['bg', 'en', 'es']) {
+for (const lang of ['bg', 'en', 'es', 'ja']) {
   const ct = (await import(`../src/content/course/${lang}.js`)).default
   for (const m of C.COURSE_MODULES) if (!ct.modules[m.id]?.title) err(`[${lang}] course module ${m.id}`)
   for (const l of C.COURSE_LESSONS) {
@@ -68,7 +68,7 @@ for (const lang of ['bg', 'en', 'es']) {
   }
 }
 // 2c) no long dashes anywhere in the book's texts
-const textFiles = ['src/content/bg.js', 'src/content/en.js', 'src/content/es.js', 'src/content/course/bg.js', 'src/content/course/en.js', 'src/content/course/es.js', 'src/i18n/bg/index.js', 'src/i18n/en/index.js', 'src/i18n/es/index.js']
+const textFiles = ['bg', 'en', 'es', 'ja'].flatMap(l => [`src/content/${l}.js`, `src/content/course/${l}.js`, `src/i18n/${l}/index.js`])
 for (const f of textFiles) if (/[—–]/.test(readFileSync(new URL('../' + f, import.meta.url), 'utf8'))) err(`long dash found in ${f}`)
 
 // 3) exhaustive walk (all choices, both dice outcomes, all hub orders) - bond range per ending
@@ -147,5 +147,5 @@ console.log(`Course lessons: ${C.COURSE_LESSONS.length} in ${C.COURSE_MODULES.le
 console.log(`Nodes: ${Object.keys(NODES).length}, lessons: ${LESSONS.length}, paintings: ${PAINTINGS.length}, locations: ${LOCATIONS.length}`)
 console.log(`Distinct story states explored: ${memo.size}`)
 console.log('Endings (bond without lesson bonuses):', endings)
-console.log(errors ? `\n${errors} problem(s) found` : '\n✓ Story graph OK in bg / en / es')
+console.log(errors ? `\n${errors} problem(s) found` : '\n✓ Story graph OK in bg / en / es / ja')
 process.exit(errors ? 1 : 0)

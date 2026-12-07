@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 export const speaking = ref(false)
 export const readingIndex = ref(-1)
-const LANG = { bg: 'bg-BG', en: 'en-GB', es: 'es-ES' }
+const LANG = { bg: 'bg-BG', en: 'en-GB', es: 'es-ES', ja: 'ja-JP' }
 export const supported = typeof window !== 'undefined' && 'speechSynthesis' in window
 
 let queue = []
@@ -25,7 +25,8 @@ if (supported) window.speechSynthesis.getVoices() // starts loading the list
 
 // long texts are cut into sentences: some browsers stop after ~15 seconds of one utterance
 function chunks (text) {
-  const parts = text.replace(/\s+/g, ' ').match(/[^.!?…]+[.!?…]+["“”«»]*\s*|[^.!?…]+$/g) || [text]
+  // Japanese ends sentences with 。！？ and closes quotes with 」』
+  const parts = text.replace(/\s+/g, ' ').match(/[^.!?…。！？]+[.!?…。！？]+["“”«»」』]*\s*|[^.!?…。！？]+$/g) || [text]
   const out = []
   let cur = ''
   for (const p of parts) {
