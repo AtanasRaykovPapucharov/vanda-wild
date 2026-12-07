@@ -14,8 +14,24 @@
         </button>
         <div class="col">
           <div class="pf-hello">{{ profile.name.trim() ? $t('profile.hello', { name: profile.name.trim() }) : $t('profile.helloNone') }}</div>
-          <q-btn flat dense no-caps color="primary" icon="face" :label="$t('profile.editAvatar')" class="q-mt-xs" @click="builder = true" />
+          <div class="pf-actions">
+            <q-btn flat dense no-caps color="primary" icon="face" :label="$t('profile.editAvatar')" @click="builder = true" />
+            <!-- computers and tablets: right of "change avatar" -->
+            <q-btn v-if="!$q.screen.lt.sm" flat dense no-caps color="primary" icon="insights" :label="$t('nav.progress')" @click="openProgress" />
+          </div>
         </div>
+      </q-card-section>
+
+      <!-- phones: a full-width card between the avatar and the delivery details -->
+      <q-card-section v-if="$q.screen.lt.sm" class="q-pt-none">
+        <button type="button" class="pf-progress" @click="openProgress">
+          <q-icon name="insights" size="24px" />
+          <span class="col">
+            <span class="pf-progress-title">{{ $t('nav.progress') }}</span>
+            <span class="pf-progress-hint">{{ $t('nav.hint_progress') }}</span>
+          </span>
+          <q-icon name="chevron_right" size="22px" />
+        </button>
       </q-card-section>
 
       <q-card-section class="q-pt-none">
@@ -55,6 +71,7 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
+import { useRouter } from 'vue-router'
 import { useProfileStore } from 'stores/profile'
 import { useContent } from 'src/content'
 import { profileOpen, bagOpen } from 'src/composables/ui'
@@ -62,6 +79,11 @@ import UserAvatar from 'components/avatar/UserAvatar.vue'
 import AvatarBuilder from 'components/avatar/AvatarBuilder.vue'
 
 const { t, locale } = useI18n()
+const router = useRouter()
+function openProgress () {
+  profileOpen.value = false
+  router.push({ name: 'progress' })
+}
 const $q = useQuasar()
 const profile = useProfileStore()
 const content = useContent()
@@ -79,6 +101,16 @@ function forget () {
 .profile-dialog { width: 560px; max-width: 94vw; }
 .pf-title { font-size: 1.7rem; font-weight: 700; }
 .pf-head { display: flex; align-items: center; gap: 18px; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+.pf-progress {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 60px; text-align: left; cursor: pointer;
+  border-radius: 14px; border: 1px solid var(--line); background: hsla(var(--ah), 70%, 55%, .1); color: var(--text);
+  .q-icon { color: var(--accent-text); }
+  .col { display: flex; flex-direction: column; min-width: 0; }
+  &:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+}
+.pf-progress-title { font-family: var(--serif-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+.pf-progress-hint { font: 500 .78rem/1.3 var(--sans); color: var(--text-soft); }
 .pf-avatar {
   position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%;
   box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent-text);
