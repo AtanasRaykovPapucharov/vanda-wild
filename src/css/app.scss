@@ -458,6 +458,8 @@ html:lang(ja) {
   body * { font-style: normal !important; }
   /* spaced-out capitals are a Latin habit */
   body * { text-transform: none !important; }
+  /* old-style figures sink below Japanese glyphs (第₂章): use lining figures */
+  body * { font-variant-numeric: lining-nums !important; }
 
   body .prose {
     line-height: 1.95;

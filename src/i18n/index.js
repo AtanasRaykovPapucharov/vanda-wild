@@ -7,7 +7,7 @@ export const LOCALES = [
   { code: 'bg', label: 'БГ', name: 'Български' },
   { code: 'en', label: 'EN', name: 'English' },
   { code: 'es', label: 'ES', name: 'Español' },
-  { code: 'ja', label: 'JA', name: '日本語' }
+  { code: 'ja', label: '日', name: '日本語' }
 ]
 
 export default { bg, en, es, ja }

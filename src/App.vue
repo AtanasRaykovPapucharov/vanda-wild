@@ -84,7 +84,7 @@ function toast (e) {
   if (e.type === 'perk' || e.type === 'level') actions = go({ name: 'progress' })
   if (message) {
     if ($q.dark.isActive && color === 'white') { color = 'dark'; textColor = 'orange-2' }
-    $q.notify({ message, icon, color, textColor, actions, timeout: actions ? 4200 : ($q.screen.lt.sm ? 2000 : 2800), classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
+    show({ message, icon, color, textColor, actions, timeout: actions ? 4200 : ($q.screen.lt.sm ? 2000 : 2800), classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
   }
 }
 
@@ -118,8 +118,24 @@ function flush () {
   merged.slice(0, $q.screen.lt.sm ? 3 : 5).forEach((e, i) => setTimeout(() => e.type === 'xpMerged' ? toastXp(e.xp) : toast(e), i * 180))
 }
 
+// phones and tablets: one notification at a time, just above the bottom bar, so they never
+// pile up over the text being read; computers keep the small stack in the top right corner
+const queue = []
+let showing = false
+function show (opts) {
+  if (!$q.screen.lt.md) { $q.notify(opts); return }
+  queue.push(opts)
+  if (!showing) next()
+}
+function next () {
+  const o = queue.shift()
+  if (!o) { showing = false; return }
+  showing = true
+  $q.notify({ ...o, timeout: o.actions ? 3400 : 1700, onDismiss: () => setTimeout(next, 120) })
+}
+
 function toastXp (xp) {
   const message = Object.entries(xp).map(([k, v]) => t('toast.xp', { n: v, skill: t('skills.' + k) })).join('  ·  ')
-  $q.notify({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
+  show({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
 }
 </script>

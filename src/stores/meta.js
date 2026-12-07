@@ -5,15 +5,11 @@ import { load, save } from './persist'
 
 const KEY = 'vanda-wild:meta:v1'
 
-function detectLocale () {
-  try {
-    const l = (navigator.language || 'bg').slice(0, 2).toLowerCase()
-    return ['bg', 'en', 'es', 'ja'].includes(l) ? l : 'bg'
-  } catch (e) { return 'bg' }
-}
+// the book opens in Bulgarian; the reader switches language with the БГ · EN · ES · 日 buttons
+function detectLocale () { return 'bg' }
 
 export const useMetaStore = defineStore('meta', () => {
-  const saved = load(KEY, { locale: null, fontScale: 1, endings: [], playthroughs: 0, seenIntro: false, theme: null, hue: 275 })
+  const saved = load(KEY, { locale: null, fontScale: 1, endings: [], playthroughs: 0, seenIntro: false, theme: null, hue: 352 })
 
   const locale = ref(saved.locale || detectLocale())
   const fontScale = ref(saved.fontScale)
@@ -24,10 +20,10 @@ export const useMetaStore = defineStore('meta', () => {
   /** 'light' | 'dark' (first visit follows the system preference) */
   // dark is the default look; the choice is remembered
   const theme = ref(saved.mode === 'light' ? 'light' : 'dark') // new key: old saves start in dark
-  /** hue (0..360) of every neutral colour; violet by default */
-  const hue = ref(Number.isFinite(saved.hue) ? saved.hue : 275)
-  /** hue of the accent: side column, links, buttons; terracotta by default */
-  const accentHue = ref(Number.isFinite(saved.accentHue) ? saved.accentHue : 14)
+  /** hue (0..360) of every neutral colour; the "Crimson" preset by default */
+  const hue = ref(Number.isFinite(saved.hue) ? saved.hue : 352)
+  /** hue of the accent: side column, links, buttons; "Crimson" by default */
+  const accentHue = ref(Number.isFinite(saved.accentHue) ? saved.accentHue : 356)
   /** background sound: 'off' | 'auto' | 'rain' | 'night' | 'fire' */
   const ambience = ref(['off', 'auto', 'rain', 'night', 'fire'].includes(saved.ambience) ? saved.ambience : 'off')
   const volume = ref(Number.isFinite(saved.volume) ? saved.volume : 0.5)

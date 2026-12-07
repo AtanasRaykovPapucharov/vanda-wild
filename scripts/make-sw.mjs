@@ -5,7 +5,7 @@ import { generateSW } from 'workbox-build'
 const { count, size, warnings } = await generateSW({
   globDirectory: 'dist/spa',
   globPatterns: ['**/*.{js,mjs,css,html,json,png,jpg,jpeg,webp,svg,ico,woff,woff2}'],
-  globIgnores: ['sw.js', 'workbox-*.js'],
+  globIgnores: ['sw.js', 'workbox-*.js', 'og-image.jpg'], // the link-preview picture is for chat apps, not for reading offline
   swDest: 'dist/spa/sw.js',
   maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
   navigateFallback: 'index.html',

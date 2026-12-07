@@ -16,7 +16,7 @@
           <VawLogo :size="$q.screen.lt.sm ? 52 : 66" class="cover-logo" />
           <span class="brand-name">Vanda Wild</span>
         </div>
-        <h1 class="cover-title">
+        <h1 ref="titleEl" class="cover-title" :class="{ 'one-line': oneLine }">
           <template v-for="(w, i) in titleWords" :key="i">
             <span :class="{ amp: w === '&' || w === 'и' || w === 'y' }">{{ w }}</span>{{ ' ' }}
           </template>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
@@ -70,6 +70,31 @@ const howTo = ref(false)
 
 const hasSave = computed(() => game.s.path.length > 1)
 const titleWords = computed(() => t('app.title').split(' '))
+
+// the title always fits the card: Japanese (no spaces, wide glyphs) stays on one line
+// and shrinks to the card's width; other languages may wrap on phones as before
+const titleEl = ref(null)
+const oneLine = computed(() => !/\s/.test(t('app.title').trim()))
+function fitTitle () {
+  const el = titleEl.value
+  if (!el) return
+  el.style.fontSize = ''
+  if (getComputedStyle(el).whiteSpace !== 'nowrap') return
+  // measure the text itself, not the heading's box
+  const range = document.createRange()
+  range.selectNodeContents(el)
+  const room = el.clientWidth * 0.94
+  let fs = parseFloat(getComputedStyle(el).fontSize)
+  while (range.getBoundingClientRect().width > room && fs > 18) { fs -= 1; el.style.fontSize = fs + 'px' }
+}
+let ro = null
+onMounted(() => {
+  nextTick(fitTitle)
+  document.fonts?.ready.then(fitTitle)
+  if (window.ResizeObserver && titleEl.value) { ro = new ResizeObserver(() => fitTitle()); ro.observe(titleEl.value.parentElement) }
+})
+onBeforeUnmount(() => ro?.disconnect())
+watch(() => t('app.title'), () => nextTick(fitTitle))
 
 function go () {
   router.push({ name: 'story' })
@@ -140,7 +165,8 @@ function startNew () {
   text-shadow: 0 2px 14px rgba(0, 0, 0, .45); transform: rotate(-3deg) translateY(2px); display: inline-block;
 }
 .cover-title {
-  font-size: clamp(2.8rem, 5vw, 4.6rem); white-space: nowrap;
+  font-size: clamp(2.8rem, 5vw, 4.6rem); white-space: nowrap; max-width: 100%;
+  &.one-line { white-space: nowrap !important; letter-spacing: .02em; }
   font-weight: 700; line-height: .95; color: #fff8ee;
   text-shadow: 0 3px 24px rgba(0, 0, 0, .45);
   margin: 18px 0 14px;
@@ -155,11 +181,11 @@ function startNew () {
 .cover-sub { font-style: italic; font-size: 1.22rem; color: #ffeedd; max-width: 460px; line-height: 1.5; margin: 0 auto; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
 
 .continue-row { display: flex; justify-content: center; margin-top: 26px; }
-.continue-btn { padding: 6px 26px; font-size: 1.12rem; }
+.continue-btn { padding: 8px 34px; font-size: 1.4rem; letter-spacing: .01em; :deep(.q-icon) { font-size: 1.5rem; } }
 .actions-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .howto-btn { opacity: .95; }
 .start-btn { margin-left: auto; }
-.restart { padding: 6px 18px; font-size: 1rem; border-radius: 999px; }
+.restart { padding: 6px 18px; font-size: 1.12rem; border-radius: 999px; }
 .actions-row :deep(.q-btn__content), .continue-row :deep(.q-btn__content) { flex-wrap: nowrap; white-space: nowrap; }
 .btn-paint.big { padding: 10px 24px; font-size: 1.25rem; }
 
@@ -197,7 +223,8 @@ function startNew () {
   .actions-row { flex-wrap: nowrap; gap: 6px; }
   .howto-btn { padding: 4px 2px; font-size: .84rem; }
   .btn-paint.big.start-btn { padding: 8px 14px; font-size: 1.02rem; :deep(.q-icon) { font-size: 1.1rem; margin-left: 6px; } }
-  .restart { padding: 4px 12px; font-size: .92rem; }
+  .restart { padding: 4px 12px; font-size: 1.05rem; }
+  .continue-btn { font-size: 1.32rem; }
 }
 @media (max-width: 400px) {
   /* narrow phones: the two small buttons share the row evenly */
