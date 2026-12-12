@@ -4,6 +4,18 @@
     <title><%= productName %></title>
 
     <meta charset="utf-8">
+    <!-- Game Book Hub: махни ?gbh_api=… от адресната лента (токенът остава в sessionStorage 'gbh_api') -->
+    <script>
+      (function () {
+        try {
+          var u = new URL(location.href), t = u.searchParams.get('gbh_api')
+          if (!t) return
+          sessionStorage.setItem('gbh_api', t)
+          u.searchParams.delete('gbh_api')
+          history.replaceState(history.state, '', u.pathname + u.search + u.hash)
+        } catch (e) {}
+      })()
+    </script>
     <meta name="description" content="<%= productDescription %>">
     <meta name="format-detection" content="telephone=no">
     <meta name="msapplication-tap-highlight" content="no">
