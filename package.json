@@ -1,7 +1,7 @@
 {
   "name": "vanda-wild-gamebook",
   "version": "1.0.0",
-  "description": "Дивата Ванда (Vanda Wild): книга-игра и курс по рисуване",
+  "description": "Книга-игра и курс по рисуване – за една планина и за това как винаги срещаш този, когото търсиш.",
   "productName": "Vanda Wild",
   "author": "A birthday gift for Vanda Wild",
   "type": "module",
