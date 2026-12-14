@@ -33,30 +33,51 @@
       <!-- left panel -->
       <div class="col-12 col-md-3 sk-panel">
         <div class="paper-card q-pa-md panel">
+          <!-- pencil grade and colour: drop-downs showing the current choice -->
           <template v-if="tool === 'pencil'">
-            <div class="tool-label">{{ $t('sketch.grade') }}<span v-if="grade"> · {{ grade }}</span></div>
-            <div class="grades">
-              <button v-for="g in GRADE_NAMES" :key="g" type="button" class="grade" :class="{ on: grade === g }" :aria-pressed="grade === g" @click="applyGrade(g)">
-                <span class="lead" :style="{ background: gradeInfo(g).color }" />{{ g }}
-              </button>
-            </div>
-            <div class="text-caption text-ink-soft q-mb-sm">{{ $t('sketch.gradeHint') }}</div>
+            <div class="tool-label">{{ $t('sketch.grade') }}</div>
+            <button type="button" class="dd" :aria-label="$t('sketch.grade')">
+              <span class="lead lg" :style="{ background: grade ? gradeInfo(grade).color : color }" />
+              <span class="dd-val">{{ grade || '–' }}</span>
+              <q-icon name="expand_more" size="20px" class="dd-caret" />
+              <q-menu anchor="bottom left" self="top left" :offset="[0, 6]" class="dd-menu" max-width="300px">
+                <div class="q-pa-sm">
+                  <div class="grades">
+                    <button v-for="g in GRADE_NAMES" :key="g" v-close-popup type="button" class="grade" :class="{ on: grade === g }" :aria-pressed="grade === g" @click="applyGrade(g)">
+                      <span class="lead" :style="{ background: gradeInfo(g).color }" />{{ g }}
+                    </button>
+                  </div>
+                  <div class="text-caption text-ink-soft q-px-xs">{{ $t('sketch.gradeHint') }}</div>
+                </div>
+              </q-menu>
+            </button>
           </template>
-          <div class="tool-label">{{ $t('sketch.color') }}</div>
-          <div class="swatches">
-            <button v-for="c in COLORS" :key="c" class="swatch" :class="{ on: color === c }" :style="{ background: c }" :aria-label="c" @click="pickColor(c)" />
-          </div>
-          <div class="values q-mt-sm">
-            <button v-for="g in GRAYS" :key="g" class="val" :class="{ on: color === g }" :style="{ background: g }" @click="pickColor(g)" />
-          </div>
-          <div class="text-caption text-ink-soft">{{ $t('sketch.values') }}</div>
-          <div class="row items-center q-gutter-xs q-mt-sm">
-            <q-btn round size="sm" unelevated :style="{ background: color }" class="cur" icon="colorize">
-              <q-tooltip>{{ $t('sketch.custom') }}</q-tooltip>
-              <q-popup-proxy><q-color v-model="color" no-header-tabs default-view="spectrum" format-model="hex" style="max-width: 260px" /></q-popup-proxy>
-            </q-btn>
-            <button v-for="c in recent" :key="'r' + c" class="swatch sm" :style="{ background: c }" @click="pickColor(c)" />
-          </div>
+
+          <div class="tool-label" :class="{ 'q-mt-md': tool === 'pencil' }">{{ $t('sketch.color') }}</div>
+          <button type="button" class="dd" :aria-label="$t('sketch.color')">
+            <span class="dd-swatch" :style="{ background: color }" />
+            <span class="dd-val mono">{{ color.toUpperCase() }}</span>
+            <q-icon name="expand_more" size="20px" class="dd-caret" />
+            <q-menu anchor="bottom left" self="top left" :offset="[0, 6]" class="dd-menu" max-width="300px">
+              <div class="q-pa-sm" style="width: 268px">
+                <div class="swatches">
+                  <button v-for="c in COLORS" :key="c" v-close-popup class="swatch" :class="{ on: color === c }" :style="{ background: c }" :aria-label="c" @click="pickColor(c)" />
+                </div>
+                <div class="values q-mt-sm">
+                  <button v-for="g in GRAYS" :key="g" v-close-popup class="val" :class="{ on: color === g }" :style="{ background: g }" :aria-label="g" @click="pickColor(g)" />
+                </div>
+                <div class="text-caption text-ink-soft">{{ $t('sketch.values') }}</div>
+                <div v-if="recent.length" class="q-mt-sm">
+                  <div class="text-caption text-ink-soft">{{ $t('sketch.recent') }}</div>
+                  <div class="row q-gutter-xs">
+                    <button v-for="c in recent" :key="'r' + c" v-close-popup class="swatch sm" :style="{ background: c }" :aria-label="c" @click="pickColor(c)" />
+                  </div>
+                </div>
+                <div class="text-caption text-ink-soft q-mt-sm">{{ $t('sketch.custom') }}</div>
+                <q-color v-model="color" no-header-tabs no-footer default-view="spectrum" format-model="hex" class="dd-color" @update:model-value="grade = null" />
+              </div>
+            </q-menu>
+          </button>
 
           <div class="tool-label q-mt-md">{{ $t('sketch.size') }} · {{ size }}</div>
           <q-slider v-model="size" :min="1" :max="60" color="primary" />
@@ -646,6 +667,19 @@ function del (s) {
 </script>
 
 <style scoped lang="scss">
+.dd {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 10px 6px 8px;
+  border-radius: 12px; border: 1px solid var(--line); background: rgba(127, 127, 127, .06); color: var(--text);
+  cursor: pointer; font: 600 .95rem var(--sans); text-align: left;
+  &:hover, &[aria-expanded='true'] { border-color: var(--accent-text); }
+  &:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+}
+.dd-val { flex: 1 1 auto; min-width: 0; }
+.dd-val.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.dd-caret { opacity: .7; }
+.dd-swatch { width: 28px; height: 28px; border-radius: 8px; flex: none; box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .45); }
+.lead.lg { width: 18px; height: 18px; margin-left: 5px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px rgba(127, 127, 127, .5); }
+.dd-color { width: 100%; max-width: none; box-shadow: none; margin-top: 4px; }
 .grades { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
 .grade {
   display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 3px 9px; border-radius: 999px; cursor: pointer;

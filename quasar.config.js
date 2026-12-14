@@ -18,7 +18,7 @@ const systemEnv = Object.fromEntries(
 
 export default defineConfig((ctx) => {
     return {
-        boot: ["i18n", "fonts", "theme", "pwa"],
+        boot: ["gbh", "i18n", "fonts", "theme", "pwa"],
 
         css: ["app.scss"],
 
