@@ -18,11 +18,11 @@ const systemEnv = Object.fromEntries(
 
 export default defineConfig((ctx) => {
     return {
-        boot: ["gbh", "i18n", "fonts", "theme", "pwa"],
+        boot: ["preload", "gbh", "i18n", "fonts", "theme", "pwa"],
 
         css: ["app.scss"],
 
-        extras: ["material-icons", "material-icons-outlined"],
+        extras: ["material-icons"],
 
         build: {
             env: systemEnv,

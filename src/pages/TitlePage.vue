@@ -36,9 +36,9 @@
       </div>
 
       <div class="collage" aria-hidden="true">
-        <div class="card c-left"><img :src="paintingById['night-bathing'].src" alt=""></div>
-        <div class="card c-right"><img :src="paintingById['st-george'].src" alt=""></div>
-        <div class="card c-front"><img :src="paintingById['red-tango'].src" alt=""></div>
+        <div class="card c-left"><img :src="THUMBS.nightBathing" alt="" width="640" height="634" decoding="async"></div>
+        <div class="card c-right"><img :src="THUMBS.stGeorge" alt="" width="640" height="804" decoding="async"></div>
+        <div class="card c-front"><img :src="THUMBS.redTango" alt="" width="640" height="799" fetchpriority="high" decoding="async"></div>
       </div>
     </div>
 
@@ -53,7 +53,11 @@ import { useI18n } from 'vue-i18n'
 import { useQuasar } from 'quasar'
 import { useGameStore } from 'stores/game'
 import { useMetaStore } from 'stores/meta'
-import { paintingById } from 'src/content/structure'
+// small copies of the three paintings on the cover: they show up at once
+import nightBathing from 'src/assets/paintings/thumbs/night-bathing.webp'
+import stGeorge from 'src/assets/paintings/thumbs/st-george.webp'
+import redTango from 'src/assets/paintings/thumbs/red-tango.webp'
+const THUMBS = { nightBathing, stGeorge, redTango }
 import LangToggle from 'components/LangToggle.vue'
 import VawLogo from 'components/VawLogo.vue'
 import { SHOW_DEDICATION } from 'src/config'
@@ -195,7 +199,7 @@ function startNew () {
   position: absolute; background: #fbf6ee; padding: 10px 10px 28px;
   box-shadow: 0 30px 60px rgba(0, 0, 0, .7);
   transition: transform .6s cubic-bezier(.2, .8, .2, 1);
-  img { display: block; width: 100%; }
+  img { display: block; width: 100%; height: auto; }
 }
 .c-left { width: 260px; left: 0; top: 150px; transform: rotate(-9deg); }
 .c-right { width: 260px; right: 0; top: 40px; transform: rotate(8deg); }

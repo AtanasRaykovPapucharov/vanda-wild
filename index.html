@@ -50,6 +50,54 @@
             href="icons/apple-icon-180x180.png"
         />
         <link rel="manifest" href="manifest.json" />
+        <!-- connect early to Game Book Hub (sign-in check and saved progress), so the book opens sooner -->
+        <link rel="preconnect" href="https://cnuswftyjhnbghkxkqup.supabase.co" crossorigin />
+        <link rel="dns-prefetch" href="https://cnuswftyjhnbghkxkqup.supabase.co" />
+        <style>
+            /* opening screen: a brush paints a stroke while the book loads (removed in App.vue) */
+            #vw-loader {
+                --h: 352; --a: 356;
+                position: fixed; inset: 0; z-index: 99999;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+                background: radial-gradient(120% 90% at 50% 40%, hsl(var(--a) 70% 11%), hsl(var(--h) 32% 5%) 70%);
+                color: #fbefe6; transition: opacity .45s ease, visibility .45s;
+                font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            }
+            #vw-loader.light { background: radial-gradient(120% 90% at 50% 40%, #fffaf3, hsl(var(--h) 40% 93%) 75%); color: hsl(var(--a) 62% 18%); }
+            #vw-loader.out { opacity: 0; visibility: hidden; }
+            #vw-loader .canvas { position: relative; width: 240px; height: 110px; }
+            #vw-loader svg.stroke { position: absolute; inset: 0; overflow: visible; }
+            #vw-loader .paint, #vw-loader .glint {
+                fill: none; stroke-linecap: round; stroke-linejoin: round;
+                stroke-dasharray: 1 1; stroke-dashoffset: 1;
+                animation: vw-paint 2.6s cubic-bezier(.55, .1, .35, 1) infinite;
+            }
+            #vw-loader .paint { stroke: hsl(var(--a) 82% 50%); stroke-width: 10; filter: drop-shadow(0 0 10px hsl(var(--a) 90% 45% / .45)); }
+            #vw-loader.light .paint { stroke: hsl(var(--a) 75% 42%); filter: none; }
+            #vw-loader .glint { stroke: #ffd27a; stroke-width: 2.2; opacity: .85; animation-delay: .06s; }
+            #vw-loader .brush { position: absolute; left: 0; top: 0; width: 34px; height: 92px; display: none; }
+            @supports (offset-path: path("M0 0")) {
+                #vw-loader .brush {
+                    display: block;
+                    offset-path: path("M18 74 C 50 18, 84 18, 104 56 S 150 98, 176 58 S 214 24, 224 40");
+                    offset-rotate: 0deg; offset-anchor: 50% 100%;
+                    animation: vw-move 2.6s cubic-bezier(.55, .1, .35, 1) infinite;
+                }
+                #vw-loader .brush svg { transform: rotate(32deg); transform-origin: 50% 100%; overflow: visible; }
+            }
+            #vw-loader .name { font-size: 30px; font-style: italic; font-weight: 600; letter-spacing: .02em; }
+            #vw-loader.ja .name { font-style: normal; letter-spacing: .08em; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+            @media (min-width: 900px) { #vw-loader .canvas { transform: scale(1.25); margin-bottom: 14px; } #vw-loader .name { font-size: 36px; } }
+            #vw-loader .hint { font: 500 13px/1.4 Montserrat, system-ui, sans-serif; opacity: .72; letter-spacing: .04em; min-height: 1.4em; text-align: center; padding: 0 24px; }
+            #vw-loader .dots::after { content: ""; animation: vw-dots 1.6s steps(4) infinite; }
+            @keyframes vw-paint { 0% { stroke-dashoffset: 1; opacity: 1; } 62% { stroke-dashoffset: 0; opacity: 1; } 84% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+            @keyframes vw-move { 0% { offset-distance: 0%; opacity: 0; transform: translateY(-6px); } 6% { opacity: 1; transform: none; } 62% { offset-distance: 100%; opacity: 1; transform: none; } 76% { offset-distance: 100%; opacity: 0; transform: translate(8px, -14px); } 100% { offset-distance: 100%; opacity: 0; } }
+            @keyframes vw-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+            @media (prefers-reduced-motion: reduce) {
+                #vw-loader .paint, #vw-loader .glint { animation: none; stroke-dashoffset: 0; }
+                #vw-loader .brush { animation: none; offset-distance: 100%; }
+            }
+        </style>
       <!-- gbh-seo -->
       <link rel="canonical" href="https://gamebookhub.com/vandawild/">
       <meta property="og:type" content="book">
@@ -69,6 +117,49 @@
       <!-- /gbh-seo -->
     </head>
     <body>
+        <div id="vw-loader" role="status" aria-live="polite">
+            <div class="canvas" aria-hidden="true">
+                <svg class="stroke" width="240" height="110" viewBox="0 0 240 110">
+                    <path class="paint" pathLength="1" d="M18 74 C 50 18, 84 18, 104 56 S 150 98, 176 58 S 214 24, 224 40" />
+                    <path class="glint" pathLength="1" d="M20 70 C 51 19, 83 20, 103 53 S 149 94, 175 55 S 212 25, 222 38" />
+                </svg>
+                <div class="brush">
+                    <svg width="34" height="92" viewBox="0 0 34 92">
+                        <defs>
+                            <linearGradient id="vw-handle" x1="0" x2="1"><stop offset="0" stop-color="#1a0610" /><stop offset=".45" stop-color="#5a1024" /><stop offset="1" stop-color="#14040b" /></linearGradient>
+                            <linearGradient id="vw-ferrule" x1="0" x2="1"><stop offset="0" stop-color="#b8892e" /><stop offset=".4" stop-color="#ffe3a0" /><stop offset="1" stop-color="#a87a22" /></linearGradient>
+                        </defs>
+                        <path d="M13 2 Q17 -1 21 2 L22 44 L12 44 Z" fill="url(#vw-handle)" />
+                        <rect x="11" y="44" width="12" height="16" rx="2" fill="url(#vw-ferrule)" />
+                        <path class="tip" d="M11 60 L23 60 Q24 74 17 92 Q10 74 11 60 Z" fill="#f4e6d2" />
+                        <path d="M12.5 72 Q17 74 21.5 72 Q20 82 17 92 Q14 82 12.5 72 Z" style="fill: hsl(var(--a) 82% 50%)" />
+                    </svg>
+                </div>
+            </div>
+            <div class="name" id="vw-loader-name">Дивата Ванда</div>
+            <div class="hint"><span id="vw-loader-text">Отваряме книгата</span><span class="dots"></span></div>
+        </div>
+        <script>
+            (function () {
+                var T = {
+                    bg: ["Дивата Ванда", "Отваряме книгата", "Връзката е бавна, още малко"],
+                    en: ["Vanda Wild", "Opening the book", "Slow connection, almost there"],
+                    es: ["Vanda la Salvaje", "Abriendo el libro", "La conexión es lenta, ya casi"],
+                    ja: ["野生のヴァンダ", "本をひらいています", "通信が遅いようです。もう少しお待ちください"]
+                };
+                var el = document.getElementById("vw-loader");
+                var m = {};
+                try { m = JSON.parse(localStorage.getItem("vanda-wild:meta:v1") || "{}") || {}; } catch (e) {}
+                var t = T[m.locale] || T.bg;
+                if (m.mode === "light") el.classList.add("light");
+                if (m.locale === "ja") el.classList.add("ja");
+                if (isFinite(m.hue)) el.style.setProperty("--h", m.hue);
+                if (isFinite(m.accentHue)) el.style.setProperty("--a", m.accentHue);
+                document.getElementById("vw-loader-name").textContent = t[0];
+                document.getElementById("vw-loader-text").textContent = t[1];
+                window.__vwSlow = setTimeout(function () { document.getElementById("vw-loader-text").textContent = t[2]; }, 7000);
+            })();
+        </script>
         <!-- quasar:entry-point -->
     </body>
 </html>

@@ -2,19 +2,19 @@
 //  Language-independent structure of the gamebook.
 //  All texts live in ./bg.js, ./en.js, ./es.js (same keys).
 // ─────────────────────────────────────────────────────────────
-import horseDove from 'src/assets/paintings/horse-dove.jpg'
-import nightBathing from 'src/assets/paintings/night-bathing.jpg'
-import townSong from 'src/assets/paintings/town-song.jpg'
-import luteGirl from 'src/assets/paintings/lute-girl.jpg'
-import tightrope from 'src/assets/paintings/tightrope.jpg'
-import guardedChild from 'src/assets/paintings/guarded-child.jpg'
-import stGeorge from 'src/assets/paintings/st-george.jpg'
-import girlCoins from 'src/assets/paintings/girl-coins.jpg'
-import tangoWoman from 'src/assets/paintings/tango-woman.jpg'
-import redTango from 'src/assets/paintings/red-tango.jpg'
-import fireMare from 'src/assets/paintings/fire-mare.jpg'
-import boatAngel from 'src/assets/paintings/boat-angel.jpg'
-import blueViolin from 'src/assets/paintings/blue-violin.jpg'
+import horseDove from 'src/assets/paintings/horse-dove.webp'
+import nightBathing from 'src/assets/paintings/night-bathing.webp'
+import townSong from 'src/assets/paintings/town-song.webp'
+import luteGirl from 'src/assets/paintings/lute-girl.webp'
+import tightrope from 'src/assets/paintings/tightrope.webp'
+import guardedChild from 'src/assets/paintings/guarded-child.webp'
+import stGeorge from 'src/assets/paintings/st-george.webp'
+import girlCoins from 'src/assets/paintings/girl-coins.webp'
+import tangoWoman from 'src/assets/paintings/tango-woman.webp'
+import redTango from 'src/assets/paintings/red-tango.webp'
+import fireMare from 'src/assets/paintings/fire-mare.webp'
+import boatAngel from 'src/assets/paintings/boat-angel.webp'
+import blueViolin from 'src/assets/paintings/blue-violin.webp'
 
 export const START_NODE = 'start'
 

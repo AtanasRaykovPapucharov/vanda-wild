@@ -5,7 +5,7 @@
 </template>
 
 <script setup>
-import { watch } from 'vue'
+import { watch, onMounted, nextTick } from 'vue'
 import { useQuasar } from 'quasar'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
@@ -138,4 +138,16 @@ function toastXp (xp) {
   const message = Object.entries(xp).map(([k, v]) => t('toast.xp', { n: v, skill: t('skills.' + k) })).join('  ·  ')
   show({ message, icon: 'trending_up', color: $q.dark.isActive ? 'dark' : 'white', textColor: $q.dark.isActive ? 'orange-2' : 'secondary', classes: $q.screen.lt.md ? 'vw-toast vw-toast-phone' : 'vw-toast', timeout: $q.screen.lt.sm ? 2000 : 2600, position: $q.screen.gt.sm ? 'top-right' : 'bottom', group: false })
 }
+// the opening screen with the brush (index.html): fades out once the first page is drawn
+onMounted(() => {
+  router.isReady().then(nextTick).then(() => {
+    const el = document.getElementById('vw-loader')
+    if (!el) return
+    clearTimeout(window.__vwSlow)
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.add('out')
+      setTimeout(() => el.remove(), 600)
+    }))
+  })
+})
 </script>

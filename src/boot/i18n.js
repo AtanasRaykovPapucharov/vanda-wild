@@ -3,11 +3,16 @@ import { createI18n } from 'vue-i18n'
 import { Quasar } from 'quasar'
 import messages from 'src/i18n'
 import { useMetaStore } from 'src/stores/meta'
+import { loadContent } from 'src/content'
+import { loadCourse } from 'src/content/course'
 
 export let i18n
 
-export default defineBoot(({ app, store }) => {
+export default defineBoot(async ({ app, store }) => {
   const meta = useMetaStore(store)
+  // the story of this language, before the first page is drawn
+  const loadLang = (code) => Promise.all([loadContent(code), loadCourse(code)])
+  await loadLang(meta.locale)
   i18n = createI18n({
     legacy: false,
     globalInjection: true,
@@ -26,11 +31,16 @@ export default defineBoot(({ app, store }) => {
   }
   const syncQuasar = (code) => qLangs[code]?.().then(l => Quasar.lang.set(l.default)).catch(() => {})
   syncQuasar(meta.locale)
+  // another language: its story is downloaded first, then the whole page switches at once
+  let wanted = meta.locale
   meta.$subscribe(() => {
-    if (i18n.global.locale.value !== meta.locale) {
-      i18n.global.locale.value = meta.locale
-      document.documentElement.lang = meta.locale
-      syncQuasar(meta.locale)
-    }
+    if (meta.locale === wanted) return
+    const code = wanted = meta.locale
+    loadLang(code).catch(() => {}).then(() => {
+      if (code !== wanted || i18n.global.locale.value === code) return
+      i18n.global.locale.value = code
+      document.documentElement.lang = code
+      syncQuasar(code)
+    })
   })
 })

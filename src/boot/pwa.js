@@ -20,7 +20,14 @@ export default defineBoot(() => {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   const firstInstall = !navigator.serviceWorker.controller
   let wantReload = false // only when the reader pressed "Refresh"
-  navigator.serviceWorker.register('./sw.js').then((reg) => {
+  // the service worker downloads the whole book (about 6 MB) for offline reading;
+  // it starts a few seconds after the first page is ready, so it never slows the opening
+  const later = (fn) => {
+    const go = () => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : fn()), firstInstall ? 4000 : 1500)
+    if (document.readyState === 'complete') go()
+    else window.addEventListener('load', go, { once: true })
+  }
+  later(() => navigator.serviceWorker.register('./sw.js').then((reg) => {
     reg.addEventListener('updatefound', () => {
       const w = reg.installing
       if (!w) return
@@ -39,7 +46,7 @@ export default defineBoot(() => {
         }
       })
     })
-  }).catch(() => { /* without a service worker the book still works online */ })
+  }).catch(() => { /* without a service worker the book still works online */ }))
   // when the new version takes over after "Refresh", show it
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!wantReload) return

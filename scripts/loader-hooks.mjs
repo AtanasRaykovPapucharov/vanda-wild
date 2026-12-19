@@ -15,6 +15,6 @@ export async function resolve (specifier, context, next) {
   return next(specifier, context)
 }
 export async function load (url, context, next) {
-  if (url.endsWith('.jpg') || url.endsWith('.png')) return { format: 'module', source: `export default ${JSON.stringify(url)}`, shortCircuit: true }
+  if (url.endsWith('.jpg') || url.endsWith('.png') || url.endsWith('.webp')) return { format: 'module', source: `export default ${JSON.stringify(url)}`, shortCircuit: true }
   return next(url, context)
 }

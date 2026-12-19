@@ -1,16 +1,29 @@
-import { computed } from 'vue'
+import { computed, shallowReactive } from 'vue'
 import { useI18n } from 'vue-i18n'
-import bg from './bg'
-import en from './en'
-import es from './es'
-import ja from './ja'
 
-export const ALL_CONTENT = { bg, en, es, ja }
+// The story of each language is a separate file, loaded only when that language is needed:
+// the reader downloads one language instead of four, so the book opens faster.
+const LOADERS = {
+  bg: () => import('./bg.js'),
+  en: () => import('./en.js'),
+  es: () => import('./es.js'),
+  ja: () => import('./ja.js')
+}
+const loaded = shallowReactive({})
+const pending = {}
+
+/** Loads the story text of a language (once); resolves when it is ready */
+export function loadContent (locale) {
+  const l = LOADERS[locale] ? locale : 'bg'
+  if (loaded[l]) return Promise.resolve(loaded[l])
+  return (pending[l] ||= LOADERS[l]().then(m => (loaded[l] = m.default)).finally(() => { delete pending[l] }))
+}
+const any = (map) => map.bg || Object.values(map)[0]
 
 /** Reactive story content for the current UI language */
 export function useContent () {
   const { locale } = useI18n()
-  return computed(() => ALL_CONTENT[locale.value] || bg)
+  return computed(() => loaded[locale.value] || any(loaded))
 }
 
 const QUOTES = { bg: ['„', '“'], en: ['“', '”'], es: ['«', '»'], ja: ['『', '』'] }

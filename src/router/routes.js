@@ -1,7 +1,9 @@
 import { SHOW_DEDICATION } from 'src/config'
+// the cover is the first page everyone sees: it comes with the main file, one download less
+import TitlePage from 'pages/TitlePage.vue'
 
 const routes = [
-  { path: '/', name: 'title', component: () => import('pages/TitlePage.vue') },
+  { path: '/', name: 'title', component: TitlePage },
   {
     path: '/game',
     component: () => import('layouts/MainLayout.vue'),
