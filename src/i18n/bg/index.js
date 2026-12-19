@@ -10,6 +10,8 @@ export default {
     gift: 'Подарък за рождения ден на Валентина Григорова (Vanda Wild)'
   },
   nav: {
+    hub: 'Game Book Hub',
+    hubSub: 'Още книги-игри',
     story: 'История',
     map: 'Карта',
     lessons: 'Уроци',

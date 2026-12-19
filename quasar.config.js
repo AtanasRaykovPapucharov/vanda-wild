@@ -9,6 +9,7 @@ const ENV_KEYS = [
     "POSTCARD_PRICE",
     "DEDICATION_FROM",
     "SHOW_DEDICATION",
+    "HUB_URL",
 ];
 const systemEnv = Object.fromEntries(
     ENV_KEYS.filter(

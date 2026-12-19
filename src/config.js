@@ -10,6 +10,7 @@ try { env.SHOP_URL = process.env.SHOP_URL } catch (e) { /* not set */ }
 try { env.POSTCARD_PRICE = process.env.POSTCARD_PRICE } catch (e) { /* not set */ }
 try { env.DEDICATION_FROM = process.env.DEDICATION_FROM } catch (e) { /* not set */ }
 try { env.SHOW_DEDICATION = process.env.SHOW_DEDICATION } catch (e) { /* not set */ }
+try { env.HUB_URL = process.env.HUB_URL } catch (e) { /* not set */ }
 const str = (v) => (typeof v === 'string' ? v.trim() : '')
 
 // The dedication page (birthday wishes).
@@ -38,3 +39,8 @@ export const POSTCARDS = {
   shopUrl: str(env.SHOP_URL),
   price: str(env.POSTCARD_PRICE)
 }
+
+// Game Book Hub: the "Game Book Hub" button on the cover and in the side column.
+// HUB_URL is the same variable the book guard (middleware.js) already uses on Vercel.
+const hub = str(env.HUB_URL).replace(/\/+$/, '')
+export const HUB_URL = /^https?:\/\//i.test(hub) ? hub : hub ? 'https://' + hub : 'https://gamebookhub.com'

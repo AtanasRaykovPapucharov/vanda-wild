@@ -61,6 +61,9 @@
       </div>
     </div>
 
+    <div class="hud-hub">
+      <HubButton />
+    </div>
   </div>
 </template>
 
@@ -70,6 +73,7 @@ import { useGameStore } from 'stores/game'
 import { SKILLS, ITEMS, PERKS, NODES } from 'src/content/structure'
 import SkillBar from './SkillBar.vue'
 import Medallion from './Medallion.vue'
+import HubButton from './HubButton.vue'
 import { drawerOpen } from 'src/composables/ui'
 const closeDrawer = () => { drawerOpen.value = false }
 
@@ -93,6 +97,8 @@ watch(() => game.s.bond, () => {
 
 <style scoped lang="scss">
 .hud { min-height: 100%; display: flex; flex-direction: column; }
+/* Game Book Hub: always at the very bottom of the column */
+.hud-hub { margin-top: auto; padding-top: 24px; }
 .hud-close { align-self: flex-start; min-width: 40px; min-height: 40px; color: var(--text); opacity: .85; &:hover { opacity: 1; } }
 .hud-name { font-size: 1.5rem; color: var(--blue-text); }
 .hud-label { font-size: 1.1rem; font-weight: 700; }

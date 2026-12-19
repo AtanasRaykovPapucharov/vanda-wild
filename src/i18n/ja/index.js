@@ -11,6 +11,8 @@ export default {
     gift: 'ヴァレンティナ・グリゴロヴァ（Vanda Wild）への誕生日の贈り物'
   },
   nav: {
+    hub: 'Game Book Hub',
+    hubSub: 'ほかのゲームブック',
     story: '物語',
     map: '地図',
     lessons: 'レッスン',

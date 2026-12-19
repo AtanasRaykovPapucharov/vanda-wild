@@ -42,6 +42,10 @@
       </div>
     </div>
 
+    <footer class="cover-foot">
+      <HubButton />
+    </footer>
+
     <HowToDialog v-model="howTo" />
   </div>
 </template>
@@ -63,6 +67,7 @@ import VawLogo from 'components/VawLogo.vue'
 import { SHOW_DEDICATION } from 'src/config'
 import ThemeToggle from 'components/ThemeToggle.vue'
 import HowToDialog from 'components/HowToDialog.vue'
+import HubButton from 'components/HubButton.vue'
 import SettingsMenu from 'components/SettingsMenu.vue'
 
 const router = useRouter()
@@ -139,6 +144,9 @@ function startNew () {
 .cover-gs1 { width: 620px; height: 620px; right: -140px; top: -170px; opacity: .55; z-index: 1; }
 .cover-gs2 { width: 520px; height: 520px; left: -170px; bottom: -190px; opacity: .4; transform: rotate(180deg); z-index: 1; }
 
+/* Game Book Hub at the bottom of the cover */
+.cover-foot { position: relative; z-index: 1; display: flex; justify-content: flex-start; max-width: 1180px; margin: 0 auto; padding: 0 28px 28px; }
+@media (max-width: 599px) { .cover-foot { padding: 0 16px 22px; } }
 .cover-inner {
   position: relative; z-index: 1;
   max-width: 1180px; margin: 0 auto; padding: 2vh 28px 80px;

@@ -10,6 +10,8 @@ export default {
     gift: 'A birthday gift for Valentina Grigorova (Vanda Wild)'
   },
   nav: {
+    hub: 'Game Book Hub',
+    hubSub: 'More gamebooks',
     story: 'Story',
     map: 'Map',
     lessons: 'Lessons',
