@@ -4,18 +4,20 @@
         <title>Дивата Ванда – книга-игра | Game Book Hub</title>
 
         <meta charset="utf-8" />
-        <!-- Game Book Hub: махни ?gbh_token=… и ?gbh_api=… от адресната лента
+        <!-- Game Book Hub: махни ?gbh_token=…, ?gbh_api=… и ?gbh_c=1 от адресната лента
          (книгата няма пазач, който да го направи; gbh_api остава в sessionStorage) -->
         <script>
             (function () {
                 try {
                     var u = new URL(location.href),
                         q = u.searchParams;
-                    if (!q.has("gbh_api") && !q.has("gbh_token")) return;
+                    // gbh_c – маркерът от пренасочването vanda-wild.vercel.app → gamebookhub.com/vandawild/
+                    if (!q.has("gbh_api") && !q.has("gbh_token") && !q.has("gbh_c")) return;
                     if (q.get("gbh_api"))
                         sessionStorage.setItem("gbh_api", q.get("gbh_api"));
                     q.delete("gbh_api");
                     q.delete("gbh_token");
+                    q.delete("gbh_c");
                     history.replaceState(
                         history.state,
                         "",
