@@ -5,7 +5,8 @@
     <div class="gold-scratches cover-gs2" />
 
     <div class="top-bar row justify-end items-center no-wrap q-pa-md">
-      <HubButton class="cover-hub" :compact="$q.screen.lt.sm" />
+      <!-- обратно към Game Book Hub (общият бутон на хъба; на телефон – само логото) -->
+      <gbh-hub-link class="cover-hub"></gbh-hub-link>
       <ThemeToggle class="text-white" />
       <LangToggle dark :compact="$q.screen.lt.sm" />
       <SettingsMenu class="text-white" @howto="howTo = true" />
@@ -64,7 +65,6 @@ import VawLogo from 'components/VawLogo.vue'
 import { SHOW_DEDICATION } from 'src/config'
 import ThemeToggle from 'components/ThemeToggle.vue'
 import HowToDialog from 'components/HowToDialog.vue'
-import HubButton from 'components/HubButton.vue'
 import SettingsMenu from 'components/SettingsMenu.vue'
 
 const router = useRouter()

@@ -5,6 +5,8 @@
       <div class="hdr" :class="{ phone: isPhone, compact: navInFooter }">
         <!-- left: HUD + brand -->
         <div class="hdr-left">
+          <!-- обратно към Game Book Hub (общият бутон на хъба; на телефон – само логото) -->
+          <gbh-hub-link style="flex: none"></gbh-hub-link>
           <q-btn flat round dense icon="menu" :aria-label="$t('hud.open')" @click="drawer = !drawer">
             <q-tooltip>{{ $t('hud.open') }}</q-tooltip>
           </q-btn>
@@ -226,7 +228,8 @@ function confirmNew () {
 }
 .hdr.phone .brand { font-size: 1.5rem; }
 .hdr.phone .brand-link { margin-right: 6px; }
-@media (max-width: 379px) { .hdr.phone .brand { display: none; } }
+// на телефон до 429px – без надписа (логото на хъба зае мястото му); логото VAW остава
+@media (max-width: 429px) { .hdr.phone .brand { display: none; } }
 @media (max-height: 500px) and (orientation: landscape) { .hdr { min-height: 48px; } }
 .hdr-tabs {
   color: var(--header-text);
