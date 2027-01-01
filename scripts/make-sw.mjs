@@ -15,18 +15,18 @@ const { count, size, warnings } = await generateSW({
     {
       urlPattern: ({ request }) => request.mode === 'navigate',
       handler: 'NetworkFirst',
-      options: { cacheName: 'gbh-pages', networkTimeoutSeconds: 6, cacheableResponse: { statuses: [200] } }
+      options: { cacheName: 'vanda-wild-pages', networkTimeoutSeconds: 6, cacheableResponse: { statuses: [200] } }
     },
     {
       urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.includes('/assets/'),
       handler: 'CacheFirst',
-      options: { cacheName: 'gbh-assets', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 600 } }
+      options: { cacheName: 'vanda-wild-assets', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 600 } }
     },
     {
       urlPattern: ({ url, sameOrigin, request }) =>
         sameOrigin && request.method === 'GET' && !/\/(sw\.js|workbox-[^/]*\.js|og-image\.jpg)$/.test(url.pathname),
       handler: 'StaleWhileRevalidate',
-      options: { cacheName: 'gbh-files', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400 } }
+      options: { cacheName: 'vanda-wild-files', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400 } }
     }
   ],
   cleanupOutdatedCaches: true,
